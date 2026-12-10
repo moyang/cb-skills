@@ -1,0 +1,18 @@
+{
+  "name": "cb-skills",
+  "displayName": "CB Visual Skills (Batten Style)",
+  "description": "Publication-grade academic visual skills inspired by Prof. Christopher Batten's Cornell/BRG style — featuring batten-draw for high-density Inkscape-editable SVG diagrams with a two-stage structural + Visual Judge audit, and expanding to scientific plots, tables, and lecture visuals.",
+  "version": "1.0.0",
+  "author": {
+    "name": "yo96",
+    "url": "https://github.com/yo96"
+  },
+  "homepage": "https://github.com/yo96/cb-skills",
+  "repository": "https://github.com/yo96/cb-skills",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Draw a Batten-style pipelined hardware datapath diagram as SVG and PNG",
+    "Create an academic paper figure explaining Mixture of Experts routing and parallelism",
+    "Diagram an ASIC or compiler toolflow in tight Times New Roman Batten style"
+  ]
+}

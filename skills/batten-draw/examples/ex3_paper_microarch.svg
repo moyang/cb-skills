@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     viewBox="0 0 360 340" width="360" height="340" role="img">
+  <title>Dual-Lane Vector Loop Unit (Paper Single-Column Example)</title>
+  <desc>Authentic Batten paper-density microarchitecture showing tight packing, Times New Roman labels, and Red delta highlights.</desc>
+  <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" inkscape:document-units="px" showgrid="true">
+    <inkscape:grid type="xygrid" spacingx="10" spacingy="10" empspacing="5" snapvisiblegridlinesonly="true"/>
+  </sodipodi:namedview>
+  <defs>
+    <marker id="arrow_000000_sm" viewBox="0 0 5.8 4.2" markerWidth="5.8" markerHeight="4.2" refX="5.8" refY="2.1" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M 0,0 L 5.8,2.1 L 0,4.2 z" fill="#000000"/>
+  </marker>
+    <marker id="arrow_c51717_sm" viewBox="0 0 5.8 4.2" markerWidth="5.8" markerHeight="4.2" refX="5.8" refY="2.1" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M 0,0 L 5.8,2.1 L 0,4.2 z" fill="#c51717"/>
+  </marker>
+    <marker id="arrow_c51717_md" viewBox="0 0 7 5.2" markerWidth="7" markerHeight="5.2" refX="7" refY="2.6" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M 0,0 L 7,2.6 L 0,5.2 z" fill="#c51717"/>
+  </marker>
+    <marker id="arrow_c51717_md_start" viewBox="0 0 7 5.2" markerWidth="7" markerHeight="5.2" refX="0" refY="2.6" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M 7,0 L 0,2.6 L 7,5.2 z" fill="#c51717"/>
+  </marker>
+  </defs>
+  <rect id="canvas-bg" x="0" y="0" width="360" height="340" fill="#ffffff" stroke="none"/>
+  <g id="layer-containers" inkscape:groupmode="layer" inkscape:label="Containers &amp; Frames">
+    <g id="cont_1" data-kind="container">
+    <rect x="8" y="8" width="344" height="278" fill="none" stroke="#000000" stroke-width="1.25"/>
+  </g>
+    <g id="cont_3" data-kind="container">
+    <rect x="16" y="46" width="158" height="198" fill="#e8f6ff" stroke="#004455" stroke-width="1"/>
+  </g>
+    <g id="cont_12" data-kind="container">
+    <rect x="186" y="46" width="158" height="198" fill="#e8f6ff" stroke="#004455" stroke-width="1"/>
+  </g>
+    <g id="cont_22" data-kind="container">
+    <rect x="8" y="294" width="344" height="38" fill="none" stroke="#000000" stroke-width="1.2"/>
+  </g>
+  </g>
+  <g id="layer-wires" inkscape:groupmode="layer" inkscape:label="Wires &amp; Buses">
+    <path d="M 142,38 L 142,52" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 95,38 L 95,82" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 95,110 L 95,118" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 52.67,152 L 52.67,184" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 137.33,152 L 137.33,184" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 61.33,178 L 61.33,184" fill="none" stroke="#c51717" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_c51717_sm)"/>
+    <path d="M 128.67,178 L 128.67,184" fill="none" stroke="#c51717" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_c51717_sm)"/>
+    <path d="M 57,193 L 57,195 L 76.8,195 L 76.8,198" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 133,193 L 133,195 L 113.2,195 L 113.2,198" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 95,224 L 95,228" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 312,38 L 312,52" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 265,38 L 265,82" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 265,110 L 265,118" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 222.67,152 L 222.67,184" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 307.33,152 L 307.33,184" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 231.33,178 L 231.33,184" fill="none" stroke="#c51717" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_c51717_sm)"/>
+    <path d="M 298.67,178 L 298.67,184" fill="none" stroke="#c51717" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_c51717_sm)"/>
+    <path d="M 227,193 L 227,195 L 246.8,195 L 246.8,198" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 303,193 L 303,195 L 283.2,195 L 283.2,198" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 265,224 L 265,228" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 160,168 L 200,168" fill="none" stroke="#c51717" stroke-width="1.35" stroke-linejoin="miter" marker-end="url(#arrow_c51717_md)" marker-start="url(#arrow_c51717_md_start)"/>
+    <path d="M 87,240 L 87,256" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 103,256 L 103,240" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 257,240 L 257,256" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 273,256 L 273,240" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 253,278 L 253,302" fill="none" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 277,302 L 277,278" fill="none" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 95,302 L 95,278" fill="none" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+  </g>
+  <g id="layer-blocks" inkscape:groupmode="layer" inkscape:label="Modules &amp; Primitives">
+    <g id="box_2" data-kind="node">
+    <rect x="16" y="16" width="328" height="22" fill="#e8f6ff" stroke="#004455" stroke-width="1"/>
+  </g>
+    <text x="180" y="30.74" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11" fill="#000000" text-anchor="middle" font-weight="bold">Loop Dispatch &amp; Dependency Controller</text>
+    <g id="queue_4" data-kind="queue">
+    <rect x="124" y="52" width="36" height="24" fill="#ffffff" stroke="none"/>
+    <path d="M 124,52 L 124,76 L 160,76 L 160,52" fill="none" stroke="#000000" stroke-width="0.95"/>
+    <line x1="124" y1="60" x2="160" y2="60" stroke="#000000" stroke-width="0.81"/>
+    <line x1="124" y1="68" x2="160" y2="68" stroke="#000000" stroke-width="0.81"/>
+  </g>
+    <rect x="132.25" y="59.01" width="19.5" height="9.97" fill="#ffffff" stroke="none"/>
+    <text x="142" y="67.23" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle">IDQ</text>
+    <g id="arr_5" data-kind="array">
+    <rect x="30" y="82" width="130" height="28" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="30" y1="91.33" x2="34.5" y2="91.33" stroke="#000000" stroke-width="0.85"/>
+    <line x1="155.5" y1="91.33" x2="160" y2="91.33" stroke="#000000" stroke-width="0.85"/>
+    <line x1="30" y1="100.67" x2="34.5" y2="100.67" stroke="#000000" stroke-width="0.85"/>
+    <line x1="155.5" y1="100.67" x2="160" y2="100.67" stroke="#000000" stroke-width="0.85"/>
+  </g>
+    <text x="95" y="99.57" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle">Inst Buf (64×)</text>
+    <g id="arr_6" data-kind="array">
+    <rect x="30" y="118" width="130" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="30" y1="126.5" x2="34.5" y2="126.5" stroke="#000000" stroke-width="0.85"/>
+    <line x1="155.5" y1="126.5" x2="160" y2="126.5" stroke="#000000" stroke-width="0.85"/>
+    <line x1="30" y1="135" x2="34.5" y2="135" stroke="#000000" stroke-width="0.85"/>
+    <line x1="155.5" y1="135" x2="160" y2="135" stroke="#000000" stroke-width="0.85"/>
+    <line x1="30" y1="143.5" x2="34.5" y2="143.5" stroke="#000000" stroke-width="0.85"/>
+    <line x1="155.5" y1="143.5" x2="160" y2="143.5" stroke="#000000" stroke-width="0.85"/>
+  </g>
+    <text x="95" y="138.4" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle">Lane RF (32×32b, 2r1w)</text>
+    <g id="arr_7" data-kind="array">
+    <rect x="30" y="158" width="130" height="20" fill="#fed9d9" stroke="#800000" stroke-width="1.1"/>
+    <line x1="30" y1="168" x2="34.5" y2="168" stroke="#800000" stroke-width="0.94"/>
+    <line x1="155.5" y1="168" x2="160" y2="168" stroke="#800000" stroke-width="0.94"/>
+  </g>
+    <text x="95" y="171.4" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle" font-weight="bold">CIB 8× (Proposed)</text>
+    <g id="vmux_8" data-kind="mux">
+    <polygon points="44,184 70,184 65,193 49,193" fill="#ffffff" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter"/>
+  </g>
+    <g id="vmux_9" data-kind="mux">
+    <polygon points="120,184 146,184 141,193 125,193" fill="#ffffff" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter"/>
+  </g>
+    <g id="valu_10" data-kind="alu">
+    <polygon points="60,198 85.2,198 95,206.32 104.8,198 130,198 116,224 74,224" fill="#ffffff" stroke="#000000" stroke-width="1" stroke-linejoin="miter"/>
+  </g>
+    <text x="95" y="216.89" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle">ALU</text>
+    <g id="arr_11" data-kind="array">
+    <rect x="30" y="228" width="130" height="12" fill="#fed9d9" stroke="#800000" stroke-width="1"/>
+    <line x1="30" y1="234" x2="34.5" y2="234" stroke="#800000" stroke-width="0.85"/>
+    <line x1="155.5" y1="234" x2="160" y2="234" stroke="#800000" stroke-width="0.85"/>
+  </g>
+    <text x="95" y="237.23" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle" font-weight="bold">LSQ 8×</text>
+    <g id="queue_13" data-kind="queue">
+    <rect x="294" y="52" width="36" height="24" fill="#ffffff" stroke="none"/>
+    <path d="M 294,52 L 294,76 L 330,76 L 330,52" fill="none" stroke="#000000" stroke-width="0.95"/>
+    <line x1="294" y1="60" x2="330" y2="60" stroke="#000000" stroke-width="0.81"/>
+    <line x1="294" y1="68" x2="330" y2="68" stroke="#000000" stroke-width="0.81"/>
+  </g>
+    <rect x="302.25" y="59.01" width="19.5" height="9.97" fill="#ffffff" stroke="none"/>
+    <text x="312" y="67.23" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle">IDQ</text>
+    <g id="arr_14" data-kind="array">
+    <rect x="200" y="82" width="130" height="28" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="200" y1="91.33" x2="204.5" y2="91.33" stroke="#000000" stroke-width="0.85"/>
+    <line x1="325.5" y1="91.33" x2="330" y2="91.33" stroke="#000000" stroke-width="0.85"/>
+    <line x1="200" y1="100.67" x2="204.5" y2="100.67" stroke="#000000" stroke-width="0.85"/>
+    <line x1="325.5" y1="100.67" x2="330" y2="100.67" stroke="#000000" stroke-width="0.85"/>
+  </g>
+    <text x="265" y="99.57" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle">Inst Buf (64×)</text>
+    <g id="arr_15" data-kind="array">
+    <rect x="200" y="118" width="130" height="34" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="200" y1="126.5" x2="204.5" y2="126.5" stroke="#000000" stroke-width="0.85"/>
+    <line x1="325.5" y1="126.5" x2="330" y2="126.5" stroke="#000000" stroke-width="0.85"/>
+    <line x1="200" y1="135" x2="204.5" y2="135" stroke="#000000" stroke-width="0.85"/>
+    <line x1="325.5" y1="135" x2="330" y2="135" stroke="#000000" stroke-width="0.85"/>
+    <line x1="200" y1="143.5" x2="204.5" y2="143.5" stroke="#000000" stroke-width="0.85"/>
+    <line x1="325.5" y1="143.5" x2="330" y2="143.5" stroke="#000000" stroke-width="0.85"/>
+  </g>
+    <text x="265" y="138.4" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle">Lane RF (32×32b, 2r1w)</text>
+    <g id="arr_16" data-kind="array">
+    <rect x="200" y="158" width="130" height="20" fill="#fed9d9" stroke="#800000" stroke-width="1.1"/>
+    <line x1="200" y1="168" x2="204.5" y2="168" stroke="#800000" stroke-width="0.94"/>
+    <line x1="325.5" y1="168" x2="330" y2="168" stroke="#800000" stroke-width="0.94"/>
+  </g>
+    <text x="265" y="171.4" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle" font-weight="bold">CIB 8× (Proposed)</text>
+    <g id="vmux_17" data-kind="mux">
+    <polygon points="214,184 240,184 235,193 219,193" fill="#ffffff" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter"/>
+  </g>
+    <g id="vmux_18" data-kind="mux">
+    <polygon points="290,184 316,184 311,193 295,193" fill="#ffffff" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter"/>
+  </g>
+    <g id="valu_19" data-kind="alu">
+    <polygon points="230,198 255.2,198 265,206.32 274.8,198 300,198 286,224 244,224" fill="#ffffff" stroke="#000000" stroke-width="1" stroke-linejoin="miter"/>
+  </g>
+    <text x="265" y="216.89" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle">ALU</text>
+    <g id="arr_20" data-kind="array">
+    <rect x="200" y="228" width="130" height="12" fill="#fed9d9" stroke="#800000" stroke-width="1"/>
+    <line x1="200" y1="234" x2="204.5" y2="234" stroke="#800000" stroke-width="0.85"/>
+    <line x1="325.5" y1="234" x2="330" y2="234" stroke="#800000" stroke-width="0.85"/>
+  </g>
+    <text x="265" y="237.23" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle" font-weight="bold">LSQ 8×</text>
+    <g id="box_21" data-kind="node">
+    <rect x="16" y="256" width="328" height="22" fill="#e8f6ff" stroke="#004455" stroke-width="1"/>
+  </g>
+    <text x="180" y="270.74" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11" fill="#000000" text-anchor="middle" font-weight="bold">D$ Request / Response Crossbar</text>
+    <g id="box_23" data-kind="node">
+    <rect x="16" y="302" width="158" height="22" fill="#ecffd7" stroke="#2b5400" stroke-width="1"/>
+  </g>
+    <text x="95" y="316.74" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11" fill="#000000" text-anchor="middle">L1 I$ 16 KB</text>
+    <g id="box_24" data-kind="node">
+    <rect x="186" y="302" width="158" height="22" fill="#ecffd7" stroke="#2b5400" stroke-width="1"/>
+  </g>
+    <text x="265" y="316.74" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11" fill="#000000" text-anchor="middle">L1 D$ 16 KB</text>
+  </g>
+  <g id="layer-annotations" inkscape:groupmode="layer" inkscape:label="Labels &amp; Annotations">
+    <text x="22" y="58.58" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11" fill="#000000" text-anchor="start" font-weight="bold">Lane 0</text>
+    <text x="192" y="58.58" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11" fill="#000000" text-anchor="start" font-weight="bold">Lane 1</text>
+    <line x1="249.5" y1="294.5" x2="256.5" y2="285.5" stroke="#000000" stroke-width="0.95"/>
+    <text x="245.5" y="293.23" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end">32b</text>
+    <text x="79" y="291.23" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle">inst</text>
+  </g>
+</svg>

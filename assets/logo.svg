@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>CB Visual Skills Logo</title>
+  <desc>Square icon combining a Batten-style hardware schematic motif (top) and publication bar plot motif (bottom) in the cbatten.gpl palette.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 8 7" refX="6.5" refY="3.5" markerWidth="6.5" markerHeight="6.0" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0,0.4 L 7.4,3.5 L 0,6.6 Z" fill="#000000"/>
+    </marker>
+  </defs>
+
+  <!-- Crisp academic paper tile (~10% outer margin) -->
+  <rect x="10" y="10" width="108" height="108" rx="14" fill="#ffffff" stroke="#000000" stroke-width="2.6"/>
+
+  <!-- Subtle horizontal divider -->
+  <line x1="20" y1="63" x2="108" y2="63" stroke="#b3b3b3" stroke-width="1.2" stroke-dasharray="3,2.5"/>
+
+  <!-- Top half: Batten schematic motif (diagrams) -->
+  <!-- Green-B Register block -->
+  <rect x="20" y="22" width="23" height="29" fill="#ccf59f" stroke="#2b5400" stroke-width="2"/>
+  <path d="M 26.5,51 L 31.5,44 L 36.5,51" fill="none" stroke="#2b5400" stroke-width="1.8" stroke-linejoin="miter"/>
+
+  <!-- Orthogonal wire -->
+  <line x1="43" y1="36.5" x2="54.2" y2="36.5" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Blue-A Control/Compute block -->
+  <rect x="56" y="22" width="24" height="29" fill="#e8f6ff" stroke="#004455" stroke-width="2"/>
+  <text x="68" y="41.5" font-family="'Times New Roman', Times, serif" font-size="14" font-weight="700" text-anchor="middle" fill="#004455">CB</text>
+
+  <!-- Orthogonal wire into Orange-A Mux trapezoid -->
+  <line x1="80" y1="36.5" x2="90.2" y2="36.5" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+  <polygon points="92,22 107,27 107,46 92,51" fill="#ffedd7" stroke="#9e5500" stroke-width="2" stroke-linejoin="miter"/>
+
+  <!-- Bottom half: Batten scientific plot motif (future batten-plot) -->
+  <!-- Subtle horizontal gridlines behind bars -->
+  <line x1="24" y1="81" x2="105" y2="81" stroke="#e6e6e6" stroke-width="1.2"/>
+  <line x1="24" y1="92.5" x2="105" y2="92.5" stroke="#e6e6e6" stroke-width="1.2"/>
+
+  <!-- Bars in authentic cbatten.gpl saturated hues with crisp dark strokes -->
+  <rect x="30" y="88" width="13" height="16" fill="#1bb7df" stroke="#004455" stroke-width="1.7"/>
+  <rect x="49" y="79" width="13" height="25" fill="#5ca212" stroke="#2b5400" stroke-width="1.7"/>
+  <rect x="68" y="84" width="13" height="20" fill="#df851b" stroke="#9e5500" stroke-width="1.7"/>
+  <rect x="87" y="73" width="13" height="31" fill="#c51717" stroke="#800000" stroke-width="1.7"/>
+
+  <!-- Tight L-axes drawn cleanly on top of bar bases -->
+  <polyline points="23,72 23,104 106,104" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

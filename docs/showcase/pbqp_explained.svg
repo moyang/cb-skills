@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     viewBox="-1 -2 689 271" width="689" height="271" role="img">
+  <title>Partitioned Boolean Quadratic Programming (PBQP)</title>
+  <desc>Open-canvas academic paper figure explaining PBQP formulation, R0/R1/R2/RN graph reductions, and worked LIFO back-propagation.</desc>
+  <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" inkscape:document-units="px" showgrid="true">
+    <inkscape:grid type="xygrid" spacingx="10" spacingy="10" empspacing="5" snapvisiblegridlinesonly="true"/>
+  </sodipodi:namedview>
+  <defs>
+    <marker id="arrow_000000_xs" viewBox="0 0 4.8 3.6" markerWidth="4.8" markerHeight="3.6" refX="4.8" refY="1.8" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M 0,0 L 4.8,1.8 L 0,3.6 z" fill="#000000"/>
+  </marker>
+    <marker id="arrow_544300_xs" viewBox="0 0 4.8 3.6" markerWidth="4.8" markerHeight="3.6" refX="4.8" refY="1.8" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M 0,0 L 4.8,1.8 L 0,3.6 z" fill="#544300"/>
+  </marker>
+    <marker id="arrow_1b75bc_xs" viewBox="0 0 4.8 3.6" markerWidth="4.8" markerHeight="3.6" refX="4.8" refY="1.8" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M 0,0 L 4.8,1.8 L 0,3.6 z" fill="#1b75bc"/>
+  </marker>
+  </defs>
+  <rect id="canvas-bg" x="-1" y="-2" width="689" height="271" fill="#ffffff" stroke="none"/>
+  <g id="layer-containers" inkscape:groupmode="layer" inkscape:label="Containers &amp; Frames">
+    <g id="box_48" data-kind="node">
+    <rect x="256" y="6" width="222" height="44" rx="4" ry="4" fill="#fffbd7" stroke="#544300" stroke-width="1"/>
+  </g>
+    <g id="box_51" data-kind="node">
+    <rect x="256" y="56" width="222" height="55" rx="4" ry="4" fill="#fffbd7" stroke="#544300" stroke-width="1"/>
+  </g>
+    <g id="box_55" data-kind="node">
+    <rect x="256" y="117" width="222" height="69" rx="4" ry="4" fill="#fffbd7" stroke="#544300" stroke-width="1"/>
+  </g>
+    <g id="box_61" data-kind="node">
+    <rect x="256" y="192" width="222" height="50" rx="4" ry="4" fill="#fffbd7" stroke="#544300" stroke-width="1" stroke-dasharray="3.5,2.2"/>
+  </g>
+    <g id="box_63" data-kind="node">
+    <rect x="498" y="6" width="124" height="64" fill="#ffffff" stroke="#000000" stroke-width="0.95"/>
+  </g>
+    <g id="box_66" data-kind="node">
+    <rect x="498" y="78" width="124" height="62" fill="#ffffff" stroke="#000000" stroke-width="0.95"/>
+  </g>
+    <g id="box_70" data-kind="node">
+    <rect x="498" y="148" width="182" height="94" fill="#ecffd7" stroke="#2b5400" stroke-width="1.05"/>
+  </g>
+  </g>
+  <g id="layer-wires" inkscape:groupmode="layer" inkscape:label="Wires &amp; Buses">
+    <path d="M 54.5,58 L 108.5,58" fill="none" stroke="#c51717" stroke-width="1.6" stroke-linejoin="miter"/>
+    <path d="M 135.5,58 L 189.5,58" fill="none" stroke="#1b75bc" stroke-width="1.5" stroke-linejoin="miter" stroke-dasharray="3.5,2.5"/>
+    <path d="M 8,128 L 236,128" fill="none" stroke="#b3b3b3" stroke-width="0.75" stroke-linejoin="miter" stroke-dasharray="3.5,2.5"/>
+    <path d="M 246,8 L 246,240" fill="none" stroke="#b3b3b3" stroke-width="0.7" stroke-linejoin="miter" stroke-dasharray="3.5,2.5"/>
+    <path d="M 286.5,34 L 310,34" fill="none" stroke="#000000" stroke-width="1.05" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 274,86 L 303,86" fill="none" stroke="#000000" stroke-width="1.15" stroke-linejoin="miter"/>
+    <path d="M 311.5,86 L 329,86" fill="none" stroke="#000000" stroke-width="1.05" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 269,163.5 L 284,145.5 L 299,163.5" fill="none" stroke="#000000" stroke-width="1.15" stroke-linejoin="miter"/>
+    <path d="M 304.5,154.5 L 316,154.5" fill="none" stroke="#000000" stroke-width="1.05" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 322,163.5 L 334,145.5" fill="none" stroke="#1b75bc" stroke-width="1.35" stroke-linejoin="miter"/>
+    <path d="M 290,224 L 270,213" fill="none" stroke="#000000" stroke-width="1.05" stroke-linejoin="miter"/>
+    <circle cx="270" cy="213" r="2.2" fill="#000000"/>
+    <path d="M 290,224 L 310,213" fill="none" stroke="#000000" stroke-width="1.05" stroke-linejoin="miter"/>
+    <circle cx="310" cy="213" r="2.2" fill="#000000"/>
+    <path d="M 290,224 L 270,235" fill="none" stroke="#000000" stroke-width="1.05" stroke-linejoin="miter"/>
+    <circle cx="270" cy="235" r="2.2" fill="#000000"/>
+    <path d="M 290,224 L 310,235" fill="none" stroke="#000000" stroke-width="1.05" stroke-linejoin="miter"/>
+    <circle cx="310" cy="235" r="2.2" fill="#000000"/>
+    <path d="M 315,224 L 330,224" fill="none" stroke="#000000" stroke-width="1.05" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 488,8 L 488,240" fill="none" stroke="#b3b3b3" stroke-width="0.7" stroke-linejoin="miter" stroke-dasharray="3.5,2.5"/>
+    <path d="M 530,34 L 590,34" fill="none" stroke="#c51717" stroke-width="1.5" stroke-linejoin="miter"/>
+    <path d="M 560,70 L 560,78" fill="none" stroke="#000000" stroke-width="1.05" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 560,140 L 560,148" fill="none" stroke="#000000" stroke-width="1.05" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 622,58 L 634,58" fill="none" stroke="#544300" stroke-width="1.05" stroke-linejoin="miter" marker-end="url(#arrow_544300_xs)"/>
+    <path d="M 622,88 L 634,88" fill="none" stroke="#544300" stroke-width="1.05" stroke-linejoin="miter" marker-end="url(#arrow_544300_xs)"/>
+    <path d="M 657,102 L 657,148" fill="none" stroke="#1b75bc" stroke-width="1.2" stroke-linejoin="miter" marker-end="url(#arrow_1b75bc_xs)"/>
+  </g>
+  <g id="layer-blocks" inkscape:groupmode="layer" inkscape:label="Modules &amp; Primitives">
+    <g id="state_1" data-kind="state">
+    <circle cx="41" cy="58" r="13.5" fill="#ffffff" stroke="#000000" stroke-width="0.95"/>
+  </g>
+    <text x="41" y="61.91" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11.5" fill="#000000" text-anchor="middle" font-weight="bold">v<tspan dy="2.2" font-size="8.62">2</tspan></text>
+    <g id="state_2" data-kind="state">
+    <circle cx="122" cy="58" r="13.5" fill="#ffffff" stroke="#000000" stroke-width="0.95"/>
+  </g>
+    <text x="122" y="61.91" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11.5" fill="#000000" text-anchor="middle" font-weight="bold">v<tspan dy="2.2" font-size="8.62">1</tspan></text>
+    <g id="state_3" data-kind="state">
+    <circle cx="203" cy="58" r="13.5" fill="#ffffff" stroke="#000000" stroke-width="0.95"/>
+  </g>
+    <text x="203" y="61.91" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11.5" fill="#000000" text-anchor="middle" font-weight="bold">v<tspan dy="2.2" font-size="8.62">3</tspan></text>
+    <g id="box_4" data-kind="node">
+    <rect x="8" y="102" width="22" height="16" fill="#ccf59f" stroke="#2b5400" stroke-width="0.75"/>
+  </g>
+    <text x="19" y="113.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle" font-weight="bold">1</text>
+    <g id="box_5" data-kind="node">
+    <rect x="30" y="102" width="22" height="16" fill="#e8f6ff" stroke="#004455" stroke-width="0.75"/>
+  </g>
+    <text x="41" y="113.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">3</text>
+    <g id="box_6" data-kind="node">
+    <rect x="52" y="102" width="22" height="16" fill="#e8f6ff" stroke="#004455" stroke-width="0.75"/>
+  </g>
+    <text x="63" y="113.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">4</text>
+    <rect x="8" y="102" width="66" height="16" fill="none" stroke="#004455" stroke-width="0.95"/>
+    <g id="box_7" data-kind="node">
+    <rect x="89" y="102" width="22" height="16" fill="#e8f6ff" stroke="#004455" stroke-width="0.75"/>
+  </g>
+    <text x="100" y="113.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">1</text>
+    <g id="box_8" data-kind="node">
+    <rect x="111" y="102" width="22" height="16" fill="#ccf59f" stroke="#2b5400" stroke-width="0.75"/>
+  </g>
+    <text x="122" y="113.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle" font-weight="bold">2</text>
+    <g id="box_9" data-kind="node">
+    <rect x="133" y="102" width="22" height="16" fill="#e8f6ff" stroke="#004455" stroke-width="0.75"/>
+  </g>
+    <text x="144" y="113.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">5</text>
+    <rect x="89" y="102" width="66" height="16" fill="none" stroke="#004455" stroke-width="0.95"/>
+    <g id="box_10" data-kind="node">
+    <rect x="170" y="102" width="22" height="16" fill="#e8f6ff" stroke="#004455" stroke-width="0.75"/>
+  </g>
+    <text x="181" y="113.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">3</text>
+    <g id="box_11" data-kind="node">
+    <rect x="192" y="102" width="22" height="16" fill="#ccf59f" stroke="#2b5400" stroke-width="0.75"/>
+  </g>
+    <text x="203" y="113.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle" font-weight="bold">1</text>
+    <g id="box_12" data-kind="node">
+    <rect x="214" y="102" width="22" height="16" fill="#e8f6ff" stroke="#004455" stroke-width="0.75"/>
+  </g>
+    <text x="225" y="113.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">5</text>
+    <rect x="170" y="102" width="66" height="16" fill="none" stroke="#004455" stroke-width="0.95"/>
+    <g id="box_13" data-kind="node">
+    <rect x="8" y="152" width="26" height="16" fill="#f2f2f2" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="21" y="163.2" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.4" fill="#000000" text-anchor="middle" font-style="italic">v<tspan dy="2.2" font-size="7.05">1</tspan><tspan dy="-2.2">\v</tspan><tspan dy="2.2" font-size="7.05">2</tspan></text>
+    <g id="box_14" data-kind="node">
+    <rect x="34" y="152" width="26" height="16" fill="#f2f2f2" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="47" y="163.54" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle" font-weight="bold">r0</text>
+    <g id="box_15" data-kind="node">
+    <rect x="60" y="152" width="26" height="16" fill="#f2f2f2" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="73" y="163.54" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle" font-weight="bold">r1</text>
+    <g id="box_16" data-kind="node">
+    <rect x="86" y="152" width="26" height="16" fill="#f2f2f2" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="99" y="163.54" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle" font-weight="bold">sp</text>
+    <g id="box_17" data-kind="node">
+    <rect x="8" y="168" width="26" height="16" fill="#f2f2f2" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="21" y="179.54" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle" font-weight="bold">r0</text>
+    <g id="box_18" data-kind="node">
+    <rect x="34" y="168" width="26" height="16" fill="#fed9d9" stroke="#800000" stroke-width="0.75"/>
+  </g>
+    <text x="47" y="179.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle" font-weight="bold">∞</text>
+    <g id="box_19" data-kind="node">
+    <rect x="60" y="168" width="26" height="16" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="73" y="179.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">0</text>
+    <g id="box_20" data-kind="node">
+    <rect x="86" y="168" width="26" height="16" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="99" y="179.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">0</text>
+    <g id="box_21" data-kind="node">
+    <rect x="8" y="184" width="26" height="16" fill="#f2f2f2" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="21" y="195.54" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle" font-weight="bold">r1</text>
+    <g id="box_22" data-kind="node">
+    <rect x="34" y="184" width="26" height="16" fill="#ccf59f" stroke="#2b5400" stroke-width="0.75"/>
+  </g>
+    <text x="47" y="195.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle" font-weight="bold">0</text>
+    <g id="box_23" data-kind="node">
+    <rect x="60" y="184" width="26" height="16" fill="#fed9d9" stroke="#800000" stroke-width="0.75"/>
+  </g>
+    <text x="73" y="195.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle" font-weight="bold">∞</text>
+    <g id="box_24" data-kind="node">
+    <rect x="86" y="184" width="26" height="16" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="99" y="195.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">0</text>
+    <g id="box_25" data-kind="node">
+    <rect x="8" y="200" width="26" height="16" fill="#f2f2f2" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="21" y="211.54" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle" font-weight="bold">sp</text>
+    <g id="box_26" data-kind="node">
+    <rect x="34" y="200" width="26" height="16" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="47" y="211.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">0</text>
+    <g id="box_27" data-kind="node">
+    <rect x="60" y="200" width="26" height="16" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="73" y="211.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">0</text>
+    <g id="box_28" data-kind="node">
+    <rect x="86" y="200" width="26" height="16" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="99" y="211.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">0</text>
+    <rect x="8" y="152" width="104" height="64" fill="none" stroke="#000000" stroke-width="1.05"/>
+    <g id="box_29" data-kind="node">
+    <rect x="132" y="152" width="26" height="16" fill="#f2f2f2" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="145" y="163.2" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.4" fill="#000000" text-anchor="middle" font-style="italic">v<tspan dy="2.2" font-size="7.05">1</tspan><tspan dy="-2.2">\v</tspan><tspan dy="2.2" font-size="7.05">3</tspan></text>
+    <g id="box_30" data-kind="node">
+    <rect x="158" y="152" width="26" height="16" fill="#f2f2f2" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="171" y="163.54" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle" font-weight="bold">r0</text>
+    <g id="box_31" data-kind="node">
+    <rect x="184" y="152" width="26" height="16" fill="#f2f2f2" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="197" y="163.54" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle" font-weight="bold">r1</text>
+    <g id="box_32" data-kind="node">
+    <rect x="210" y="152" width="26" height="16" fill="#f2f2f2" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="223" y="163.54" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle" font-weight="bold">sp</text>
+    <g id="box_33" data-kind="node">
+    <rect x="132" y="168" width="26" height="16" fill="#f2f2f2" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="145" y="179.54" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle" font-weight="bold">r0</text>
+    <g id="box_34" data-kind="node">
+    <rect x="158" y="168" width="26" height="16" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="171" y="179.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">0</text>
+    <g id="box_35" data-kind="node">
+    <rect x="184" y="168" width="26" height="16" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="197" y="179.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">2</text>
+    <g id="box_36" data-kind="node">
+    <rect x="210" y="168" width="26" height="16" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="223" y="179.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">2</text>
+    <g id="box_37" data-kind="node">
+    <rect x="132" y="184" width="26" height="16" fill="#f2f2f2" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="145" y="195.54" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle" font-weight="bold">r1</text>
+    <g id="box_38" data-kind="node">
+    <rect x="158" y="184" width="26" height="16" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="171" y="195.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">2</text>
+    <g id="box_39" data-kind="node">
+    <rect x="184" y="184" width="26" height="16" fill="#ccf59f" stroke="#2b5400" stroke-width="0.75"/>
+  </g>
+    <text x="197" y="195.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle" font-weight="bold">0</text>
+    <g id="box_40" data-kind="node">
+    <rect x="210" y="184" width="26" height="16" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="223" y="195.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">2</text>
+    <g id="box_41" data-kind="node">
+    <rect x="132" y="200" width="26" height="16" fill="#f2f2f2" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="145" y="211.54" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle" font-weight="bold">sp</text>
+    <g id="box_42" data-kind="node">
+    <rect x="158" y="200" width="26" height="16" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="171" y="211.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">2</text>
+    <g id="box_43" data-kind="node">
+    <rect x="184" y="200" width="26" height="16" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="197" y="211.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">2</text>
+    <g id="box_44" data-kind="node">
+    <rect x="210" y="200" width="26" height="16" fill="#ffffff" stroke="#000000" stroke-width="0.75"/>
+  </g>
+    <text x="223" y="211.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">0</text>
+    <rect x="132" y="152" width="104" height="64" fill="none" stroke="#000000" stroke-width="1.05"/>
+    <g id="box_45" data-kind="node">
+    <rect x="26" y="226" width="10" height="10" fill="#fed9d9" stroke="#800000" stroke-width="0.75"/>
+  </g>
+    <g id="box_46" data-kind="node">
+    <rect x="96" y="226" width="10" height="10" fill="#e8f6ff" stroke="#004455" stroke-width="0.75"/>
+  </g>
+    <g id="box_47" data-kind="node">
+    <rect x="174" y="226" width="10" height="10" fill="#ccf59f" stroke="#2b5400" stroke-width="0.75"/>
+  </g>
+    <g id="state_49" data-kind="state">
+    <circle cx="277" cy="34" r="9.2" fill="#ffffff" stroke="#000000" stroke-width="0.95"/>
+  </g>
+    <text x="277" y="37.47" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.2" fill="#000000" text-anchor="middle" font-weight="bold">u</text>
+    <g id="box_50" data-kind="node">
+    <rect x="310" y="24" width="24" height="20" fill="#ccf59f" stroke="#2b5400" stroke-width="0.85"/>
+  </g>
+    <text x="322" y="37.54" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle" font-weight="bold">k*<tspan dy="2.2" font-size="7.8">u</tspan></text>
+    <g id="state_52" data-kind="state">
+    <circle cx="274" cy="86" r="8.2" fill="#ffffff" stroke="#000000" stroke-width="0.95"/>
+  </g>
+    <text x="274" y="89.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#000000" text-anchor="middle" font-weight="bold">v</text>
+    <g id="state_53" data-kind="state">
+    <circle cx="303" cy="86" r="8.2" fill="#fed9d9" stroke="#800000" stroke-width="0.95"/>
+  </g>
+    <text x="303" y="89.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#000000" text-anchor="middle" font-weight="bold">u</text>
+    <g id="state_54" data-kind="state">
+    <circle cx="338" cy="86" r="8.8" fill="#e8f6ff" stroke="#004455" stroke-width="0.95"/>
+  </g>
+    <text x="338" y="89.4" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle" font-weight="bold">v&apos;</text>
+    <g id="state_56" data-kind="state">
+    <circle cx="269" cy="163.5" r="7.2" fill="#ffffff" stroke="#000000" stroke-width="0.95"/>
+  </g>
+    <text x="269" y="166.7" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.4" fill="#000000" text-anchor="middle" font-weight="bold">v</text>
+    <g id="state_57" data-kind="state">
+    <circle cx="284" cy="145.5" r="7.2" fill="#fed9d9" stroke="#800000" stroke-width="0.95"/>
+  </g>
+    <text x="284" y="148.7" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.4" fill="#000000" text-anchor="middle" font-weight="bold">u</text>
+    <g id="state_58" data-kind="state">
+    <circle cx="299" cy="163.5" r="7.2" fill="#ffffff" stroke="#000000" stroke-width="0.95"/>
+  </g>
+    <text x="299" y="166.7" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.4" fill="#000000" text-anchor="middle" font-weight="bold">w</text>
+    <g id="state_59" data-kind="state">
+    <circle cx="322" cy="163.5" r="7" fill="#ffffff" stroke="#000000" stroke-width="0.95"/>
+  </g>
+    <text x="322" y="166.63" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.2" fill="#000000" text-anchor="middle" font-weight="bold">v</text>
+    <g id="state_60" data-kind="state">
+    <circle cx="334" cy="145.5" r="7" fill="#ffffff" stroke="#000000" stroke-width="0.95"/>
+  </g>
+    <text x="334" y="148.63" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.2" fill="#000000" text-anchor="middle" font-weight="bold">w</text>
+    <g id="state_62" data-kind="state">
+    <circle cx="290" cy="224" r="8.2" fill="#fed9d9" stroke="#800000" stroke-width="0.95"/>
+  </g>
+    <text x="290" y="227.26" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.6" fill="#000000" text-anchor="middle" font-weight="bold">u</text>
+    <g id="state_64" data-kind="state">
+    <circle cx="530" cy="34" r="8.6" fill="#ffffff" stroke="#000000" stroke-width="0.95"/>
+  </g>
+    <text x="530" y="37.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#000000" text-anchor="middle" font-weight="bold">v<tspan dy="2.2" font-size="7.35">2</tspan></text>
+    <g id="state_65" data-kind="state">
+    <circle cx="590" cy="34" r="8.6" fill="#e8f6ff" stroke="#004455" stroke-width="0.95"/>
+  </g>
+    <text x="590" y="37.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#000000" text-anchor="middle" font-weight="bold">v&apos;<tspan dy="2.2" font-size="7.35">1</tspan></text>
+    <g id="state_67" data-kind="state">
+    <circle cx="524" cy="105" r="8.5" fill="#e8f6ff" stroke="#004455" stroke-width="0.95"/>
+  </g>
+    <text x="524" y="108.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#000000" text-anchor="middle" font-weight="bold">v&apos;<tspan dy="2.2" font-size="7.35">2</tspan></text>
+    <g id="box_68" data-kind="node">
+    <rect x="634" y="46" width="46" height="28" fill="#fffbd7" stroke="#544300" stroke-width="0.95"/>
+  </g>
+    <text x="657" y="58.4" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle" font-weight="bold">v<tspan dy="2.2" font-size="7.5">3</tspan><tspan dy="-2.2"> (R1)</tspan></text>
+    <text x="657" y="69.56" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9" fill="#404040" text-anchor="middle" font-style="italic">1st in</text>
+    <g id="box_69" data-kind="node">
+    <rect x="634" y="74" width="46" height="28" fill="#fffbd7" stroke="#544300" stroke-width="1.35"/>
+  </g>
+    <text x="657" y="85.9" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle" font-weight="bold">v<tspan dy="2.2" font-size="7.5">1</tspan><tspan dy="-2.2"> (R1)</tspan></text>
+    <text x="657" y="97.06" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9" fill="#004455" text-anchor="middle" font-weight="bold" font-style="italic">top</text>
+    <g id="box_71" data-kind="node">
+    <rect x="504" y="217" width="170" height="19" fill="#ccf59f" stroke="#2b5400" stroke-width="0.85"/>
+  </g>
+    <text x="589" y="230.07" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle" font-weight="bold">Opt: 1 + 2 + 1 + 0 + 0 = 4</text>
+  </g>
+  <g id="layer-annotations" inkscape:groupmode="layer" inkscape:label="Labels &amp; Annotations">
+    <text x="122" y="17.74" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11" fill="#000000" text-anchor="middle" font-weight="bold">min Σ<tspan dy="2.2" font-size="8.25">u</tspan><tspan dy="-2.2"> x</tspan><tspan dy="2.2" font-size="8.25">u</tspan><tspan dy="-5.4" font-size="8.25">T</tspan><tspan dy="3.2"> c</tspan><tspan dy="2.2" font-size="8.25">u</tspan><tspan dy="-2.2"> + Σ</tspan><tspan dy="2.2" font-size="8.25">(u,v)</tspan><tspan dy="-2.2"> x</tspan><tspan dy="2.2" font-size="8.25">u</tspan><tspan dy="-5.4" font-size="8.25">T</tspan><tspan dy="3.2"> C</tspan><tspan dy="2.2" font-size="8.25">uv</tspan><tspan dy="-2.2"> x</tspan><tspan dy="2.2" font-size="8.25">v</tspan></text>
+    <text x="122" y="31.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#404040" text-anchor="middle" font-style="italic">x<tspan dy="2.2" font-size="7.35">u</tspan><tspan dy="-2.2"> ∈ {0, 1}</tspan><tspan dy="-3.2" font-size="7.35">d(u)</tspan><tspan dy="3.2">,   Σ</tspan><tspan dy="2.2" font-size="7.35">k</tspan><tspan dy="-2.2"> x</tspan><tspan dy="2.2" font-size="7.35">u,k</tspan><tspan dy="-2.2"> = 1   ({r0, r1, sp})</tspan></text>
+    <text x="81.5" y="51.97" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.2" fill="#800000" text-anchor="middle" font-weight="bold">C<tspan dy="2.2" font-size="7.65">12</tspan><tspan dy="-2.2"> (≠)</tspan></text>
+    <text x="162.5" y="51.97" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.2" fill="#004455" text-anchor="middle" font-weight="bold">C<tspan dy="2.2" font-size="7.65">13</tspan><tspan dy="-2.2"> (=)</tspan></text>
+    <text x="122" y="85.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#404040" text-anchor="middle" font-style="italic">Node costs [ r0 | r1 | sp ]</text>
+    <text x="41" y="96.76" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.2" fill="#000000" text-anchor="middle">c<tspan dy="2.2" font-size="7.65">2</tspan></text>
+    <text x="122" y="96.76" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.2" fill="#000000" text-anchor="middle">c<tspan dy="2.2" font-size="7.65">1</tspan></text>
+    <text x="203" y="96.76" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.2" fill="#000000" text-anchor="middle">c<tspan dy="2.2" font-size="7.65">3</tspan></text>
+    <text x="60" y="145.69" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#800000" text-anchor="middle" font-weight="bold">C<tspan dy="2.2" font-size="7.88">12</tspan><tspan dy="-2.2"> (Interf.)</tspan></text>
+    <text x="184" y="145.69" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#004455" text-anchor="middle" font-weight="bold">C<tspan dy="2.2" font-size="7.88">13</tspan><tspan dy="-2.2"> (Move)</tspan></text>
+    <text x="39" y="234.26" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.6" fill="#000000" text-anchor="start">∞ / elim.</text>
+    <text x="109" y="234.26" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.6" fill="#000000" text-anchor="start">cost / fold</text>
+    <text x="187" y="234.26" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.6" fill="#000000" text-anchor="start">optimal</text>
+    <text x="262" y="18.57" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="start" font-weight="bold">R0  (deg = 0, exact)</text>
+    <text x="342" y="37.57" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="start" font-weight="bold">k*<tspan dy="2.2" font-size="7.88">u</tspan><tspan dy="-2.2"> = argmin</tspan><tspan dy="2.2" font-size="7.88">i</tspan><tspan dy="-2.2"> c</tspan><tspan dy="2.2" font-size="7.88">u</tspan><tspan dy="-2.2">[i]</tspan></text>
+    <text x="262" y="69.07" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="start" font-weight="bold">R1  (deg = 1, exact)</text>
+    <text x="306" y="105.73" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#404040" text-anchor="middle" font-style="italic">push u</text>
+    <text x="354" y="85.04" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="start" font-weight="bold">c&apos;<tspan dy="2.2" font-size="7.8">v</tspan><tspan dy="-2.2">[j] += min</tspan><tspan dy="2.2" font-size="7.8">i</tspan><tspan dy="-2.2">(</tspan></text>
+    <text x="360" y="99.04" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="start" font-weight="bold">c<tspan dy="2.2" font-size="7.8">u</tspan><tspan dy="-2.2">[i] + C</tspan><tspan dy="2.2" font-size="7.8">uv</tspan><tspan dy="-2.2">[i,j])</tspan></text>
+    <text x="262" y="130.07" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="start" font-weight="bold">R2  (deg = 2, exact)</text>
+    <text x="300" y="180.73" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#404040" text-anchor="middle" font-style="italic">push u</text>
+    <text x="349" y="151.47" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.2" fill="#000000" text-anchor="start" font-weight="bold">C&apos;<tspan dy="2.2" font-size="7.65">vw</tspan><tspan dy="-2.2">[j,k] += min</tspan><tspan dy="2.2" font-size="7.65">i</tspan><tspan dy="-2.2">(</tspan></text>
+    <text x="351" y="165.23" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="start" font-weight="bold">c<tspan dy="2.2" font-size="7.12">u</tspan><tspan dy="-2.2">[i]+C</tspan><tspan dy="2.2" font-size="7.12">uv</tspan><tspan dy="-2.2">[i,j]+C</tspan><tspan dy="2.2" font-size="7.12">uw</tspan><tspan dy="-2.2">[i,k])</tspan></text>
+    <text x="349" y="180.7" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.4" fill="#2b5400" text-anchor="start" font-style="italic">Exact on series-parallel</text>
+    <text x="262" y="205.57" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="start" font-weight="bold">RN  (deg ≥ 3, heuristic)</text>
+    <text x="336" y="220.5" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.3" fill="#000000" text-anchor="start" font-weight="bold">Heuristic pick u,</text>
+    <text x="336" y="234.47" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.2" fill="#000000" text-anchor="start">assign k<tspan dy="2.2" font-size="7.65">u</tspan><tspan dy="-2.2">, fold nbrs.</tspan></text>
+    <text x="503" y="18.57" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#004455" text-anchor="start" font-weight="bold">1. R1: v<tspan dy="2.2" font-size="7.88">3</tspan><tspan dy="-2.2"> → v</tspan><tspan dy="2.2" font-size="7.88">1</tspan></text>
+    <text x="560" y="28.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#800000" text-anchor="middle" font-weight="bold">C<tspan dy="2.2" font-size="7.35">12</tspan></text>
+    <text x="560" y="52.4" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle">c&apos;<tspan dy="2.2" font-size="7.5">1</tspan><tspan dy="-2.2"> = c</tspan><tspan dy="2.2" font-size="7.5">1</tspan><tspan dy="-2.2"> + [3, 1, 3]</tspan></text>
+    <text x="560" y="64" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.3" fill="#2b5400" text-anchor="middle" font-weight="bold">= [4, 3, 8]</text>
+    <text x="503" y="90.57" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#004455" text-anchor="start" font-weight="bold">2. R1: v&apos;<tspan dy="2.2" font-size="7.88">1</tspan><tspan dy="-2.2"> → v</tspan><tspan dy="2.2" font-size="7.88">2</tspan></text>
+    <text x="540" y="108.5" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.3" fill="#2b5400" text-anchor="start" font-weight="bold" font-style="italic">deg = 0</text>
+    <text x="560" y="123.4" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle">c&apos;<tspan dy="2.2" font-size="7.5">2</tspan><tspan dy="-2.2"> = c</tspan><tspan dy="2.2" font-size="7.5">2</tspan><tspan dy="-2.2"> + [3, 4, 3]</tspan></text>
+    <text x="560" y="135" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.3" fill="#2b5400" text-anchor="middle" font-weight="bold">= [4, 7, 7]</text>
+    <text x="657" y="28.4" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#544300" text-anchor="middle" font-weight="bold">LIFO</text>
+    <text x="657" y="40.54" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle" font-weight="bold">Stack</text>
+    <rect x="646.76" y="117.9" width="20.48" height="12.2" fill="#ffffff" stroke="none"/>
+  <text x="657" y="127.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#004455" text-anchor="middle">Pop</text>
+    <text x="589" y="161.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#2b5400" text-anchor="middle" font-weight="bold">3. R0 &amp; Back-Prop</text>
+    <text x="504" y="176.47" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.2" fill="#000000" text-anchor="start" font-weight="bold">R0(v&apos;<tspan dy="2.2" font-size="7.65">2</tspan><tspan dy="-2.2">): [4,7,7] → v</tspan><tspan dy="2.2" font-size="7.65">2</tspan><tspan dy="-2.2">=r0</tspan></text>
+    <text x="504" y="191.47" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.2" fill="#000000" text-anchor="start" font-weight="bold">Pop v<tspan dy="2.2" font-size="7.65">1</tspan><tspan dy="-2.2">: [∞,3,8] → v</tspan><tspan dy="2.2" font-size="7.65">1</tspan><tspan dy="-2.2">=r1</tspan></text>
+    <text x="504" y="206.47" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.2" fill="#000000" text-anchor="start" font-weight="bold">Pop v<tspan dy="2.2" font-size="7.65">3</tspan><tspan dy="-2.2">: [5,1,7] → v</tspan><tspan dy="2.2" font-size="7.65">3</tspan><tspan dy="-2.2">=r1</tspan></text>
+    <text x="122" y="257.42" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.8" fill="#000000" text-anchor="middle" font-weight="bold">(a) PBQP Graph &amp; Cost Matrices</text>
+    <text x="367" y="257.42" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.8" fill="#000000" text-anchor="middle" font-weight="bold">(b) Reduction Rules</text>
+    <text x="589" y="257.42" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.8" fill="#000000" text-anchor="middle" font-weight="bold">(c) Worked Trace &amp; Back-Prop</text>
+  </g>
+</svg>
