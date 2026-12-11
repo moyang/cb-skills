@@ -65,10 +65,10 @@ def expert_block(x, y, w, h, idx, active_slots, idle=False):
         return node
 
     node = d.box(x, y, w, h, "", style=EXP["style"], sw=0.85, rx=0)
-    d.math_text(node.cx, node.y + 11.5, f"FFN E_{{{idx}}}", fs=10.5, color="black", layer="blocks")
-    sw_cell, sh_cell = 18.0, 10.5
+    d.math_text(node.cx, node.y + 10.5, f"FFN E_{{{idx}}}", fs=10.5, color="black", layer="blocks")
+    sw_cell, sh_cell = 18.0, 12.5
     gx = node.cx - sw_cell
-    gy = node.y + h - sh_cell - 4.0
+    gy = node.y + h - sh_cell - 3.5
     hl = {}
     lbls = []
     for s_i, tok in enumerate(active_slots):
@@ -98,9 +98,9 @@ d.container(12, 14, 132, 201, "", style="neutral", dashed=True,
             fill="white", stroke="gray_divider", sw=0.80, rx=0)
 d.math_text(138, 25, "× L", fs=10.2, anchor="end", color="black", layer="annotations")
 
-# Input x cleanly outside below the y=215 dashed scope
-d.wire([(a_cx, 226), (a_cx, 196)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
-d.math_text(a_cx + 9, 221.5, "x", fs=10.8, color="black")
+# Input x cleanly outside below the y=215 dashed scope (generous 6px gap above caption a)
+d.wire([(a_cx, 224), (a_cx, 196)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
+d.math_text(a_cx + 9, 220.0, "x", fs=10.8, color="black")
 
 # Sub-block 1: neutral dense backbone (RMSNorm in #f5f5f5, Multi-Head Attn in calm #e6e6e6)
 norm1 = d.box(a_bx, 176, a_bw, 20, "RMSNorm", style="paper_gray", sw=0.85, fs=10.5)
@@ -249,23 +249,23 @@ disp = d.box(d0_x, 54, tot_w, 22, "All-to-All (Dispatch)", style=COMM["style"], 
 d.connect(dev0.s, (d0_cx, disp.y), color="black", sw=0.90, arrow_size="xs")
 d.connect(dev1.s, (d1_cx, disp.y), color="black", sw=0.90, arrow_size="xs")
 
-# Sharded Local Experts — Yellow A (linked to FFN E0-E2 in b and Sparse MoE FFN in a!)
-c_ey, c_eh, c_ew = 98.0, 38.0, 40.0
+# Sharded Local Experts — Yellow A with generous 12.5px micro-token strips & balanced inner padding
+c_ey, c_eh, c_ew = 97.0, 40.0, 40.0
 ce0 = d.box(d0_x + 2,       c_ey, c_ew, c_eh, "", style=EXP["style"], sw=0.85)
-d.math_text(ce0.cx, c_ey + 12, "E_{0}", fs=10.5, color="black", layer="blocks")
-d.micro_tokens(ce0.cx - 10, c_ey + 22, n=1, cell_w=20, cell_h=10.5, highlights={0: T1["fill_b"]}, labels=["t_{1}"], fs=8.5, sw=0.65)
+d.math_text(ce0.cx, c_ey + 11.0, "E_{0}", fs=10.5, color="black", layer="blocks")
+d.micro_tokens(ce0.cx - 10, c_ey + 23.0, n=1, cell_w=20, cell_h=12.5, highlights={0: T1["fill_b"]}, labels=["t_{1}"], fs=8.5, sw=0.65)
 
 ce1 = d.box(d0_x + dw - 42, c_ey, c_ew, c_eh, "", style=EXP["style"], sw=0.85)
-d.math_text(ce1.cx, c_ey + 12, "E_{1}", fs=10.5, color="black", layer="blocks")
-d.micro_tokens(ce1.cx - 10, c_ey + 22, n=1, cell_w=20, cell_h=10.5, highlights={0: T2["fill_b"]}, labels=["t_{2}"], fs=8.5, sw=0.65)
+d.math_text(ce1.cx, c_ey + 11.0, "E_{1}", fs=10.5, color="black", layer="blocks")
+d.micro_tokens(ce1.cx - 10, c_ey + 23.0, n=1, cell_w=20, cell_h=12.5, highlights={0: T2["fill_b"]}, labels=["t_{2}"], fs=8.5, sw=0.65)
 
 ce2 = d.box(d1_x + 2,       c_ey, c_ew, c_eh, "", style=EXP["style"], sw=0.85)
-d.math_text(ce2.cx, c_ey + 12, "E_{2}", fs=10.5, color="black", layer="blocks")
-d.micro_tokens(ce2.cx - 16, c_ey + 22, n=2, cell_w=16, cell_h=10.5, highlights={0: T1["fill_b"], 1: T2["fill_b"]}, labels=["t_{1}", "t_{2}"], fs=8.2, sw=0.65)
+d.math_text(ce2.cx, c_ey + 11.0, "E_{2}", fs=10.5, color="black", layer="blocks")
+d.micro_tokens(ce2.cx - 16, c_ey + 23.0, n=2, cell_w=16, cell_h=12.5, highlights={0: T1["fill_b"], 1: T2["fill_b"]}, labels=["t_{1}", "t_{2}"], fs=8.2, sw=0.65)
 
 ce3 = d.box(d1_x + dw - 42, c_ey, c_ew, c_eh, "", style="paper_gray", dashed=True, sw=0.80)
-d.math_text(ce3.cx, c_ey + 12, "E_{3}", fs=10.5, color="gray_dark", layer="blocks")
-d.text(ce3.cx, c_ey + 26, "idle", fs=9.0, italic=True, color="gray_dark", layer="blocks")
+d.math_text(ce3.cx, c_ey + 11.5, "E_{3}", fs=10.5, color="gray_dark", layer="blocks")
+d.text(ce3.cx, c_ey + 27.5, "idle", fs=9.0, italic=True, color="gray_dark", layer="blocks")
 
 # Dispatch -> Local Experts wires (pure #000000 black arrows centered directly over micro-token slots!)
 e2_t1_x = ce2.cx - 8.0

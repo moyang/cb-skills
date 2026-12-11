@@ -319,10 +319,39 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
                         bx0, bx1 = x - tw, x
                     else:
                         bx0, bx1 = x, x + tw
-                    by0, by1 = y - fs * 0.78, y + fs * 0.22
+                    # Track exact cumulative <tspan dy="..."> shifts so subscripts/superscripts are measured accurately!
+                    cur_dy = 0.0
+                    max_sub_bot = 0.0
+                    min_sup_top = 0.0
+                    has_sub = False
+                    has_sup = False
+                    has_upper = any(c.isupper() or c.isdigit() for c in txt)
+                    has_asc = has_upper or any(c in "bdfhkltΣΠ∫()[]" for c in txt)
+                    has_desc = any(c in "gjpqy" for c in txt)
+                    for ch in elem:
+                        if strip_ns(ch.tag) == "tspan":
+                            ch_dy = parse_num(ch.attrib.get("dy")) or 0.0
+                            cur_dy += ch_dy
+                            ch_fs = parse_num(ch.attrib.get("font-size")) or fs
+                            ch_txt = "".join(ch.itertext())
+                            if cur_dy > 0.35:
+                                has_sub = True
+                                ch_desc = 0.18 * ch_fs if any(c in "gjpqy" for c in ch_txt) else 0.02 * ch_fs
+                                max_sub_bot = max(max_sub_bot, cur_dy + ch_desc)
+                            elif cur_dy < -0.35:
+                                has_sup = True
+                                min_sup_top = min(min_sup_top, cur_dy - 0.68 * ch_fs)
+                    # Visual ink top & bottom relative to SVG text baseline y
+                    base_asc = (0.68 if has_upper else (0.58 if has_asc else 0.45)) * fs
+                    base_desc = (0.20 if has_desc else 0.02) * fs
+                    vis_top = y + min(-base_asc, min_sup_top)
+                    vis_bot = y + max(base_desc, max_sub_bot)
+                    by0, by1 = y - fs * 0.78, y + max(fs * 0.22, max_sub_bot)
                     text_items.append({
                         "text": txt, "fs": fs, "x": x, "y": y, "anchor": anc,
                         "bbox": (bx0, by0, bx1, by1), "w": tw,
+                        "vis_top": vis_top, "vis_bot": vis_bot,
+                        "has_sub": has_sub, "has_sup": has_sup,
                     })
 
         for child in elem:
@@ -392,8 +421,10 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
     leaf_rects = [r for i, r in enumerate(solid_rects) if i not in containers]
     solid_leaf_rects = [r for r in leaf_rects if not r["dashed"]]
 
-    # Match text items to leaf boxes for BOTH overflow check AND bloated-box tightness check
+    # Match text items to leaf boxes for horizontal overflow, vertical clearance/centering, AND bloated-box checks
     overflow_count = 0
+    v_cramp_issues: List[str] = []
+    v_offcenter_issues: List[str] = []
     box_to_texts: Dict[int, List[Dict[str, Any]]] = {i: [] for i in range(len(leaf_rects))}
     for ti in text_items:
         cx = (ti["bbox"][0] + ti["bbox"][2]) / 2.0
@@ -413,6 +444,35 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
                     add("error", "typography", "text-overflows-box",
                         f"Label '{ti['text'][:28]}' (est {ti['w']:.0f}px) exceeds box width {owner['w']:.0f}px.",
                         "Widen the box slightly, split into 2 lines, or shorten the label.")
+
+    # Vertical inner-border clearance & optical centering check for text inside leaf boxes
+    # (Catches subscripts/descenders crowding the bottom border of tight chips & micro-token cells!)
+    for idx, r in enumerate(leaf_rects):
+        inside = box_to_texts[idx]
+        if not inside:
+            continue
+        inner_top = r["y"] + r["sw"] / 2.0
+        inner_bot = r["y"] + r["h"] - r["sw"] / 2.0
+        top_clr = min(t["vis_top"] for t in inside) - inner_top
+        bot_clr = inner_bot - max(t["vis_bot"] for t in inside)
+        sample = "/".join(t["text"] for t in inside)[:24]
+        if top_clr < 0.85 or bot_clr < 0.85:
+            v_cramp_issues.append(f"'{sample}' (top={top_clr:.1f}px, bot={bot_clr:.1f}px in h={r['h']:.1f}px)")
+        elif len(inside) == 1 and r["h"] <= 28.0:
+            # Single-line label inside tight box/badge/micro-token: catch visibly cramped or asymmetric vertical padding
+            if min(top_clr, bot_clr) < 1.35:
+                v_cramp_issues.append(f"'{sample}' (top={top_clr:.1f}px, bot={bot_clr:.1f}px in h={r['h']:.1f}px)")
+            elif abs(top_clr - bot_clr) > 2.2 and min(top_clr, bot_clr) < 2.1:
+                v_offcenter_issues.append(f"'{sample}' (top={top_clr:.1f}px vs bot={bot_clr:.1f}px in h={r['h']:.1f}px)")
+
+    if v_cramp_issues:
+        add("error", "typography", "text-vertical-cramped",
+            f"{len(v_cramp_issues)} box label(s) sit too close to top/bottom borders (subscripts/descenders grazing border): {'; '.join(v_cramp_issues[:4])}.",
+            "Increase box/cell height (e.g. micro_tokens cell_h >= 12.5px) and ensure math_text optical centering lifts subscripted labels cleanly.")
+    if v_offcenter_issues:
+        add("warning", "typography", "text-vertical-offcenter",
+            f"{len(v_offcenter_issues)} tight box label(s) are noticeably off-center vertically: {'; '.join(v_offcenter_issues[:4])}.",
+            "Adjust vertical baseline offset or use updated math_text optical centering for subscripted/superscripted labels.")
 
     # Bloated hollow leaf-box check (ignores spanning slim bars h<=32 or w<=32, and multi-port SRAM arrays with >=3 inner labels)
     box_fill_ratios: List[float] = []

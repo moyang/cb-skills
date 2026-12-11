@@ -11,6 +11,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
@@ -48,26 +49,69 @@ function parseArgs(argv) {
   return args;
 }
 
-function applyCropViewBox(svgStr, crop) {
-  if (!crop) return svgStr;
-  const [x0, y0, x1, y1] = crop;
-  const cw = Math.max(1, x1 - x0);
-  const ch = Math.max(1, y1 - y0);
-  return svgStr.replace(/<svg\b([^>]*)>/i, (full, attrs) => {
-    let next = attrs;
-    if (/viewBox\s*=/i.test(next)) {
-      next = next.replace(/viewBox\s*=\s*"[^"]*"/i, `viewBox="${x0} ${y0} ${cw} ${ch}"`);
-    } else {
-      next += ` viewBox="${x0} ${y0} ${cw} ${ch}"`;
-    }
-    if (/\bwidth\s*=/i.test(next)) {
-      next = next.replace(/\bwidth\s*=\s*"[^"]*"/i, `width="${cw}"`);
-    }
-    if (/\bheight\s*=/i.test(next)) {
-      next = next.replace(/\bheight\s*=\s*"[^"]*"/i, `height="${ch}"`);
-    }
-    return `<svg${next}>`;
-  });
+function parseSvgViewBox(svgStr) {
+  const m = svgStr.match(/<svg\b[^>]*\bviewBox\s*=\s*"([^"]+)"/i);
+  if (m) {
+    const p = m[1].trim().split(/[\s,]+/).map(Number);
+    if (p.length === 4 && p.every(Number.isFinite) && p[2] > 0 && p[3] > 0) return p;
+  }
+  const wm = svgStr.match(/<svg\b[^>]*\bwidth\s*=\s*"([0-9.]+)/i);
+  const hm = svgStr.match(/<svg\b[^>]*\bheight\s*=\s*"([0-9.]+)/i);
+  return [0, 0, wm ? parseFloat(wm[1]) : 100, hm ? parseFloat(hm[1]) : 100];
+}
+
+function encodeRgbaToPng(rgba, width, height) {
+  const crcTable = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    crcTable[n] = c >>> 0;
+  }
+  function crc32(buf) {
+    let c = 0xffffffff;
+    for (let i = 0; i < buf.length; i++) c = crcTable[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+  function chunk(type, data) {
+    const out = Buffer.alloc(12 + data.length);
+    out.writeUInt32BE(data.length, 0);
+    out.write(type, 4, 4, 'ascii');
+    data.copy(out, 8);
+    out.writeUInt32BE(crc32(out.subarray(4, 8 + data.length)), 8 + data.length);
+    return out;
+  }
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8; // bit depth
+  ihdr[9] = 6; // RGBA
+  const stride = width * 4;
+  const raw = Buffer.alloc((stride + 1) * height);
+  for (let y = 0; y < height; y++) {
+    raw[y * (stride + 1)] = 0; // filter None
+    Buffer.from(rgba.buffer, rgba.byteOffset + y * stride, stride).copy(raw, y * (stride + 1) + 1);
+  }
+  const sig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  return Buffer.concat([sig, chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
+}
+
+function cropRgbaByViewBox(rgba, fullW, fullH, viewBox, crop) {
+  const [vx, vy, vw, vh] = viewBox;
+  const [cx0, cy0, cx1, cy1] = crop;
+  const sx = fullW / vw;
+  const sy = fullH / vh;
+  const px0 = Math.max(0, Math.min(fullW - 1, Math.floor((cx0 - vx) * sx)));
+  const py0 = Math.max(0, Math.min(fullH - 1, Math.floor((cy0 - vy) * sy)));
+  const px1 = Math.max(px0 + 1, Math.min(fullW, Math.ceil((cx1 - vx) * sx)));
+  const py1 = Math.max(py0 + 1, Math.min(fullH, Math.ceil((cy1 - vy) * sy)));
+  const cw = px1 - px0;
+  const ch = py1 - py0;
+  const sub = new Uint8Array(cw * ch * 4);
+  for (let y = 0; y < ch; y++) {
+    const srcOff = ((py0 + y) * fullW + px0) * 4;
+    sub.set(rgba.subarray(srcOff, srcOff + cw * 4), y * cw * 4);
+  }
+  return { rgba: sub, width: cw, height: ch };
 }
 
 function findCrispFontFiles() {
@@ -286,16 +330,28 @@ function renderWithResvg(svgStr, args) {
     monospaceFamily: process.platform === 'win32' ? 'Consolas' : 'DejaVu Sans Mono',
   };
 
-  const renderSvg = args.crop ? applyCropViewBox(svgStr, args.crop) : svgStr;
   const opts = {
     background: args.bg === 'transparent' ? undefined : args.bg,
     fitTo,
     font: fontOpts,
   };
 
-  const resvg = new Resvg(renderSvg, opts);
+  const resvg = new Resvg(svgStr, opts);
   const rendered = resvg.render();
-  const pngBuf = rendered.asPng();
+  let outW = rendered.width;
+  let outH = rendered.height;
+  let outPixels = rendered.pixels;
+  let pngBuf;
+  if (args.crop) {
+    const vb = parseSvgViewBox(svgStr);
+    const sliced = cropRgbaByViewBox(rendered.pixels, rendered.width, rendered.height, vb, args.crop);
+    outW = sliced.width;
+    outH = sliced.height;
+    outPixels = sliced.rgba;
+    pngBuf = encodeRgbaToPng(outPixels, outW, outH);
+  } else {
+    pngBuf = rendered.asPng();
+  }
   fs.mkdirSync(path.dirname(path.resolve(args.output)), { recursive: true });
   fs.writeFileSync(args.output, pngBuf);
 
@@ -303,15 +359,15 @@ function renderWithResvg(svgStr, args) {
     backend: 'resvg',
     input: path.resolve(args.input),
     output: path.resolve(args.output),
-    width: rendered.width,
-    height: rendered.height,
+    width: outW,
+    height: outH,
     bytes: pngBuf.length,
   };
   if (args.crop) {
     result.crop = args.crop;
   }
   if (args.metrics) {
-    result.metrics = computePixelMetrics(rendered.pixels, rendered.width, rendered.height);
+    result.metrics = computePixelMetrics(outPixels, outW, outH);
   }
   if (args.thumb) {
     // True 1x print-scale thumbnail (<= 560px wide) for cold-read legibility audit

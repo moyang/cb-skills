@@ -484,6 +484,11 @@ class BattenDiagram:
         }
         tokens = re.split(r"(_\{[^}]+\}|\^\{[^}]+\})", str(markup))
         plain = re.sub(r"[_^]\{([^}]+)\}", r"\1", str(markup))
+        has_sub = bool(re.search(r"_\{[^}]+\}", str(markup)))
+        has_sup = bool(re.search(r"\^\{[^}]+\}", str(markup)))
+        base_str = re.sub(r"[_^]\{[^}]+\}", "", str(markup))
+        has_upper = any(c.isupper() or c.isdigit() for c in base_str)
+        has_desc = any(c in "gjpqy" for c in base_str)
         tw = est_text_width(plain, fs=fs, bold=bold, serif=self.is_serif) * 0.94
         th = fs * 1.08
 
@@ -497,7 +502,18 @@ class BattenDiagram:
             y0 = y
             by0 = y - fs * 0.78
         else:
-            y0 = y + fs * 0.34
+            # Optical vertical centering accounting for subscripts/superscripts & descenders!
+            # Prevents subscripted tokens (t_1, y_1, E_0) from crowding the bottom of tight boxes.
+            if has_sub and not has_sup:
+                y0 = y + fs * (0.24 if has_upper else 0.19)
+            elif has_sup and not has_sub:
+                y0 = y + fs * 0.40
+            elif has_desc and not has_upper:
+                y0 = y + fs * 0.25
+            elif base_str.strip() in ("-", "–", "—", "−", "·", "="):
+                y0 = y + fs * 0.26
+            else:
+                y0 = y + fs * 0.34
             by0 = y - th / 2.0
 
         if anchor == "middle":
@@ -538,8 +554,8 @@ class BattenDiagram:
             return "".join(out_parts)
 
         sub_fs = fmt(fs * 0.72)
-        sub_dy = fmt(fs * 0.23)
-        sup_dy = fmt(-fs * 0.34)
+        sub_dy = fmt(fs * 0.20)
+        sup_dy = fmt(-fs * 0.33)
         pieces: List[str] = []
         pending_reset = 0.0
         for tok in tokens:
@@ -1762,8 +1778,8 @@ class BattenDiagram:
         x: float,
         y: float,
         n: int = 4,
-        cell_w: float = 11.0,
-        cell_h: float = 11.0,
+        cell_w: float = 12.0,
+        cell_h: float = 13.0,
         orient: str = "h",
         highlights: Optional[Dict[int, str]] = None,
         labels: Optional[Sequence[str]] = None,

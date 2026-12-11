@@ -70,9 +70,9 @@ python <skill_dir>/scripts/audit_svg.py <diagram.svg> --png <diagram.png> --thum
 ```
 
 Inspect **both** metrics and warnings:
-- **Zero errors**, **`bloated == 0`**, **`structInk ≥ 6.0%`** (`7.5–15%` papers), **`structDz ≤ 12%`**, **`fs/W`** above floor.
+- **Zero errors**, **`bloated == 0`**, **`text-vertical-cramped == 0`**, **`structInk ≥ 6.0%`** (`7.5–15%` papers), **`structDz ≤ 12%`**, **`fs/W`** above floor.
 - **V3 Style Line**: aim for **`bold ≤ 35%`**, **`colorTxt ≤ 25%`**, **`hues = 2–4` purposeful semantic groups** (no unmotivated Red, no sterile all-white blocks on multi-group architectures), **`medSw ≤ 1.0 px`**, **`alignDrifts == 0`**.
-- For dense junctions, optionally render a `6×` zoomed crop (`node <skill_dir>/scripts/render_svg.mjs <diagram.svg> zoom.png --crop x0,y0,x1,y1 --scale 6`).
+- **Mandatory `6×` zoomed micro-crop** whenever the diagram contains tight small cells (`h ≤ 18 px`), micro-token strips, subscripted badges, or dense wire junctions (`node <skill_dir>/scripts/render_svg.mjs <diagram.svg> zoom.png --crop x0,y0,x1,y1 --scale 6`) so the Visual Judge can inspect internal box padding and subscript/descender clearance at surgical magnification!
 
 ### Step 4 — Stage-2 Independent Comparative Visual Judge Subagent (MANDATORY)
 
@@ -81,7 +81,7 @@ After Stage-1 passes, **spawn a fresh independent Visual Judge subagent** via `i
 - `Role`: `"Batten Diagram Visual Judge"`
 - `Prompt`: Include:
   1. Path to [references/judge_rubric.md](./references/judge_rubric.md) (V3 comparative rubric).
-  2. Path to the rendered high-DPI PNG **and** the 1× print-scale thumbnail PNG (plus any zoomed crop if dense).
+  2. Path to the rendered high-DPI PNG, the 1× print-scale thumbnail PNG, **and any `6×` zoomed micro-crop PNG** covering tight badges, micro-token cells (`h ≤ 18 px`), or dense junctions.
   3. The Stage-1 audit summary (including `Style:` metrics).
   4. The original user request / technical spec.
   5. Instruction to inspect the PNGs via `read_file`, perform a **Cold-Read print-scale check**, trace **every wire endpoint-to-endpoint**, identify concrete sleekness/restraint improvements on Round 1 (no rubber-stamping!), and return `VERDICT: PASS` or `VERDICT: REVISE`.
