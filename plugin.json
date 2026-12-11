@@ -1,8 +1,8 @@
 {
   "name": "cb-skills",
   "displayName": "CB Skills (Batten Visual & Coding Style)",
-  "description": "Publication-grade academic visual and coding-style skills inspired by Prof. Christopher Batten's Cornell/BRG aesthetic — featuring cb-draw for high-density Inkscape-editable SVG diagrams with a two-stage structural + Visual Judge audit, and cb-style for Python/PyMTL3 and Rust/PyO3 style enforcement with stdlib-only deterministic checkers.",
-  "version": "1.2.0",
+  "description": "Publication-grade academic visual and coding-style skills inspired by Prof. Christopher Batten's Cornell/BRG aesthetic — featuring cb-draw for sleek Inkscape-editable SVG diagrams, cb-plot for zero-dependency scientific evaluation plots (grouped/stacked bars, Pareto, roofline, scaling sweeps) with Two-Stage auditing, and cb-style for Python/PyMTL3 and Rust/PyO3 coding style enforcement.",
+  "version": "1.3.0",
   "author": {
     "name": "yo96",
     "url": "https://github.com/yo96"
@@ -12,7 +12,7 @@
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Draw a Batten-style pipelined hardware datapath diagram as SVG and PNG",
-    "Create an academic paper figure explaining Mixture of Experts routing and parallelism",
+    "Plot my benchmark speedups with gmean and a Pareto scaling sweep in Batten paper style",
     "Audit my Python/PyMTL3 and Rust git diff against Batten / BRG coding style"
   ]
 }

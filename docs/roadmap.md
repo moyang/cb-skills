@@ -28,18 +28,14 @@ Every skill added to `skills/<name>/` follows three invariants:
 
 ---
 
-### 3. `cb-plot` — Publication-Grade Scientific Plots *(Next Up)*
+### 3. `cb-plot` — Publication-Grade Scientific Plots *(v1.0 — Shipped)*
 - **Scope**: High-density empirical evaluation plots tailored for computer architecture, systems, and ML papers:
-  - **Grouped &amp; stacked bar charts** (execution-time breakdowns, normalized speedups with `gmean` bar highlighted, energy/area breakdowns)
-  - **Line, scaling &amp; Pareto frontiers** (latency vs. throughput, accuracy vs. FLOPs, roofline models)
-  - **Heatmaps, CDFs, and small-multiples grids** aligned cleanly to single-column (`3.3–3.5 in`) and double-column (`6.8–7.1 in`) paper footprints
-- **Design principles planned for `cb-plot`**:
-  - **Authentic `cbatten.gpl` colorblind-aware &amp; grayscale-safe series mapping**: combines `cbatten` hues (`Blue C`, `Green C`, `Orange C`, `Red C`, `Yellow C`) with crisp black bar outlines (`0.6–0.8 pt`) and subtle hatching patterns so plots stay legible in B&amp;W print.
-  - **Zero-chartjunk typography**: exact `8–9 pt` Times New Roman / Helvetica matching paper body captions, thin horizontal gridlines behind bars, direct on-plot annotations / compact single-row top legends (never huge side legends wasting 30% width), and tight bounding boxes (`bbox_inches="tight", pad_inches=0.02`).
-  - **Two-Stage Plot Auditor**:
-    - *Stage 1 (Deterministic)*: checks label/tick overlaps, clipped annotations, aspect ratio vs. column width, minimum print font size, legend occlusion of data ink, and exact `cbatten.gpl` color compliance.
-    - *Stage 2 (Visual Judge)*: inspects the rendered PNG for data-ink ratio, bar/line legibility, axis clarity, baseline/geomean callout readability, and print-scale fidelity.
-  - **Dual Vector Export**: clean Matplotlib / pure-SVG generator outputting editable **SVG**, LaTeX-ready **PDF**, and high-DPI **PNG**.
+  - **Grouped &amp; stacked bar charts** (normalized speedups with `gmean` divider, `y=1×` baseline behind bars, clipped tall-bar `~` outlier breaks, and 100% execution-time/energy/area breakdowns with wide-pitch moiré-free SVG `<pattern>` hatches)
+  - **Line, scaling &amp; Pareto frontiers** (physical Throughput vs. Energy Efficiency with iso-power contours, automatic Pareto frontier hulls, vertical double-headed `span_arrow` delta callouts, shaded operating regions, and Roofline ceilings)
+  - **Annotated heatmaps &amp; multi-panel layouts** aligned directly to single-column (`340–400 px`) and double-column (`640–720 px`) paper footprints
+- **Stack**: Zero-dependency pure Python 3.10+ SVG 1.1 plotting engine (`batten_plot.py`), bundled drop-in Matplotlib stylesheet (`resources/cbatten.mplstyle`), `@resvg/resvg-js` / Inkscape renderer (`render_svg.mjs`), deterministic Stage-1 plot auditor (`audit_plot.py` checking non-zero linear bar baselines, label overlaps, clipping, legend occlusion, `cbatten.gpl` color priority, and grayscale safety), and strict 30-point Comparative Plot Visual Judge rubric (`29–30/30` verified across all 3 reference examples).
+- **Next enhancements (`v1.1`)**:
+  - Built-in CDF / box-and-violin plot helpers and dual-Y-axis stacked/line combos (e.g., Recall + Throughput panels)
 
 ---
 

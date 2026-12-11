@@ -1,0 +1,96 @@
+# =============================================================================
+# cbatten.mplstyle — Prof. Christopher Batten (Cornell / BRG) Academic Plot Style
+# =============================================================================
+# Authentic cbatten.gpl palette in strict Batten Color Priority Ladder:
+#   Green (#5ca212) -> Blue (#1b75bc) -> Yellow (#dcc500) -> Orange (#df851b) -> Red (#c51717) -> Gray (#404040)
+# Usage:
+#   import matplotlib.pyplot as plt
+#   plt.style.use("path/to/cb-plot/resources/cbatten.mplstyle")
+#
+# Column widths:
+#   Single-column IEEE/ACM: figsize=(3.4, 2.1)
+#   Double-column IEEE/ACM: figsize=(7.0, 2.2)
+
+# Figure & Layout
+figure.facecolor:      ffffff
+figure.edgecolor:      ffffff
+figure.figsize:        3.4, 2.1
+figure.dpi:            150
+savefig.dpi:           300
+savefig.facecolor:     ffffff
+savefig.edgecolor:     none
+savefig.bbox:          tight
+savefig.pad_inches:    0.03
+
+# Typography (Times New Roman paper default; swap to Helvetica/Arial for slides)
+font.family:           serif
+font.serif:            Times New Roman, Liberation Serif, Nimbus Roman, DejaVu Serif
+font.sans-serif:       Helvetica, Arial, Liberation Sans, DejaVu Sans
+font.size:             8.5
+mathtext.fontset:      stix
+
+# Axes & Spines (Clean L-axes, crisp hairline strokes)
+axes.facecolor:        ffffff
+axes.edgecolor:        000000
+axes.linewidth:        0.8
+axes.spines.top:       False
+axes.spines.right:     False
+axes.spines.left:      True
+axes.spines.bottom:    True
+axes.titlesize:        9.5
+axes.titleweight:      normal
+axes.titlepad:         5.0
+axes.labelsize:        9.0
+axes.labelweight:      normal
+axes.labelpad:         4.0
+axes.axisbelow:        True
+axes.grid:             True
+axes.grid.axis:        y
+axes.prop_cycle:       cycler('color', ['5ca212', '1b75bc', 'dcc500', 'df851b', 'c51717', '404040']) + cycler('marker', ['o', 's', '^', 'D', 'v', 'x'])
+
+# Grid (Subtle horizontal dashed gray strictly behind data)
+grid.color:            cccccc
+grid.linestyle:        --
+grid.linewidth:        0.55
+grid.alpha:            0.9
+
+# Ticks (Short crisp outward ticks)
+xtick.direction:       out
+ytick.direction:       out
+xtick.major.size:      3.2
+ytick.major.size:      3.2
+xtick.minor.size:      1.8
+ytick.minor.size:      1.8
+xtick.major.width:     0.7
+ytick.major.width:     0.7
+xtick.minor.width:     0.5
+ytick.minor.width:     0.5
+xtick.labelsize:       8.0
+ytick.labelsize:       8.0
+xtick.major.pad:       3.0
+ytick.major.pad:       3.0
+
+# Lines, Markers & Patches (Crisp edges for grayscale print safety)
+lines.linewidth:       1.35
+lines.markersize:      4.5
+lines.markeredgewidth: 0.65
+lines.markeredgecolor: 000000
+patch.edgecolor:       000000
+patch.linewidth:       0.65
+patch.force_edgecolor: True
+hatch.linewidth:       0.6
+
+# Legend (Compact frameless top legend by default)
+legend.frameon:        False
+legend.fontsize:       8.0
+legend.handlelength:   1.5
+legend.handleheight:   0.75
+legend.handletextpad:  0.45
+legend.columnspacing:  1.0
+legend.borderpad:      0.2
+legend.borderaxespad:  0.3
+
+# Vector Export (Editable live text in Inkscape/Illustrator, Type 42 PDF fonts)
+svg.fonttype:          none
+pdf.fonttype:          42
+ps.fonttype:           42

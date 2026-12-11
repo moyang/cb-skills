@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="379" height="220" viewBox="-1 0 379 220" version="1.1">
+  <title>Normalized Execution-Time Breakdown (Batten Style)</title>
+  <defs>
+    <pattern id="pat_sss_9be3f5_000000" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#9be3f5"/><path d="M 0,6 L 6,0 M -3,3 L 3,-3 M 3,9 L 9,3" stroke="#000000" stroke-width="0.55" stroke-opacity="0.72"/></pattern>
+    <pattern id="pat_ddd_fce94f_000000" patternUnits="userSpaceOnUse" width="5.2" height="5.2"><rect width="5.2" height="5.2" fill="#fce94f"/><circle cx="1.3" cy="1.3" r="0.68" fill="#000000" fill-opacity="0.72"/><circle cx="3.9" cy="3.9" r="0.68" fill="#000000" fill-opacity="0.72"/></pattern>
+    <pattern id="pat_bbb_f5cd9e_000000" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#f5cd9e"/><path d="M 0,0 L 6,6 M 3,-3 L 9,3 M -3,3 L 3,9" stroke="#000000" stroke-width="0.55" stroke-opacity="0.72"/></pattern>
+    <pattern id="pat_xxx_f6a79d_000000" patternUnits="userSpaceOnUse" width="6.6" height="6.6"><rect width="6.6" height="6.6" fill="#f6a79d"/><path d="M 0,0 L 6.6,6.6 M 6.6,0 L 0,6.6" stroke="#000000" stroke-width="0.50" stroke-opacity="0.65"/></pattern>
+    <clipPath id="clip_2"><rect x="40" y="38" width="332" height="148"/></clipPath>
+  </defs>
+  <g id="layer-bg">
+    <rect x="-1" y="0" width="379" height="220" fill="#ffffff" stroke="none" data-kind="canvas-bg"/>
+  </g>
+  <g id="layer-grid">
+    <g data-kind="grid" id="ax_1_grid">
+    <line x1="40" y1="156.4" x2="372" y2="156.4" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="40" y1="126.8" x2="372" y2="126.8" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="40" y1="97.2" x2="372" y2="97.2" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="40" y1="67.6" x2="372" y2="67.6" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+  </g>
+    <line x1="322.22" y1="38" x2="322.22" y2="186" stroke="#8c8c8c" stroke-width="0.75" stroke-dasharray="3,2.5" data-kind="gmean-sep"/>
+  </g>
+  <g id="layer-data">
+    <g data-kind="bars" data-y-baseline="0" data-y-scale="linear" data-baseline-ok="0" id="ax_1_stacked">
+    <rect x="49.68" y="91.28" width="24.02" height="94.72" fill="#ccf59f" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ccf59f" data-hatch=""/>
+    <rect x="49.68" y="63.16" width="24.02" height="28.12" fill="url(#pat_sss_9be3f5_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#9be3f5" data-hatch="///"/>
+    <rect x="49.68" y="52.8" width="24.02" height="10.36" fill="url(#pat_ddd_fce94f_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#fce94f" data-hatch="..."/>
+    <rect x="49.68" y="45.4" width="24.02" height="7.4" fill="url(#pat_bbb_f5cd9e_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f5cd9e" data-hatch="\\\"/>
+    <rect x="49.68" y="40.96" width="24.02" height="4.44" fill="url(#pat_xxx_f6a79d_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f6a79d" data-hatch="xxx"/>
+    <rect x="49.68" y="38" width="24.02" height="2.96" fill="#ffffff" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ffffff" data-hatch=""/>
+    <rect x="88.42" y="100.16" width="24.02" height="85.84" fill="#ccf59f" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ccf59f" data-hatch=""/>
+    <rect x="88.42" y="69.08" width="24.02" height="31.08" fill="url(#pat_sss_9be3f5_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#9be3f5" data-hatch="///"/>
+    <rect x="88.42" y="55.76" width="24.02" height="13.32" fill="url(#pat_ddd_fce94f_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#fce94f" data-hatch="..."/>
+    <rect x="88.42" y="46.88" width="24.02" height="8.88" fill="url(#pat_bbb_f5cd9e_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f5cd9e" data-hatch="\\\"/>
+    <rect x="88.42" y="40.96" width="24.02" height="5.92" fill="url(#pat_xxx_f6a79d_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f6a79d" data-hatch="xxx"/>
+    <rect x="88.42" y="38" width="24.02" height="2.96" fill="#ffffff" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ffffff" data-hatch=""/>
+    <rect x="127.16" y="113.48" width="24.02" height="72.52" fill="#ccf59f" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ccf59f" data-hatch=""/>
+    <rect x="127.16" y="76.48" width="24.02" height="37" fill="url(#pat_sss_9be3f5_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#9be3f5" data-hatch="///"/>
+    <rect x="127.16" y="60.2" width="24.02" height="16.28" fill="url(#pat_ddd_fce94f_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#fce94f" data-hatch="..."/>
+    <rect x="127.16" y="48.36" width="24.02" height="11.84" fill="url(#pat_bbb_f5cd9e_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f5cd9e" data-hatch="\\\"/>
+    <rect x="127.16" y="42.44" width="24.02" height="5.92" fill="url(#pat_xxx_f6a79d_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f6a79d" data-hatch="xxx"/>
+    <rect x="127.16" y="38" width="24.02" height="4.44" fill="#ffffff" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ffffff" data-hatch=""/>
+    <rect x="165.9" y="146.04" width="24.02" height="39.96" fill="#ccf59f" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ccf59f" data-hatch=""/>
+    <rect x="165.9" y="79.44" width="24.02" height="66.6" fill="url(#pat_sss_9be3f5_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#9be3f5" data-hatch="///"/>
+    <rect x="165.9" y="60.2" width="24.02" height="19.24" fill="url(#pat_ddd_fce94f_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#fce94f" data-hatch="..."/>
+    <rect x="165.9" y="48.36" width="24.02" height="11.84" fill="url(#pat_bbb_f5cd9e_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f5cd9e" data-hatch="\\\"/>
+    <rect x="165.9" y="40.96" width="24.02" height="7.4" fill="url(#pat_xxx_f6a79d_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f6a79d" data-hatch="xxx"/>
+    <rect x="165.9" y="38" width="24.02" height="2.96" fill="#ffffff" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ffffff" data-hatch=""/>
+    <rect x="204.64" y="154.92" width="24.02" height="31.08" fill="#ccf59f" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ccf59f" data-hatch=""/>
+    <rect x="204.64" y="79.44" width="24.02" height="75.48" fill="url(#pat_sss_9be3f5_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#9be3f5" data-hatch="///"/>
+    <rect x="204.64" y="58.72" width="24.02" height="20.72" fill="url(#pat_ddd_fce94f_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#fce94f" data-hatch="..."/>
+    <rect x="204.64" y="48.36" width="24.02" height="10.36" fill="url(#pat_bbb_f5cd9e_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f5cd9e" data-hatch="\\\"/>
+    <rect x="204.64" y="40.96" width="24.02" height="7.4" fill="url(#pat_xxx_f6a79d_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f6a79d" data-hatch="xxx"/>
+    <rect x="204.64" y="38" width="24.02" height="2.96" fill="#ffffff" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ffffff" data-hatch=""/>
+    <rect x="243.38" y="129.76" width="24.02" height="56.24" fill="#ccf59f" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ccf59f" data-hatch=""/>
+    <rect x="243.38" y="82.4" width="24.02" height="47.36" fill="url(#pat_sss_9be3f5_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#9be3f5" data-hatch="///"/>
+    <rect x="243.38" y="64.64" width="24.02" height="17.76" fill="url(#pat_ddd_fce94f_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#fce94f" data-hatch="..."/>
+    <rect x="243.38" y="49.84" width="24.02" height="14.8" fill="url(#pat_bbb_f5cd9e_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f5cd9e" data-hatch="\\\"/>
+    <rect x="243.38" y="42.44" width="24.02" height="7.4" fill="url(#pat_xxx_f6a79d_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f6a79d" data-hatch="xxx"/>
+    <rect x="243.38" y="38" width="24.02" height="4.44" fill="#ffffff" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ffffff" data-hatch=""/>
+    <rect x="282.12" y="120.88" width="24.02" height="65.12" fill="#ccf59f" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ccf59f" data-hatch=""/>
+    <rect x="282.12" y="79.44" width="24.02" height="41.44" fill="url(#pat_sss_9be3f5_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#9be3f5" data-hatch="///"/>
+    <rect x="282.12" y="63.16" width="24.02" height="16.28" fill="url(#pat_ddd_fce94f_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#fce94f" data-hatch="..."/>
+    <rect x="282.12" y="49.84" width="24.02" height="13.32" fill="url(#pat_bbb_f5cd9e_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f5cd9e" data-hatch="\\\"/>
+    <rect x="282.12" y="42.44" width="24.02" height="7.4" fill="url(#pat_xxx_f6a79d_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f6a79d" data-hatch="xxx"/>
+    <rect x="282.12" y="38" width="24.02" height="4.44" fill="#ffffff" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ffffff" data-hatch=""/>
+    <rect x="338.3" y="122.36" width="24.02" height="63.64" fill="#ccf59f" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ccf59f" data-hatch=""/>
+    <rect x="338.3" y="75.63" width="24.02" height="46.73" fill="url(#pat_sss_9be3f5_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#9be3f5" data-hatch="///"/>
+    <rect x="338.3" y="59.35" width="24.02" height="16.28" fill="url(#pat_ddd_fce94f_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#fce94f" data-hatch="..."/>
+    <rect x="338.3" y="48.15" width="24.02" height="11.21" fill="url(#pat_bbb_f5cd9e_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f5cd9e" data-hatch="\\\"/>
+    <rect x="338.3" y="41.59" width="24.02" height="6.55" fill="url(#pat_xxx_f6a79d_000000)" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#f6a79d" data-hatch="xxx"/>
+    <rect x="338.3" y="38" width="24.02" height="3.59" fill="#ffffff" stroke="#000000" stroke-width="0.6" data-kind="bar-rect" data-base-fill="#ffffff" data-hatch=""/>
+  </g>
+  </g>
+  <g id="layer-axes">
+    <g data-kind="axes" data-plot-bbox="40,38,372,186" data-has-ylabel="1" data-has-xlabel="0" data-has-xticks="1" data-has-yticks="1" id="ax_1_frame">
+    <path d="M 40,38 L 40,186 L 372,186" fill="none" stroke="#000000" stroke-width="0.85" stroke-linecap="square" data-kind="spine"/>
+    <line x1="36.8" y1="186" x2="40" y2="186" stroke="#000000" stroke-width="0.7"/>
+    <line x1="36.8" y1="156.4" x2="40" y2="156.4" stroke="#000000" stroke-width="0.7"/>
+    <line x1="36.8" y1="126.8" x2="40" y2="126.8" stroke="#000000" stroke-width="0.7"/>
+    <line x1="36.8" y1="97.2" x2="40" y2="97.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="36.8" y1="67.6" x2="40" y2="67.6" stroke="#000000" stroke-width="0.7"/>
+    <line x1="36.8" y1="38" x2="40" y2="38" stroke="#000000" stroke-width="0.7"/>
+    <line x1="61.69" y1="186" x2="61.69" y2="189.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="100.43" y1="186" x2="100.43" y2="189.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="139.17" y1="186" x2="139.17" y2="189.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="177.91" y1="186" x2="177.91" y2="189.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="216.65" y1="186" x2="216.65" y2="189.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="255.39" y1="186" x2="255.39" y2="189.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="294.13" y1="186" x2="294.13" y2="189.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="350.31" y1="186" x2="350.31" y2="189.2" stroke="#000000" stroke-width="0.7"/>
+  </g>
+    <text x="34" y="189.23" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">0</text>
+    <text x="34" y="159.63" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">20</text>
+    <text x="34" y="130.03" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">40</text>
+    <text x="34" y="100.43" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">60</text>
+    <text x="34" y="70.83" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">80</text>
+    <text x="34" y="41.23" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">100</text>
+    <text x="63.19" y="195.43" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick" transform="rotate(-38,63.19,195.43)">gemm</text>
+    <text x="101.93" y="195.43" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick" transform="rotate(-38,101.93,195.43)">conv2d</text>
+    <text x="140.67" y="195.43" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick" transform="rotate(-38,140.67,195.43)">fft</text>
+    <text x="179.41" y="195.43" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick" transform="rotate(-38,179.41,195.43)">spmv</text>
+    <text x="218.15" y="195.43" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick" transform="rotate(-38,218.15,195.43)">bfs</text>
+    <text x="256.89" y="195.43" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick" transform="rotate(-38,256.89,195.43)">radix</text>
+    <text x="295.63" y="195.43" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick" transform="rotate(-38,295.63,195.43)">histo</text>
+    <text x="351.81" y="195.43" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" font-weight="bold" data-kind="tick" transform="rotate(-38,351.81,195.43)">mean</text>
+    <text x="13.96" y="115.57" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle" data-kind="axis-label" transform="rotate(-90,13.96,115.57)">Execution Time (%)</text>
+  </g>
+  <g id="layer-annotations">
+    <text x="350.31" y="157.04" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="8.4" fill="#000000" text-anchor="middle" data-kind="annotation">43%</text>
+    <rect x="208.43" y="112.15" width="16.45" height="10.74" rx="1.2" fill="#9be3f5" stroke="none"/>
+  <text x="216.65" y="120.04" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="8.4" fill="#000000" text-anchor="middle" data-kind="annotation">51%</text>
+  </g>
+  <g id="layer-legend">
+    <g data-kind="legend" data-bbox="126.29,6.76,285.71,33" data-loc="top">
+    <rect x="127.79" y="9.07" width="12" height="7.5" fill="#ccf59f" stroke="#000000" stroke-width="0.65" data-base-fill="#ccf59f"/>
+    <text x="143.79" y="15.95" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.2" fill="#000000" text-anchor="start" data-kind="legend-text">Compute</text>
+    <rect x="186.82" y="9.07" width="12" height="7.5" fill="url(#pat_sss_9be3f5_000000)" stroke="#000000" stroke-width="0.65" data-base-fill="#9be3f5"/>
+    <text x="202.82" y="15.95" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.2" fill="#000000" text-anchor="start" data-kind="legend-text">Mem Stall</text>
+    <rect x="252.38" y="9.07" width="12" height="7.5" fill="url(#pat_ddd_fce94f_000000)" stroke="#000000" stroke-width="0.65" data-base-fill="#fce94f"/>
+    <text x="268.38" y="15.95" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.2" fill="#000000" text-anchor="start" data-kind="legend-text">NoC</text>
+    <rect x="127.79" y="23.19" width="12" height="7.5" fill="url(#pat_bbb_f5cd9e_000000)" stroke="#000000" stroke-width="0.65" data-base-fill="#f5cd9e"/>
+    <text x="143.79" y="30.07" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.2" fill="#000000" text-anchor="start" data-kind="legend-text">Sync</text>
+    <rect x="186.82" y="23.19" width="12" height="7.5" fill="url(#pat_xxx_f6a79d_000000)" stroke="#000000" stroke-width="0.65" data-base-fill="#f6a79d"/>
+    <text x="202.82" y="30.07" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.2" fill="#000000" text-anchor="start" data-kind="legend-text">Front-End</text>
+    <rect x="252.38" y="23.19" width="12" height="7.5" fill="#ffffff" stroke="#000000" stroke-width="0.65" data-base-fill="#ffffff"/>
+    <text x="268.38" y="30.07" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.2" fill="#000000" text-anchor="start" data-kind="legend-text">Idle</text>
+  </g>
+  </g>
+</svg>

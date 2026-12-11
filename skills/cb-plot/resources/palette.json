@@ -1,0 +1,67 @@
+{
+  "name": "cbatten",
+  "source": "cbatten.gpl (authentic Prof. Christopher Batten Inkscape palette) + empirical neutrals from Cornell CSL/BRG SVG corpus",
+  "families": {
+    "blue": {
+      "A": "#e8f6ff",
+      "B": "#9be3f5",
+      "C": "#1bb7df",
+      "D": "#004455"
+    },
+    "red": {
+      "A": "#fed9d9",
+      "B": "#f6a79d",
+      "C": "#c51717",
+      "D": "#800000"
+    },
+    "green": {
+      "A": "#ecffd7",
+      "B": "#ccf59f",
+      "C": "#5ca212",
+      "D": "#2b5400"
+    },
+    "orange": {
+      "A": "#ffedd7",
+      "B": "#f5cd9e",
+      "C": "#df851b",
+      "D": "#9e5500"
+    },
+    "yellow": {
+      "A": "#fffbd7",
+      "B": "#fce94f",
+      "C": "#dcc500",
+      "D": "#544300"
+    }
+  },
+  "neutrals": {
+    "white": "#ffffff",
+    "black": "#000000",
+    "gray_bg": "#f5f5f5",
+    "gray_light": "#e6e6e6",
+    "gray_mid": "#b3b3b3",
+    "gray_divider": "#8c8c8c",
+    "gray_dark": "#404040"
+  },
+  "control_wire_blue": "#1b75bc",
+  "stage_bands": {
+    "blue": "#f4faff",
+    "green": "#f6ffed",
+    "yellow": "#fffef2",
+    "orange": "#fff8f0",
+    "red": "#fff5f5",
+    "gray": "#f7f7f7"
+  },
+  "semantic_styles": {
+    "neutral":   { "fill": "#ffffff", "stroke": "#000000", "text": "#000000", "role": "Combinational logic, neutral modules, source artifacts/files" },
+    "reg":       { "fill": "#ccf59f", "stroke": "#2b5400", "text": "#000000", "role": "Registers, pipeline regs, FIFOs, queues (Green B + Green D)" },
+    "sram":      { "fill": "#ecffd7", "stroke": "#2b5400", "text": "#000000", "role": "SRAM/tag/data arrays, regfiles, stateful storage/hardware blocks (Green A + Green D)" },
+    "control":   { "fill": "#e8f6ff", "stroke": "#004455", "text": "#000000", "role": "Control plane, orchestration, test harness, shared library rails (Blue A + Blue D)" },
+    "tool":      { "fill": "#fffbd7", "stroke": "#544300", "text": "#000000", "role": "Tools, compilers, transforms, processing stages (Yellow A + Yellow D)" },
+    "interface": { "fill": "#ffedd7", "stroke": "#9e5500", "text": "#000000", "role": "Interfaces, bitstruct pack/unpack rails, DUT spotlight, external I/O (Orange A + Orange D)" },
+    "highlight": { "fill": "#fed9d9", "stroke": "#800000", "text": "#000000", "role": "Exceptions, hazards, bottlenecks, focal deltas, milestones (Red A + Red D)" },
+    "accent_red":    { "fill": "#c51717", "stroke": "#800000", "text": "#ffffff", "role": "Critical milestones / strong emphasis badge" },
+    "accent_blue":   { "fill": "#1bb7df", "stroke": "#004455", "text": "#ffffff", "role": "Strong blue accent badge" },
+    "accent_green":  { "fill": "#5ca212", "stroke": "#2b5400", "text": "#ffffff", "role": "Strong green accent badge" },
+    "accent_orange": { "fill": "#df851b", "stroke": "#9e5500", "text": "#ffffff", "role": "Strong orange accent badge" }
+  }
+}

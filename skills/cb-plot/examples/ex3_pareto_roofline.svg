@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="673" height="237" viewBox="3 4 673 237" version="1.1">
+  <title>Multi-Panel Performance-Efficiency Pareto &amp; Scaling Sweep</title>
+  <defs>
+    <clipPath id="clip_3"><rect x="44" y="28" width="281.95" height="157"/></clipPath>
+    <marker id="arr_sm_e_2b5400" markerWidth="6.2" markerHeight="4" refX="5.21" refY="2" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0,0 L 6.2,2 L 0,4 L 1.49,2 Z" fill="#2b5400"/></marker>
+    <clipPath id="clip_4"><rect x="373.95" y="28" width="296.05" height="157"/></clipPath>
+    <marker id="arr_sm_e_000000" markerWidth="6.2" markerHeight="4" refX="5.21" refY="2" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0,0 L 6.2,2 L 0,4 L 1.49,2 Z" fill="#000000"/></marker>
+    <marker id="arr_sm_s_000000" markerWidth="6.2" markerHeight="4" refX="0.99" refY="2" orient="auto" markerUnits="userSpaceOnUse"><path d="M 6.2,0 L 0,2 L 6.2,4 L 4.71,2 Z" fill="#000000"/></marker>
+  </defs>
+  <g id="layer-bg">
+    <rect x="3" y="4" width="673" height="237" fill="#ffffff" stroke="none" data-kind="canvas-bg"/>
+    <rect x="493.68" y="28" width="109.21" height="157" fill="#ecffd7" fill-opacity="0.52" stroke="none"/>
+    <line x1="493.68" y1="28" x2="493.68" y2="185" stroke="#5ca212" stroke-width="0.65" stroke-dasharray="3,2"/>
+    <line x1="602.9" y1="28" x2="602.9" y2="185" stroke="#5ca212" stroke-width="0.65" stroke-dasharray="3,2"/>
+  </g>
+  <g id="layer-grid">
+    <g data-kind="grid" id="ax_1_grid">
+    <line x1="44" y1="179.19" x2="325.95" y2="179.19" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="44" y1="150.11" x2="325.95" y2="150.11" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="44" y1="121.04" x2="325.95" y2="121.04" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="44" y1="91.96" x2="325.95" y2="91.96" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="44" y1="62.89" x2="325.95" y2="62.89" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="44" y1="33.81" x2="325.95" y2="33.81" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="82.45" y1="28" x2="82.45" y2="185" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="146.53" y1="28" x2="146.53" y2="185" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="210.61" y1="28" x2="210.61" y2="185" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="274.69" y1="28" x2="274.69" y2="185" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+  </g>
+    <g data-kind="iso-lines" clip-path="url(#clip_3)">
+    <path d="M 44,185 L 47.57,181.76 L 51.14,178.52 L 54.71,175.28 L 58.28,172.05 L 61.85,168.81 L 65.41,165.57 L 68.98,162.33 L 72.55,159.09 L 76.12,155.85 L 79.69,152.61 L 83.26,149.38 L 86.83,146.14 L 90.4,142.9 L 93.97,139.66 L 97.54,136.42 L 101.1,133.18 L 104.67,129.94 L 108.24,126.7 L 111.81,123.47 L 115.38,120.23 L 118.95,116.99 L 122.52,113.75 L 126.09,110.51 L 129.66,107.27 L 133.23,104.03 L 136.79,100.8 L 140.36,97.56 L 143.93,94.32 L 147.5,91.08 L 151.07,87.84 L 154.64,84.6 L 158.21,81.36 L 161.78,78.13 L 165.35,74.89 L 168.92,71.65 L 172.48,68.41 L 176.05,65.17 L 179.62,61.93 L 183.19,58.69 L 186.76,55.45 L 190.33,52.22 L 193.9,48.98 L 197.47,45.74 L 201.04,42.5 L 204.61,39.26 L 208.17,36.02 L 211.74,32.78 L 215.31,29.55 L 218.88,26.31 L 222.45,23.07 L 226.02,19.83 L 229.59,16.59 L 233.16,13.35 L 236.73,10.11 L 240.3,6.88 L 243.86,3.64 L 247.43,0.4 L 251,-2.84 L 254.57,-6.08 L 258.14,-9.32 L 261.71,-12.56 L 265.28,-15.8 L 268.85,-19.03 L 272.42,-22.27 L 275.99,-25.51 L 279.55,-28.75 L 283.12,-31.99 L 286.69,-35.23 L 290.26,-38.47 L 293.83,-41.7 L 297.4,-44.94 L 300.97,-48.18 L 304.54,-51.42 L 308.11,-54.66 L 311.68,-57.9 L 315.24,-61.14 L 318.81,-64.37 L 322.38,-67.61 L 325.95,-70.85" fill="none" stroke="#b3b3b3" stroke-width="0.7" stroke-dasharray="4,2.5"/>
+    <path d="M 44,196.63 L 47.57,195.01 L 51.14,193.39 L 54.71,191.77 L 58.28,190.15 L 61.85,188.53 L 65.41,186.91 L 68.98,185.29 L 72.55,183.68 L 76.12,182.06 L 79.69,180.44 L 83.26,178.82 L 86.83,177.2 L 90.4,175.58 L 93.97,173.96 L 97.54,172.34 L 101.1,170.72 L 104.67,169.1 L 108.24,167.48 L 111.81,165.86 L 115.38,164.24 L 118.95,162.62 L 122.52,161 L 126.09,159.39 L 129.66,157.77 L 133.23,156.15 L 136.79,154.53 L 140.36,152.91 L 143.93,151.29 L 147.5,149.67 L 151.07,148.05 L 154.64,146.43 L 158.21,144.81 L 161.78,143.19 L 165.35,141.57 L 168.92,139.95 L 172.48,138.33 L 176.05,136.71 L 179.62,135.1 L 183.19,133.48 L 186.76,131.86 L 190.33,130.24 L 193.9,128.62 L 197.47,127 L 201.04,125.38 L 204.61,123.76 L 208.17,122.14 L 211.74,120.52 L 215.31,118.9 L 218.88,117.28 L 222.45,115.66 L 226.02,114.04 L 229.59,112.43 L 233.16,110.81 L 236.73,109.19 L 240.3,107.57 L 243.86,105.95 L 247.43,104.33 L 251,102.71 L 254.57,101.09 L 258.14,99.47 L 261.71,97.85 L 265.28,96.23 L 268.85,94.61 L 272.42,92.99 L 275.99,91.37 L 279.55,89.75 L 283.12,88.14 L 286.69,86.52 L 290.26,84.9 L 293.83,83.28 L 297.4,81.66 L 300.97,80.04 L 304.54,78.42 L 308.11,76.8 L 311.68,75.18 L 315.24,73.56 L 318.81,71.94 L 322.38,70.32 L 325.95,68.7" fill="none" stroke="#b3b3b3" stroke-width="0.7" stroke-dasharray="4,2.5"/>
+    <path d="M 44,202.44 L 47.57,201.63 L 51.14,200.83 L 54.71,200.02 L 58.28,199.21 L 61.85,198.4 L 65.41,197.59 L 68.98,196.78 L 72.55,195.97 L 76.12,195.16 L 79.69,194.35 L 83.26,193.54 L 86.83,192.73 L 90.4,191.92 L 93.97,191.11 L 97.54,190.3 L 101.1,189.49 L 104.67,188.68 L 108.24,187.87 L 111.81,187.06 L 115.38,186.25 L 118.95,185.44 L 122.52,184.63 L 126.09,183.82 L 129.66,183.01 L 133.23,182.2 L 136.79,181.39 L 140.36,180.58 L 143.93,179.77 L 147.5,178.96 L 151.07,178.15 L 154.64,177.35 L 158.21,176.54 L 161.78,175.73 L 165.35,174.92 L 168.92,174.11 L 172.48,173.3 L 176.05,172.49 L 179.62,171.68 L 183.19,170.87 L 186.76,170.06 L 190.33,169.25 L 193.9,168.44 L 197.47,167.63 L 201.04,166.82 L 204.61,166.01 L 208.17,165.2 L 211.74,164.39 L 215.31,163.58 L 218.88,162.77 L 222.45,161.96 L 226.02,161.15 L 229.59,160.34 L 233.16,159.53 L 236.73,158.72 L 240.3,157.91 L 243.86,157.1 L 247.43,156.29 L 251,155.48 L 254.57,154.67 L 258.14,153.86 L 261.71,153.06 L 265.28,152.25 L 268.85,151.44 L 272.42,150.63 L 275.99,149.82 L 279.55,149.01 L 283.12,148.2 L 286.69,147.39 L 290.26,146.58 L 293.83,145.77 L 297.4,144.96 L 300.97,144.15 L 304.54,143.34 L 308.11,142.53 L 311.68,141.72 L 315.24,140.91 L 318.81,140.1 L 322.38,139.29 L 325.95,138.48" fill="none" stroke="#b3b3b3" stroke-width="0.7" stroke-dasharray="4,2.5"/>
+  </g>
+    <g data-kind="grid" id="ax_2_grid">
+    <line x1="373.95" y1="149.32" x2="670" y2="149.32" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="373.95" y1="113.64" x2="670" y2="113.64" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="373.95" y1="77.95" x2="670" y2="77.95" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+    <line x1="373.95" y1="42.27" x2="670" y2="42.27" stroke="#cccccc" stroke-width="0.55" stroke-dasharray="2.5,2.5"/>
+  </g>
+  </g>
+  <g id="layer-data">
+    <path d="M 191.38,52.42 L 249.06,65.8 L 300.32,94.87" fill="none" stroke="#2b5400" stroke-width="1.15" stroke-dasharray="1.2,2.0" clip-path="url(#clip_3)" data-kind="pareto"/>
+    <g data-kind="scatter" data-marker="circle">
+    <circle cx="140.12" cy="71.61" r="3.2" fill="#5ca212" stroke="#000000" stroke-width="0.65"/>
+    <circle cx="191.38" cy="52.42" r="3.2" fill="#5ca212" stroke="#000000" stroke-width="0.65"/>
+    <circle cx="249.06" cy="65.8" r="3.2" fill="#5ca212" stroke="#000000" stroke-width="0.65"/>
+    <circle cx="300.32" cy="94.87" r="3.2" fill="#5ca212" stroke="#000000" stroke-width="0.65"/>
+    <circle cx="172.16" cy="100.69" r="3.2" fill="#5ca212" stroke="#000000" stroke-width="0.65"/>
+    <circle cx="223.42" cy="89.06" r="3.2" fill="#5ca212" stroke="#000000" stroke-width="0.65"/>
+  </g>
+    <g data-kind="scatter" data-marker="square">
+    <rect x="99.09" y="123.11" width="5.16" height="5.16" fill="#1b75bc" stroke="#000000" stroke-width="0.65"/>
+    <rect x="143.95" y="109.73" width="5.16" height="5.16" fill="#1b75bc" stroke="#000000" stroke-width="0.65"/>
+    <rect x="195.21" y="117.29" width="5.16" height="5.16" fill="#1b75bc" stroke="#000000" stroke-width="0.65"/>
+    <rect x="227.25" y="132.99" width="5.16" height="5.16" fill="#1b75bc" stroke="#000000" stroke-width="0.65"/>
+  </g>
+    <g data-kind="scatter" data-marker="triangle">
+    <polygon points="88.86,143.2 85.18,150.32 92.54,150.32" fill="#dcc500" stroke="#000000" stroke-width="0.65"/>
+    <polygon points="120.9,135.64 117.22,142.76 124.58,142.76" fill="#dcc500" stroke="#000000" stroke-width="0.65"/>
+    <polygon points="159.34,144.95 155.66,152.07 163.02,152.07" fill="#dcc500" stroke="#000000" stroke-width="0.65"/>
+  </g>
+    <g data-kind="scatter" data-marker="diamond">
+    <polygon points="63.22,156.74 67.06,160.58 63.22,164.42 59.38,160.58" fill="#404040" stroke="#000000" stroke-width="0.65"/>
+    <polygon points="82.45,148.6 86.29,152.44 82.45,156.28 78.61,152.44" fill="#404040" stroke="#000000" stroke-width="0.65"/>
+  </g>
+    <g data-kind="line-series" data-marker="circle" clip-path="url(#clip_4)">
+    <path d="M 384.47,159.13 L 439.08,143.07 L 493.68,119.88 L 548.29,85.98 L 602.9,57.44 L 657.5,45.84" fill="none" stroke="#5ca212" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+    <g data-kind="markers" data-marker="circle">
+    <circle cx="384.47" cy="159.13" r="2.7" fill="#5ca212" stroke="#000000" stroke-width="0.6"/>
+    <circle cx="439.08" cy="143.07" r="2.7" fill="#5ca212" stroke="#000000" stroke-width="0.6"/>
+    <circle cx="493.68" cy="119.88" r="2.7" fill="#5ca212" stroke="#000000" stroke-width="0.6"/>
+    <circle cx="548.29" cy="85.98" r="2.7" fill="#5ca212" stroke="#000000" stroke-width="0.6"/>
+    <circle cx="602.9" cy="57.44" r="2.7" fill="#5ca212" stroke="#000000" stroke-width="0.6"/>
+    <circle cx="657.5" cy="45.84" r="2.7" fill="#5ca212" stroke="#000000" stroke-width="0.6"/>
+  </g>
+    <g data-kind="line-series" data-marker="square" clip-path="url(#clip_4)">
+    <path d="M 384.47,165.73 L 439.08,154.31 L 493.68,135.94 L 548.29,114.53 L 602.9,99.36 L 657.5,94.01" fill="none" stroke="#1b75bc" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,2.5"/>
+  </g>
+    <g data-kind="markers" data-marker="square">
+    <rect x="382.23" y="163.5" width="4.47" height="4.47" fill="#1b75bc" stroke="#000000" stroke-width="0.6"/>
+    <rect x="436.84" y="152.08" width="4.47" height="4.47" fill="#1b75bc" stroke="#000000" stroke-width="0.6"/>
+    <rect x="491.45" y="133.7" width="4.47" height="4.47" fill="#1b75bc" stroke="#000000" stroke-width="0.6"/>
+    <rect x="546.06" y="112.29" width="4.47" height="4.47" fill="#1b75bc" stroke="#000000" stroke-width="0.6"/>
+    <rect x="600.66" y="97.13" width="4.47" height="4.47" fill="#1b75bc" stroke="#000000" stroke-width="0.6"/>
+    <rect x="655.27" y="91.78" width="4.47" height="4.47" fill="#1b75bc" stroke="#000000" stroke-width="0.6"/>
+  </g>
+    <g data-kind="line-series" data-marker="triangle" clip-path="url(#clip_4)">
+    <path d="M 384.47,171.8 L 439.08,162.7 L 493.68,148.43 L 548.29,133.26 L 602.9,123.45 L 657.5,120.77" fill="none" stroke="#544300" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4.5,2,1.2,2"/>
+  </g>
+    <g data-kind="markers" data-marker="triangle">
+    <polygon points="384.47,168.42 381.37,174.43 387.58,174.43" fill="#dcc500" stroke="#000000" stroke-width="0.6"/>
+    <polygon points="439.08,159.32 435.97,165.33 442.18,165.33" fill="#dcc500" stroke="#000000" stroke-width="0.6"/>
+    <polygon points="493.68,145.05 490.58,151.06 496.79,151.06" fill="#dcc500" stroke="#000000" stroke-width="0.6"/>
+    <polygon points="548.29,129.89 545.19,135.89 551.4,135.89" fill="#dcc500" stroke="#000000" stroke-width="0.6"/>
+    <polygon points="602.9,120.07 599.79,126.08 606,126.08" fill="#dcc500" stroke="#000000" stroke-width="0.6"/>
+    <polygon points="657.5,117.4 654.4,123.41 660.61,123.41" fill="#dcc500" stroke="#000000" stroke-width="0.6"/>
+  </g>
+    <g data-kind="line-series" data-marker="diamond" clip-path="url(#clip_4)">
+    <path d="M 384.47,178.22 L 439.08,172.15 L 493.68,165.02 L 548.29,158.6 L 602.9,155.56 L 657.5,154.31" fill="none" stroke="#404040" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1.2,2.0"/>
+  </g>
+    <g data-kind="markers" data-marker="diamond">
+    <polygon points="384.47,174.76 387.93,178.22 384.47,181.68 381.01,178.22" fill="#404040" stroke="#000000" stroke-width="0.6"/>
+    <polygon points="439.08,168.7 442.53,172.15 439.08,175.61 435.62,172.15" fill="#404040" stroke="#000000" stroke-width="0.6"/>
+    <polygon points="493.68,161.56 497.14,165.02 493.68,168.47 490.23,165.02" fill="#404040" stroke="#000000" stroke-width="0.6"/>
+    <polygon points="548.29,155.14 551.75,158.6 548.29,162.05 544.84,158.6" fill="#404040" stroke="#000000" stroke-width="0.6"/>
+    <polygon points="602.9,152.11 606.35,155.56 602.9,159.02 599.44,155.56" fill="#404040" stroke="#000000" stroke-width="0.6"/>
+    <polygon points="657.5,150.86 660.96,154.31 657.5,157.77 654.05,154.31" fill="#404040" stroke="#000000" stroke-width="0.6"/>
+  </g>
+  </g>
+  <g id="layer-axes">
+    <g data-kind="axes" data-plot-bbox="373.95,28,670,185" data-has-ylabel="1" data-has-xlabel="1" data-has-xticks="1" data-has-yticks="1" id="ax_2_frame">
+    <path d="M 373.95,28 L 373.95,185 L 670,185" fill="none" stroke="#000000" stroke-width="0.85" stroke-linecap="square" data-kind="spine"/>
+    <line x1="370.75" y1="185" x2="373.95" y2="185" stroke="#000000" stroke-width="0.7"/>
+    <line x1="370.75" y1="149.32" x2="373.95" y2="149.32" stroke="#000000" stroke-width="0.7"/>
+    <line x1="370.75" y1="113.64" x2="373.95" y2="113.64" stroke="#000000" stroke-width="0.7"/>
+    <line x1="370.75" y1="77.95" x2="373.95" y2="77.95" stroke="#000000" stroke-width="0.7"/>
+    <line x1="370.75" y1="42.27" x2="373.95" y2="42.27" stroke="#000000" stroke-width="0.7"/>
+    <line x1="384.47" y1="185" x2="384.47" y2="188.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="439.08" y1="185" x2="439.08" y2="188.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="493.68" y1="185" x2="493.68" y2="188.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="548.29" y1="185" x2="548.29" y2="188.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="602.9" y1="185" x2="602.9" y2="188.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="657.5" y1="185" x2="657.5" y2="188.2" stroke="#000000" stroke-width="0.7"/>
+  </g>
+    <g data-kind="axes" data-plot-bbox="44,28,325.95,185" data-has-ylabel="1" data-has-xlabel="1" data-has-xticks="1" data-has-yticks="1" id="ax_1_frame">
+    <rect x="44" y="28" width="281.95" height="157" fill="none" stroke="#000000" stroke-width="0.85" data-kind="spine"/>
+    <line x1="40.8" y1="179.19" x2="44" y2="179.19" stroke="#000000" stroke-width="0.7"/>
+    <line x1="40.8" y1="150.11" x2="44" y2="150.11" stroke="#000000" stroke-width="0.7"/>
+    <line x1="40.8" y1="121.04" x2="44" y2="121.04" stroke="#000000" stroke-width="0.7"/>
+    <line x1="40.8" y1="91.96" x2="44" y2="91.96" stroke="#000000" stroke-width="0.7"/>
+    <line x1="40.8" y1="62.89" x2="44" y2="62.89" stroke="#000000" stroke-width="0.7"/>
+    <line x1="40.8" y1="33.81" x2="44" y2="33.81" stroke="#000000" stroke-width="0.7"/>
+    <line x1="82.45" y1="185" x2="82.45" y2="188.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="146.53" y1="185" x2="146.53" y2="188.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="210.61" y1="185" x2="210.61" y2="188.2" stroke="#000000" stroke-width="0.7"/>
+    <line x1="274.69" y1="185" x2="274.69" y2="188.2" stroke="#000000" stroke-width="0.7"/>
+  </g>
+    <text x="38" y="182.42" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">0.5</text>
+    <text x="38" y="153.34" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">1.0</text>
+    <text x="38" y="124.27" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">1.5</text>
+    <text x="38" y="95.19" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">2.0</text>
+    <text x="38" y="66.12" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">2.5</text>
+    <text x="38" y="37.04" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">3.0</text>
+    <text x="82.45" y="198.19" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle" data-kind="tick">1</text>
+    <text x="146.53" y="198.19" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle" data-kind="tick">2</text>
+    <text x="210.61" y="198.19" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle" data-kind="tick">3</text>
+    <text x="274.69" y="198.19" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle" data-kind="tick">4</text>
+    <text x="17.96" y="110.07" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle" data-kind="axis-label" transform="rotate(-90,17.96,110.07)">Energy Eff. (TOPS/W)</text>
+    <text x="184.98" y="212.89" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle" data-kind="axis-label">Throughput (TOPS)</text>
+    <text x="184.98" y="232.39" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle" data-kind="panel-title">(a) Perf. vs. Energy Efficiency</text>
+    <text x="367.95" y="188.23" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">0</text>
+    <text x="367.95" y="152.55" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">2</text>
+    <text x="367.95" y="116.87" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">4</text>
+    <text x="367.95" y="81.18" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">6</text>
+    <text x="367.95" y="45.5" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end" data-kind="tick">8</text>
+    <text x="384.47" y="198.19" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle" data-kind="tick">4</text>
+    <text x="439.08" y="198.19" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle" data-kind="tick">8</text>
+    <text x="493.68" y="198.19" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle" data-kind="tick">16</text>
+    <text x="548.29" y="198.19" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle" data-kind="tick">32</text>
+    <text x="602.9" y="198.19" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle" data-kind="tick">64</text>
+    <text x="657.5" y="198.19" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle" data-kind="tick">128</text>
+    <text x="355.42" y="110.07" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle" data-kind="axis-label" transform="rotate(-90,355.42,110.07)">Throughput (TOPS)</text>
+    <text x="521.98" y="212.89" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle" data-kind="axis-label">Processing Elements (PEs)</text>
+    <text x="521.98" y="232.39" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle" data-kind="panel-title">(b) Array Scaling Sweep</text>
+  </g>
+  <g id="layer-annotations">
+    <rect x="217.11" y="30.6" width="15.55" height="11.33" rx="1.2" fill="#ffffff" stroke="none"/>
+  <text x="219.31" y="38.72" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="8.2" fill="#404040" text-anchor="start" data-kind="iso-label">1 W</text>
+    <rect x="305.71" y="55.93" width="16.95" height="11.33" rx="1.2" fill="#ffffff" stroke="none"/>
+  <text x="320.45" y="64.06" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="8.2" fill="#404040" text-anchor="end" data-kind="iso-label">2 W</text>
+    <rect x="305.71" y="125.71" width="16.95" height="11.33" rx="1.2" fill="#ffffff" stroke="none"/>
+  <text x="320.45" y="133.83" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="8.2" fill="#404040" text-anchor="end" data-kind="iso-label">4 W</text>
+    <path d="M 135.42,48.01 L 187.89,52.15" fill="none" stroke="#2b5400" stroke-width="0.8" marker-end="url(#arr_sm_e_2b5400)" data-kind="callout-arrow"/>
+    <rect x="87.45" y="42.69" width="46.78" height="10.84" rx="1.2" fill="#ffffff" stroke="none"/>
+  <text x="132.43" y="50.66" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="8.5" fill="#000000" text-anchor="end" data-kind="annotation">Pareto knee</text>
+    <text x="548.29" y="43.42" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="8.4" fill="#000000" text-anchor="middle" data-kind="annotation">Realistic VLSI</text>
+    <line x1="602.9" y1="95.76" x2="602.9" y2="61.04" stroke="#000000" stroke-width="0.85" marker-start="url(#arr_sm_s_000000)" marker-end="url(#arr_sm_e_000000)" data-kind="callout-arrow"/>
+    <rect x="605.6" y="73.27" width="24.75" height="10.94" rx="1.2" fill="#ffffff" stroke="none"/>
+  <text x="607.4" y="81.32" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="8.6" fill="#000000" text-anchor="start" font-weight="bold" data-kind="annotation">1.49×</text>
+  </g>
+  <g id="layer-legend">
+    <g data-kind="legend" data-bbox="232.11,10.88,481.89,23" data-loc="top">
+    <line x1="233.61" y1="16.94" x2="245.61" y2="16.94" stroke="#5ca212" stroke-width="1.35"/>
+    <circle cx="239.61" cy="16.94" r="2.7" fill="#5ca212" stroke="#000000" stroke-width="0.6"/>
+    <text x="249.61" y="20.07" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.2" fill="#000000" text-anchor="start" data-kind="legend-text">Proposed</text>
+    <line x1="302.23" y1="16.94" x2="314.23" y2="16.94" stroke="#1b75bc" stroke-width="1.35" stroke-dasharray="4,2.5"/>
+    <rect x="305.9" y="14.62" width="4.64" height="4.64" fill="#1b75bc" stroke="#000000" stroke-width="0.6"/>
+    <text x="318.23" y="20.07" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.2" fill="#000000" text-anchor="start" data-kind="legend-text">CGRA-Base</text>
+    <line x1="379.95" y1="16.94" x2="391.95" y2="16.94" stroke="#544300" stroke-width="1.35" stroke-dasharray="4.5,2,1.2,2"/>
+    <polygon points="385.95,13.57 382.85,19.57 389.06,19.57" fill="#dcc500" stroke="#000000" stroke-width="0.6"/>
+    <text x="395.95" y="20.07" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.2" fill="#000000" text-anchor="start" data-kind="legend-text">Vector</text>
+    <line x1="438.17" y1="16.94" x2="450.17" y2="16.94" stroke="#404040" stroke-width="1.35" stroke-dasharray="1.2,2.0"/>
+    <polygon points="444.17,13.48 447.63,16.94 444.17,20.4 440.71,16.94" fill="#404040" stroke="#000000" stroke-width="0.6"/>
+    <text x="454.17" y="20.07" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.2" fill="#000000" text-anchor="start" data-kind="legend-text">Scalar</text>
+  </g>
+  </g>
+</svg>

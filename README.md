@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Publication-grade academic visual &amp; coding-style skills for AI coding agents</strong><br/>
-  Inspired by Prof. Christopher Batten's (Cornell / BRG) technical diagram &amp; engineering code aesthetic — featuring <code>cb-draw</code> and <code>cb-style</code>, and expanding to scientific plots, tables, and lecture visuals.
+  Inspired by Prof. Christopher Batten's (Cornell / BRG) technical diagram, scientific plot &amp; engineering code aesthetic — featuring <code>cb-draw</code>, <code>cb-plot</code>, and <code>cb-style</code>, and expanding to academic tables and lecture visuals.
 </p>
 
 <p align="center">
@@ -37,8 +37,8 @@ Most AI-generated technical figures suffer from poster-like bloat: sprawling whi
 | Skill | Status | Purpose | Output / Tooling |
 | :--- | :---: | :--- | :--- |
 | [**`cb-draw`**](skills/cb-draw/SKILL.md) | **Ready (`v1.1` / V3)** | Sleek white-first hardware/architecture datapaths, SoCs, NoCs, ASIC/compiler toolflows, ML &amp; systems figures | Inkscape SVG 1.1 + High-DPI PNG (+ optional PDF) |
+| [**`cb-plot`**](skills/cb-plot/SKILL.md) | **Ready (`v1.0`)** | Publication-grade grouped speedup bars (`gmean`, clipped-bar `~` breaks), stacked breakdowns with grayscale-safe SVG hatches, multi-panel Pareto/iso-power/roofline/scaling sweeps, heatmaps | Pure Python SVG 1.1 + High-DPI PNG (+ `.mplstyle` &amp; optional PDF) |
 | [**`cb-style`**](skills/cb-style/SKILL.md) | **Ready (`v1.0`)** | Batten / Cornell BRG coding style enforcement &amp; auditing for **Python / PyMTL3** (RTL, CL, FL, pytest) and **Rust / PyO3** (Classic &amp; `rustfmt`-friendly modes) | Stdlib-only Python AST/lexical checkers (`--git-diff`) + `rustfmt.toml` |
-| **`cb-plot`** | *Planned* | Publication-grade academic bar charts, stacked breakdowns, line/Pareto/roofline plots, and multi-panel experiment figures using `cbatten.gpl` | Vector SVG / PDF + High-DPI PNG |
 | **`cb-table`** | *Planned* | Compact booktabs-style academic comparison tables &amp; architectural spec matrices | LaTeX / SVG + PNG |
 | **`cb-slides`** | *Planned* | Dense 16:9 lecture &amp; conference talk figures with incremental overlay layers | Layered SVG + PNG |
 
@@ -81,6 +81,25 @@ All showcase figures below were produced with `cb-draw` using pure Python (`batt
 | <img src="skills/cb-draw/examples/ex1_pipelined_mac.png" width="250" alt="Pipelined MAC example" /> | <img src="skills/cb-draw/examples/ex2_llm_serving_flow.png" width="250" alt="LLM Serving Flow example" /> | <img src="skills/cb-draw/examples/ex3_paper_microarch.png" width="250" alt="Paper Microarchitecture example" /> |
 | [ex1_pipelined_mac.py](skills/cb-draw/examples/ex1_pipelined_mac.py) | [ex2_llm_serving_flow.py](skills/cb-draw/examples/ex2_llm_serving_flow.py) | [ex3_paper_microarch.py](skills/cb-draw/examples/ex3_paper_microarch.py) |
 
+### Academic Evaluation Plots (`cb-plot` — `skills/cb-plot/examples/`)
+
+> Built with pure-stdlib Python `batten_plot.py` (zero `matplotlib`/`numpy` dependencies!), authentic `cbatten.gpl` Color Priority Ladder (`Green → Blue → Yellow → Orange → Red`), grayscale-safe SVG `<pattern>` hatches &amp; markers, and verified at **`29–30 / 30`** by an independent Visual Judge across both 2× renders and 1× print-scale thumbnails.
+
+**Grouped Speedup Bars with `gmean` Divider &amp; Clipped Outlier Break (`675×192 px`, Visual Judge 30/30)** — [ex1_speedup_bars.py](skills/cb-plot/examples/ex1_speedup_bars.py) &bull; [ex1_speedup_bars.svg](skills/cb-plot/examples/ex1_speedup_bars.svg)
+<p align="center">
+  <img src="skills/cb-plot/examples/ex1_speedup_bars.png" alt="Grouped Speedup Bar Chart in Batten Style" width="720" />
+</p>
+
+**Multi-Panel Perf. vs. Energy Efficiency (Iso-Power + Pareto) &amp; Scaling Sweep (`673×237 px`, Visual Judge 30/30)** — [ex3_pareto_roofline.py](skills/cb-plot/examples/ex3_pareto_roofline.py) &bull; [ex3_pareto_roofline.svg](skills/cb-plot/examples/ex3_pareto_roofline.svg)
+<p align="center">
+  <img src="skills/cb-plot/examples/ex3_pareto_roofline.png" alt="Multi-Panel Pareto Frontier and Scaling Sweep in Batten Style" width="720" />
+</p>
+
+**Single-Column Stacked Execution-Time Breakdown with Grayscale-Safe Hatches (`379×220 px`, Visual Judge 29/30)** — [ex2_exec_breakdown.py](skills/cb-plot/examples/ex2_exec_breakdown.py) &bull; [ex2_exec_breakdown.svg](skills/cb-plot/examples/ex2_exec_breakdown.svg)
+<p align="center">
+  <img src="skills/cb-plot/examples/ex2_exec_breakdown.png" alt="Normalized Stacked Execution-Time Breakdown in Batten Style" width="420" />
+</p>
+
 ---
 
 ## Installation
@@ -99,12 +118,14 @@ All showcase figures below were produced with `cb-draw` using pure Python (`batt
 # macOS / Linux
 git clone https://github.com/yo96/cb-skills.git ~/.gemini/config/plugins/cb-skills
 cd ~/.gemini/config/plugins/cb-skills/skills/cb-draw/scripts && npm install
+cd ~/.gemini/config/plugins/cb-skills/skills/cb-plot/scripts && npm install
 ```
 
 ```powershell
 # Windows (PowerShell)
 git clone https://github.com/yo96/cb-skills.git "$env:USERPROFILE\.gemini\config\plugins\cb-skills"
 cd "$env:USERPROFILE\.gemini\config\plugins\cb-skills\skills\cb-draw\scripts"; npm install
+cd "$env:USERPROFILE\.gemini\config\plugins\cb-skills\skills\cb-plot\scripts"; npm install
 ```
 
 ### Option 2 — Automated Installer Script
@@ -127,15 +148,15 @@ cd cb-skills
 
 ### Option 3 — Standalone Single Skill Copy
 
-Every folder under `skills/<name>/` is **100% self-contained**. Copy `skills/cb-draw/` and/or `skills/cb-style/` into:
+Every folder under `skills/<name>/` is **100% self-contained**. Copy `skills/cb-draw/`, `skills/cb-plot/`, and/or `skills/cb-style/` into:
 - Antigravity global skills: `~/.gemini/config/skills/<skill-name>/`
 - Claude Code global skills: `~/.claude/skills/<skill-name>/`
 - Project-local agents folder: `<your-repo>/.agents/skills/<skill-name>/`
 
-For `cb-draw`, install the PNG renderer once (`cb-style` needs no Node dependencies):
+For `cb-draw` and `cb-plot`, install the PNG renderer once (`cb-style` needs no Node dependencies):
 ```bash
-cd <installed-path>/cb-draw/scripts
-npm install
+cd <installed-path>/cb-draw/scripts && npm install
+cd <installed-path>/cb-plot/scripts && npm install
 ```
 
 ---
@@ -179,6 +200,12 @@ cb-skills/
 │   │   ├── resources/             # Local palette copy for standalone installs
 │   │   ├── scripts/               # batten_svg.py, render_svg.mjs, audit_svg.py
 │   │   └── examples/              # 3 verified reference examples (py/svg/png)
+│   ├── cb-plot/                   # Self-contained academic plotting skill (v1.0)
+│   │   ├── SKILL.md               # Plot workflow, print-scale & color-priority rules
+│   │   ├── references/            # 10 Plot Principles, API recipes, Plot Judge rubric
+│   │   ├── resources/             # cbatten.gpl, palette.json, cbatten.mplstyle
+│   │   ├── scripts/               # batten_plot.py, render_svg.mjs, audit_plot.py
+│   │   └── examples/              # 3 verified reference plots (py/svg/png)
 │   └── cb-style/                  # Self-contained coding-style skill (v1.0)
 │       ├── SKILL.md               # Multi-language workflow & quick rules
 │       ├── references/            # Shared principles, Python/PyMTL3 & Rust/PyO3 guides
@@ -216,9 +243,13 @@ python3 skills/cb-style/scripts/check_rust_style.py --mode rustfmt path/to/rust/
 # 1. Install the SVG->PNG renderer once
 cd skills/cb-draw/scripts && npm install && cd ../../..
 
-# 2. Regenerate SVG + high-DPI PNG + Stage-1 audit
+# 2. Regenerate a diagram + high-DPI PNG + Stage-1 audit
 python docs/showcase/pbqp_explained.py
 python skills/cb-draw/scripts/audit_svg.py docs/showcase/pbqp_explained.svg --png docs/showcase/pbqp_explained.png
+
+# 3. Or regenerate a scientific plot + Stage-1 plot audit
+python skills/cb-plot/examples/ex3_pareto_roofline.py
+python skills/cb-plot/scripts/audit_plot.py skills/cb-plot/examples/ex3_pareto_roofline.svg --png skills/cb-plot/examples/ex3_pareto_roofline.png
 ```
 
 ---
