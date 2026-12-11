@@ -57,7 +57,9 @@ def load_palette() -> Tuple[Dict[str, str], Dict[str, str]]:
     hex_to_family[data["control_wire_blue"].lower()] = "blue"
     hex_to_name[data["control_wire_blue"].lower()] = "ctrl_blue"
     hex_to_family["#4588d6"] = "blue"
-    hex_to_name["#4588d6"] = "ctrl_blue_legacy"
+    hex_to_name["#4588d6"] = "ctrl_blue"
+    hex_to_family["#1b75bc"] = "blue"
+    hex_to_name["#1b75bc"] = "ctrl_blue_deep"
     for fam, hx in data.get("stage_bands", {}).items():
         hx = hx.lower()
         hex_to_family[hx] = "neutral" if fam == "gray" else fam
@@ -469,10 +471,26 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
             f"Only {grid_ratio*100:.0f}% of rectangle coordinates align to an even 2px grid.",
             "Align sibling module edges on clean integer/2px tracks for crisp visual rhythm.")
 
-    # Accidental slanted wire segments
+    # Accidental slanted wire segments + authentic Batten black-default arrow color check
     slanted_wires = 0
+    total_arrows = 0
+    colored_arrows = 0
+    colored_arrow_hues: set = set()
     for elem in root.iter():
-        if strip_ns(elem.tag) == "path":
+        tag_s = strip_ns(elem.tag)
+        if tag_s in ("path", "line", "polyline"):
+            p = parse_style(elem)
+            me = elem.attrib.get("marker-end", "") or p.get("marker-end", "")
+            ms = elem.attrib.get("marker-start", "") or p.get("marker-start", "")
+            if "url(" in me or "url(" in ms:
+                total_arrows += 1
+                shx = parse_color(p.get("stroke"))
+                if shx:
+                    sfam, _ = classify_color(shx, hex_to_family)
+                    if sfam not in ("neutral", "off_palette"):
+                        colored_arrows += 1
+                        colored_arrow_hues.add(sfam)
+        if tag_s == "path":
             p = parse_style(elem)
             if p.get("fill") == "none" and p.get("stroke") not in (None, "none"):
                 d = elem.attrib.get("d", "")
@@ -488,6 +506,10 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
         add("warning", "routing", "slanted-wire",
             f"Detected {slanted_wires} slightly slanted wire segment(s) (1-18 deg off horizontal/vertical).",
             "Align source/target ports or add an explicit 90-degree orthogonal jog so wires stay strictly rectilinear.")
+    if total_arrows >= 8 and colored_arrows / total_arrows > 0.60 and len(colored_arrow_hues) >= 2:
+        add("warning", "style", "chromatic-arrow-overuse",
+            f"{colored_arrows}/{total_arrows} ({colored_arrows/total_arrows*100:.0f}%) arrows use {len(colored_arrow_hues)} chromatic colors ({', '.join(sorted(colored_arrow_hues))}); authentic Prof. Batten SVGs keep ~81% of dataflow arrows pure #000000 black.",
+            "Keep primary dataflow/inter-block arrows pure #000000 black (let block fills carry semantic grouping); reserve colored arrows strictly for orthogonal control (#4588d6), a single focal delta (#c51717), or clock/metric planes (#5ca212).")
 
     # V3 Sleekness & Restraint Checks (White-First Palette, Regular Typography, Hairline Strokes, Alignment Drift)
     total_text_count = len(text_items) + rotated_texts

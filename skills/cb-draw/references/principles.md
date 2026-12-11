@@ -42,8 +42,14 @@ Empirically distilled from **125 authentic Inkscape SVGs** (Cornell ECE 4750/574
    - **`0.65–0.80 px`**: Sub-module ticks, micro-glyph internals, dashed Val/Rdy lassos, subtle table inner rules.
    - **Sharp `rx="0"` by default**: Almost all hardware, memory, matrix, and architectural boxes have sharp `90°` corners. Reserve `rx="4–5"` rounding strictly for software tools/processes (`T08` toolflow) or DSL input blocks (`PyMTL3`) — never generic rounded UI cards everywhere!
 
-4. **Sleek Inkscape Arrowheads, Smooth S-Curves & Organic Callout Pointers**
-   - **Feathered Inkscape Dart Arrowheads (`arrow_style="dart"`, V3 default)**: Concave-notched, narrow tapered darts (`Arrow1Mend` geometry) look dramatically sleeker than chunky flat-backed triangles.
+4. **Arrow & Wire Color Discipline, Sleek Inkscape Arrowheads & Smooth Curves**
+   Empirical audit of **1,522 arrows across 125 authentic Prof. Batten SVGs** reveals a crystal-clear habit:
+   - **Pure Black (`#000000`) Is the Universal Default for Dataflow & Inter-Block Arrows (`80.9%` of all arrows; `71.4%` of SVGs are 100% black arrows!)**: Even when blocks are richly color-grouped (`T08` Yellow/Blue, `UE-CGRA` Blue/Yellow, `XLOOPS` Blue/Green, `ECE 4750` Green/Yellow), **all primary dataflow and structural arrows connecting them are pure `#000000` black** with pure `#000000` labels! Color belongs on the *blocks* to group components—never paint all primary dataflow arrows in competing bright hues!
+   - **Strict Narrow Roles for Colored Arrows (`19.1%` total — Orthogonal Planes or Single Focal Overlay ONLY)**:
+     - **RTL Control Signals (`#4588d6` soft steel-blue — `14.2%` of corpus arrows)**: Exclusively for orthogonal control signals entering muxes, `reg_en`, and `val`/`rdy` handshakes in RTL datapaths while data buses stay pure `#000000` black (`ECE 4750`, `PyMTL3` caches).
+     - **Single Proposed Delta / Network Overlay / Callout (`#c51717` Red C — `~1%`)**: Exclusively to spotlight one proposed architectural addition (`XLOOPS` CIB/LSQ/DBN), mesh router overlay (`HammerBlade`), or slide callout pointer over a black baseline.
+     - **Auxiliary Non-Data Plane (`#5ca212` Green C / `#2b5400` Green D — `~0.6%`)**: Exclusively for clock distribution (`UE-CGRA` `clk` tree) or final evaluation metric outputs (`toolflow.svg` → `Cycle Count`, `Area`, `Energy`).
+   - **Feathered Inkscape Dart Arrowheads (`arrow_style="dart"`, V3 default)**: Concave-notched, narrow tapered darts (`Arrow1Mend` geometry) whose fill always matches their stroke color.
    - **Orthogonal-first routing**: Keep structural data/control buses strictly `0°`/`90°` with uniform parallel track spacing and solid junction dots (`r=1.8–2.0 px`) *only* at electrical joins.
    - **Intentional Smooth Curves Where Batten Uses Them**:
      - `d.scurve(...)`: Smooth cubic Bézier S-curves for tight parallel bundle fan-outs (as in `XLOOPS` `GPP → LLFU` and `T08` designer fan-out).
@@ -80,6 +86,7 @@ Empirically distilled from **125 authentic Inkscape SVGs** (Cornell ECE 4750/574
 | **Sterile all-white blocks OR random 5-hue rainbow clutter** | All-white blocks hide cross-panel connections; arbitrary rainbows look noisy | Keep backgrounds pure white/lightest tint, and group related blocks with 2–4 coherent Tier-A/B `cbatten.gpl` fills (`Green → Blue → Yellow → Orange`, Red alert-only) |
 | **Over-bolding (`> 40%` bold text) or colored text clutter** | Shouts visually and destroys refined print typography | Keep `bold=False` and `color="black"` on ~80–90% of labels (including subpanel captions & equations) |
 | **Heavy colored borders & rounded UI cards (`rx=4` everywhere)** | Looks like a SaaS diagram instead of a MICRO/HPCA figure | Use sharp `rx=0` boxes with crisp `0.8–0.9 px` `#000000` hairlines (`paper_*` styles) |
+| **Colored primary dataflow arrows everywhere** | Authentic Batten SVGs keep 81% of all arrows pure `#000000` black (`71%` of SVGs are 100% black); rainbow arrows add visual noise | Keep standard dataflow/inter-block arrows & edge labels pure `#000000` black; restrict colored arrows to orthogonal RTL control (`#4588d6`), single focal delta (`#c51717`), or clock/metric planes (`#5ca212`) |
 | **Chunky blunt triangle arrows & awkward stairstep detours** | Feels programmatic/coarse compared to Inkscape | Use V3 default feathered `dart` arrowheads, `d.scurve()`, and `d.callout_arrow()` (`●───➤`) |
 | **Hollow oversized boxes or wide empty corridors** | Wastes column space (`structInk < 6%`, `bloated > 0`) | Size leaf boxes with `d.auto_box(pad_x=7, pad_y=4)` and compact gaps to `10–22 px` |
 | **Unsolicited title banners, prose boxes, or near-miss alignment** | Clutters the figure and reads as unpolished | Omit banners unless poster requested; snap sibling edges via `Node` handles (`alignDrifts == 0`) |

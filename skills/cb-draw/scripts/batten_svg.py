@@ -29,7 +29,8 @@ PALETTE: Dict[str, str] = {
     # Yellow
     "yellow_a": "#fffbd7", "yellow_b": "#fce94f", "yellow_c": "#dcc500", "yellow_d": "#544300",
     # Control wire blue (observed across ECE 4750 datapaths; harmonious with Blue C/D)
-    "ctrl_blue": "#1b75bc",
+    "ctrl_blue": "#4588d6",   # Authentic Cornell ECE 4750 / PyMTL control-wire steel blue (1,029x in corpus)
+    "ctrl_blue_deep": "#1b75bc",
     # Neutrals (including paper-grade grayscale shading tiers like big.VLITTLE Fig. 1)
     "white": "#ffffff",
     "black": "#000000",

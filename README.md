@@ -58,8 +58,8 @@ All showcase figures below were produced with `cb-draw` using pure Python (`batt
   <img src="docs/showcase/tpu_v8i_boardfly.png" alt="Google TPU 8i Boardfly Network Topology in Batten Style" width="760" />
 </p>
 
-### Mixture of Experts (MoE) Routing &amp; Expert Parallelism *(V3.1 Semantic Color Grouping)*
-> Open-canvas 3-panel paper figure (`672×258 px`, Times New Roman, **Visual Judge 29/30**): clean pure white / ultra-light backgrounds paired with semantic `cbatten.gpl` block grouping across panels following strict Batten Color Priority (**Green** = `t₁`/Dev 0, **Blue** = `t₂`/Dev 1, **Yellow** = MoE Experts across `(a)`/`(b)`/`(c)`, **Orange** = Router &amp; All-to-All collectives, calm neutral gray = dense Transformer ops &amp; idle `E₃`, zero unmotivated Red), organic curved zoom callout (`●───➤`), Inkscape feathered darts, and embedded micro-token strips.
+### Mixture of Experts (MoE) Routing &amp; Expert Parallelism *(V3.1 Semantic Color Grouping + Black-Default Arrows)*
+> Open-canvas 3-panel paper figure (`672×258 px`, Times New Roman, **Visual Judge 30/30**): clean pure white / ultra-light backgrounds, semantic `cbatten.gpl` block grouping across panels (**Green** = `t₁`/Dev 0, **Blue** = `t₂`/Dev 1, **Yellow** = MoE Experts across `(a)`/`(b)`/`(c)`, **Orange** = Router &amp; All-to-All collectives, calm neutral gray = dense Transformer ops &amp; idle `E₃`), authentic pure `#000000` black dataflow arrows &amp; edge labels (`colorTxt=0.0%`), organic curved zoom callout (`●───➤`), Inkscape feathered darts, and embedded micro-token strips.
 > Sources: [moe_explained.py](docs/showcase/moe_explained.py) &bull; [moe_explained.svg](docs/showcase/moe_explained.svg)
 
 <p align="center">

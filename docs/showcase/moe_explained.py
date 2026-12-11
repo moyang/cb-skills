@@ -167,9 +167,9 @@ d.text(router.cx, 114.5, "Top-2", fs=10.0, color="black", layer="blocks")
 d.math_text(router.cx, 129.5, "softmax", fs=9.5, color="gray_dark", layer="blocks")
 d.math_text(router.cx, 141.5, "(W_{g} x)", fs=9.5, color="gray_dark", layer="blocks")
 
-# Token wires into Router
-d.connect(t1.e, (router.x, t1.cy), color=T1["wire"], sw=1.05, arrow_size="xs")
-d.connect(t2.e, (router.x, t2.cy), color=T2["wire"], sw=1.05, arrow_size="xs")
+# Token wires into Router — authentic Batten pure #000000 black dataflow arrows!
+d.connect(t1.e, (router.x, t1.cy), color="black", sw=0.90, arrow_size="xs")
+d.connect(t2.e, (router.x, t2.cy), color="black", sw=0.90, arrow_size="xs")
 
 # 4 Experts (Yellow A active, dashed gray idle — shifted left 2px to x=324 for generous Σ elbow run!)
 ex_x, ex_w, ex_h = 324.0, 64.0, 36.0
@@ -186,45 +186,45 @@ d.math_text(236, 198, "(K / N = 2 / 4)", fs=9.5, color="gray_dark")
 tx_t2 = 292.0
 tx_t1 = 300.0
 
-# t1 (Green): exits straight at y=97 -> trunk x=300 -> E0 (y=60, 0.7) & E2 top-port (y=142, 0.3)
-d.wire([(router.right_x, t1.cy), (tx_t1, t1.cy)], arrow_end=False, color=T1["wire"], sw=1.05)
-d.dot(tx_t1, t1.cy, color=T1["wire"], r=1.8)
-d.wire([(tx_t1, t1.cy), (tx_t1, e0.cy), (e0.x, e0.cy)], arrow_end=True, color=T1["wire"], sw=1.05, arrow_size="xs",
-       label="0.7", label_pos=(312, e0.cy - 7.5), label_fs=9.5, label_color=T1["label"])
-d.wire([(tx_t1, t1.cy), (tx_t1, e2.y + 12), (e2.x, e2.y + 12)], arrow_end=True, color=T1["wire"], sw=1.05, arrow_size="xs",
-       label="0.3", label_pos=(312, e2.y + 4.5), label_fs=9.5, label_color=T1["label"])
+# t1 (upper trunk x=300): authentic pure #000000 black dataflow arrows + black weights (0.7, 0.3)
+d.wire([(router.right_x, t1.cy), (tx_t1, t1.cy)], arrow_end=False, color="black", sw=0.90)
+d.dot(tx_t1, t1.cy, color="black", r=1.8)
+d.wire([(tx_t1, t1.cy), (tx_t1, e0.cy), (e0.x, e0.cy)], arrow_end=True, color="black", sw=0.90, arrow_size="xs",
+       label="0.7", label_pos=(312, e0.cy - 7.5), label_fs=9.5, label_color="black")
+d.wire([(tx_t1, t1.cy), (tx_t1, e2.y + 12), (e2.x, e2.y + 12)], arrow_end=True, color="black", sw=0.90, arrow_size="xs",
+       label="0.3", label_pos=(312, e2.y + 4.5), label_fs=9.5, label_color="black")
 
-# t2 (Blue): exits straight at y=141 -> trunk x=292 -> E1 (y=104, 0.6) & E2 bot-port (y=156, 0.4)
-d.wire([(router.right_x, t2.cy), (tx_t2, t2.cy)], arrow_end=False, color=T2["wire"], sw=1.05)
-d.dot(tx_t2, t2.cy, color=T2["wire"], r=1.8)
-d.wire([(tx_t2, t2.cy), (tx_t2, e1.cy), (e1.x, e1.cy)], arrow_end=True, color=T2["wire"], sw=1.05, arrow_size="xs",
-       label="0.6", label_pos=(312, e1.cy - 7.5), label_fs=9.5, label_color=T2["label"])
-d.wire([(tx_t2, t2.cy), (tx_t2, e2.y + 26), (e2.x, e2.y + 26)], arrow_end=True, color=T2["wire"], sw=1.05, arrow_size="xs",
-       label="0.4", label_pos=(312, e2.y + 34), label_fs=9.5, label_color=T2["label"])
+# t2 (lower trunk x=292): authentic pure #000000 black dataflow arrows + black weights (0.6, 0.4)
+d.wire([(router.right_x, t2.cy), (tx_t2, t2.cy)], arrow_end=False, color="black", sw=0.90)
+d.dot(tx_t2, t2.cy, color="black", r=1.8)
+d.wire([(tx_t2, t2.cy), (tx_t2, e1.cy), (e1.x, e1.cy)], arrow_end=True, color="black", sw=0.90, arrow_size="xs",
+       label="0.6", label_pos=(312, e1.cy - 7.5), label_fs=9.5, label_color="black")
+d.wire([(tx_t2, t2.cy), (tx_t2, e2.y + 26), (e2.x, e2.y + 26)], arrow_end=True, color="black", sw=0.90, arrow_size="xs",
+       label="0.4", label_pos=(312, e2.y + 34), label_fs=9.5, label_color="black")
 
-# Weighted Σ combine nodes — crisp white combinational circles
-s1_cx, s1_cy, sr = 415.0, 82.0, 8.0
-s2_cx, s2_cy = 415.0, e2.y + 26.0  # y = 156.0
+# Weighted Σ combine nodes — symmetric 8px stems (cx=414, y1/y2 at x=430)
+s1_cx, s1_cy, sr = 414.0, 82.0, 8.0
+s2_cx, s2_cy = 414.0, e2.y + 26.0  # y = 156.0
 sum_circle(s1_cx, s1_cy, r=sr, label="Σ", fs=10.5, fill="white", stroke="black", sw=0.90)
 sum_circle(s2_cx, s2_cy, r=sr, label="Σ", fs=10.5, fill="white", stroke="black", sw=0.90)
 
-# Green Σ: E0 -> top pole (415, 74) and E2 -> vertical track x=398 -> 9px horizontal run into left pole (407, 82)!
+# Upper Σ (t1): E0 -> top pole and E2 -> vertical track x=398 -> 8px horizontal run into left pole
 d.wire([(e0.right_x, e0.cy), (s1_cx, e0.cy), (s1_cx, s1_cy - sr)],
-       arrow_end=True, color=T1["wire"], sw=1.00, arrow_size="xs")
+       arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 d.wire([(e2.right_x, e2.y + 12), (398, e2.y + 12), (398, s1_cy), (s1_cx - sr, s1_cy)],
-       arrow_end=True, color=T1["wire"], sw=1.00, arrow_size="xs")
+       arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 
-# Blue Σ: E1 -> top pole (415, 148) and E2 -> left pole (407, 156)
+# Lower Σ (t2): E1 -> top pole and E2 -> left pole
 d.wire([(e1.right_x, e1.cy), (s2_cx, e1.cy), (s2_cx, s2_cy - sr)],
-       arrow_end=True, color=T2["wire"], sw=1.00, arrow_size="xs")
+       arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 d.wire([(e2.right_x, s2_cy), (s2_cx - sr, s2_cy)],
-       arrow_end=True, color=T2["wire"], sw=1.00, arrow_size="xs")
+       arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 
-# Output chips y1 (Green) & y2 (Blue) — balanced 8px right margin inside Panel (b) (x=430..452 vs 460)
+# Output chips y1 (Green) & y2 (Blue) — balanced 8px stems & 8px right margin
 y1 = token_chip(430, s1_cy - 11, 22, 22, "y_{1}", style=T1["style"], sw=0.85, fs=10.5)
 y2 = token_chip(430, s2_cy - 11, 22, 22, "y_{2}", style=T2["style"], sw=0.85, fs=10.5)
-d.wire([(s1_cx + sr, s1_cy), (y1.x, s1_cy)], arrow_end=True, color=T1["wire"], sw=1.05, arrow_size="xs")
-d.wire([(s2_cx + sr, s2_cy), (y2.x, s2_cy)], arrow_end=True, color=T2["wire"], sw=1.05, arrow_size="xs")
+d.wire([(s1_cx + sr, s1_cy), (y1.x, s1_cy)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
+d.wire([(s2_cx + sr, s2_cy), (y2.x, s2_cy)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 
 
 # ===========================================================================
@@ -244,10 +244,10 @@ d.math_text(dev0.cx, dev0.cy, "Dev 0 (t_{1})", fs=10.5, bold=True, color="black"
 dev1 = d.box(d1_x, 14, dw, 22, "", style=T2["style"], sw=0.85, rx=0)
 d.math_text(dev1.cx, dev1.cy, "Dev 1 (t_{2})", fs=10.5, bold=True, color="black", layer="blocks")
 
-# Slim sharp-cornered All-to-All (Dispatch) crossbar — Orange A (linked to Router in b!)
+# Slim sharp-cornered All-to-All (Dispatch) crossbar — pure #000000 black dataflow arrows!
 disp = d.box(d0_x, 54, tot_w, 22, "All-to-All (Dispatch)", style=COMM["style"], sw=0.90, fs=10.5)
-d.connect(dev0.s, (d0_cx, disp.y), color=T1["wire"], sw=1.05, arrow_size="xs")
-d.connect(dev1.s, (d1_cx, disp.y), color=T2["wire"], sw=1.05, arrow_size="xs")
+d.connect(dev0.s, (d0_cx, disp.y), color="black", sw=0.90, arrow_size="xs")
+d.connect(dev1.s, (d1_cx, disp.y), color="black", sw=0.90, arrow_size="xs")
 
 # Sharded Local Experts — Yellow A (linked to FFN E0-E2 in b and Sparse MoE FFN in a!)
 c_ey, c_eh, c_ew = 98.0, 38.0, 40.0
@@ -267,20 +267,20 @@ ce3 = d.box(d1_x + dw - 42, c_ey, c_ew, c_eh, "", style="paper_gray", dashed=Tru
 d.math_text(ce3.cx, c_ey + 12, "E_{3}", fs=10.5, color="gray_dark", layer="blocks")
 d.text(ce3.cx, c_ey + 26, "idle", fs=9.0, italic=True, color="gray_dark", layer="blocks")
 
-# Dispatch -> Local Experts wires (centered exactly over E2 micro-token slots at x=594 and x=610)
+# Dispatch -> Local Experts wires (pure #000000 black arrows centered directly over micro-token slots!)
 e2_t1_x = ce2.cx - 8.0
 e2_t2_x = ce2.cx + 8.0
-d.wire([(ce0.cx, disp.bottom_y), (ce0.cx, ce0.y)], arrow_end=True, color=T1["wire"], sw=1.05, arrow_size="xs")
-d.wire([(ce1.cx, disp.bottom_y), (ce1.cx, ce1.y)], arrow_end=True, color=T2["wire"], sw=1.05, arrow_size="xs")
-d.wire([(e2_t1_x, disp.bottom_y), (e2_t1_x, ce2.y)], arrow_end=True, color=T1["wire"], sw=1.05, arrow_size="xs")
-d.wire([(e2_t2_x, disp.bottom_y), (e2_t2_x, ce2.y)], arrow_end=True, color=T2["wire"], sw=1.05, arrow_size="xs")
+d.wire([(ce0.cx, disp.bottom_y), (ce0.cx, ce0.y)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
+d.wire([(ce1.cx, disp.bottom_y), (ce1.cx, ce1.y)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
+d.wire([(e2_t1_x, disp.bottom_y), (e2_t1_x, ce2.y)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
+d.wire([(e2_t2_x, disp.bottom_y), (e2_t2_x, ce2.y)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 
 # Slim All-to-All (Combine) crossbar — Orange A (linked to Router & Dispatch!)
 comb = d.box(d0_x, 158, tot_w, 22, "All-to-All (Combine)", style=COMM["style"], sw=0.90, fs=10.5)
-d.wire([(ce0.cx, ce0.bottom_y), (ce0.cx, comb.y)], arrow_end=True, color=T1["wire"], sw=1.05, arrow_size="xs")
-d.wire([(ce1.cx, ce1.bottom_y), (ce1.cx, comb.y)], arrow_end=True, color=T2["wire"], sw=1.05, arrow_size="xs")
-d.wire([(e2_t1_x, ce2.bottom_y), (e2_t1_x, comb.y)], arrow_end=True, color=T1["wire"], sw=1.05, arrow_size="xs")
-d.wire([(e2_t2_x, ce2.bottom_y), (e2_t2_x, comb.y)], arrow_end=True, color=T2["wire"], sw=1.05, arrow_size="xs")
+d.wire([(ce0.cx, ce0.bottom_y), (ce0.cx, comb.y)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
+d.wire([(ce1.cx, ce1.bottom_y), (ce1.cx, comb.y)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
+d.wire([(e2_t1_x, ce2.bottom_y), (e2_t1_x, comb.y)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
+d.wire([(e2_t2_x, ce2.bottom_y), (e2_t2_x, comb.y)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 
 # Home Weighted Outputs y1 (Green A) & y2 (Blue A)
 out0 = d.box(d0_x, 196, dw, 24, "", style=T1["style"], sw=0.85, rx=0)
@@ -288,8 +288,8 @@ d.math_text(out0.cx, out0.cy, "y_{1} = Σ g_{i} · E_{i}(t_{1})", fs=9.8, color=
 out1 = d.box(d1_x, 196, dw, 24, "", style=T2["style"], sw=0.85, rx=0)
 d.math_text(out1.cx, out1.cy, "y_{2} = Σ g_{i} · E_{i}(t_{2})", fs=9.8, color="black", layer="blocks")
 
-d.connect((d0_cx, comb.bottom_y), out0.n, color=T1["wire"], sw=1.05, arrow_size="xs")
-d.connect((d1_cx, comb.bottom_y), out1.n, color=T2["wire"], sw=1.05, arrow_size="xs")
+d.connect((d0_cx, comb.bottom_y), out0.n, color="black", sw=0.90, arrow_size="xs")
+d.connect((d1_cx, comb.bottom_y), out1.n, color="black", sw=0.90, arrow_size="xs")
 
 
 # ===========================================================================
