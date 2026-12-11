@@ -21,7 +21,16 @@ Every skill added to `skills/<name>/` follows three invariants:
 
 ---
 
-### 2. `batten-plot` — Publication-Grade Scientific Plots *(Next Up)*
+### 2. `batten-style` — Python/PyMTL3 &amp; Rust/PyO3 Coding Style Guide &amp; Auditor *(v1.0 — Shipped)*
+- **Scope**: Enforces Prof. Batten's Cornell/BRG code discipline — 2-space indentation, 74-column 4-tier comment banners (`===` / `---` / block / aligned inline), tabular vertical alignment, clean import grouping, PyMTL3 RTL idioms, and Rust/PyO3 safety &amp; formatting rules (Classic &amp; `rustfmt`-friendly modes).
+- **Stack**: Zero-dependency Python 3 stdlib checkers (`check_style.py`, `check_python_style.py`, `check_rust_style.py` with `--git-diff` and JSON support), `resources/rustfmt.toml`, and verified canonical examples (`ex1_arbiter_rtl.py`, `ex2_bits_ops.rs`).
+- **Next enhancements (`v1.1`)**:
+  - Add SystemVerilog (`references/systemverilog.md` + `check_sv_style.py`) covering `vc_*` module headers, aligned port declarations, and `always_comb`/`always_ff` conventions
+  - Add C/C++ (`references/cpp.md`) covering Cornell ECE 2400 / Verilator wrapper conventions
+
+---
+
+### 3. `batten-plot` — Publication-Grade Scientific Plots *(Next Up)*
 - **Scope**: High-density empirical evaluation plots tailored for computer architecture, systems, and ML papers:
   - **Grouped &amp; stacked bar charts** (execution-time breakdowns, normalized speedups with `gmean` bar highlighted, energy/area breakdowns)
   - **Line, scaling &amp; Pareto frontiers** (latency vs. throughput, accuracy vs. FLOPs, roofline models)
@@ -36,12 +45,12 @@ Every skill added to `skills/<name>/` follows three invariants:
 
 ---
 
-### 3. `batten-table` — Compact Academic Tables &amp; Architecture Matrices *(Planned)*
+### 4. `batten-table` — Compact Academic Tables &amp; Architecture Matrices *(Planned)*
 - **Scope**: Clean `booktabs` LaTeX tables and vector SVG architectural spec tables (microarchitecture parameters, hardware cost comparisons, system-level feature matrices) with restrained `cbatten.gpl` row/cell highlights (`Green A` for wins, `Red A` for bottlenecks, `Gray Light` for headers).
 
 ---
 
-### 4. `batten-slides` — Dense Technical Talk &amp; Lecture Figures *(Planned)*
+### 5. `batten-slides` — Dense Technical Talk &amp; Lecture Figures *(Planned)*
 - **Scope**: 16:9 lecture and conference-talk diagrams in Prof. Batten's ECE 4750/5745 slide aesthetic — Helvetica/Arial primary typography, clean step-by-step highlight layers (`layer="step1"`, `layer="step2"`) for seamless slide animation builds in Beamer / Keynote / PowerPoint.
 
 ---

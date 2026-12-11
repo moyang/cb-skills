@@ -5,8 +5,8 @@
 <h1 align="center">cb-skills</h1>
 
 <p align="center">
-  <strong>Publication-grade academic visual skills for AI coding agents</strong><br/>
-  Inspired by Prof. Christopher Batten's (Cornell / BRG) technical diagram &amp; paper aesthetic — starting with <code>batten-draw</code> and expanding to scientific plots, tables, and lecture visuals.
+  <strong>Publication-grade academic visual &amp; coding-style skills for AI coding agents</strong><br/>
+  Inspired by Prof. Christopher Batten's (Cornell / BRG) technical diagram &amp; engineering code aesthetic — featuring <code>batten-draw</code> and <code>batten-style</code>, and expanding to scientific plots, tables, and lecture visuals.
 </p>
 
 <p align="center">
@@ -34,9 +34,10 @@ Most AI-generated technical figures suffer from poster-like bloat: sprawling whi
 
 ## Skills Catalog
 
-| Skill | Status | Purpose | Output Formats |
+| Skill | Status | Purpose | Output / Tooling |
 | :--- | :---: | :--- | :--- |
 | [**`batten-draw`**](skills/batten-draw/SKILL.md) | **Ready (`v1.1` / V3)** | Sleek white-first hardware/architecture datapaths, SoCs, NoCs, ASIC/compiler toolflows, ML &amp; systems figures | Inkscape SVG 1.1 + High-DPI PNG (+ optional PDF) |
+| [**`batten-style`**](skills/batten-style/SKILL.md) | **Ready (`v1.0`)** | Batten / Cornell BRG coding style enforcement &amp; auditing for **Python / PyMTL3** (RTL, CL, FL, pytest) and **Rust / PyO3** (Classic &amp; `rustfmt`-friendly modes) | Stdlib-only Python AST/lexical checkers (`--git-diff`) + `rustfmt.toml` |
 | **`batten-plot`** | *Planned* | Publication-grade academic bar charts, stacked breakdowns, line/Pareto/roofline plots, and multi-panel experiment figures using `cbatten.gpl` | Vector SVG / PDF + High-DPI PNG |
 | **`batten-table`** | *Planned* | Compact booktabs-style academic comparison tables &amp; architectural spec matrices | LaTeX / SVG + PNG |
 | **`batten-slides`** | *Planned* | Dense 16:9 lecture &amp; conference talk figures with incremental overlay layers | Layered SVG + PNG |
@@ -172,12 +173,18 @@ cb-skills/
 │   ├── cbatten.gpl                # Authentic Cornell/BRG Inkscape palette
 │   └── palette.json               # Semantic style tokens & hex definitions
 ├── skills/
-│   └── batten-draw/               # Self-contained SVG diagram skill (v1.0)
-│       ├── SKILL.md               # Agent workflow & compact print-scale rules
-│       ├── references/            # 10 Principles, API recipes, Visual Judge rubric
-│       ├── resources/             # Local palette copy for standalone installs
-│       ├── scripts/               # batten_svg.py, render_svg.mjs, audit_svg.py
-│       └── examples/              # 3 verified reference examples (py/svg/png)
+│   ├── batten-draw/               # Self-contained SVG diagram skill (v1.1 / V3)
+│   │   ├── SKILL.md               # Agent workflow & compact print-scale rules
+│   │   ├── references/            # 10 Principles, API recipes, Visual Judge rubric
+│   │   ├── resources/             # Local palette copy for standalone installs
+│   │   ├── scripts/               # batten_svg.py, render_svg.mjs, audit_svg.py
+│   │   └── examples/              # 3 verified reference examples (py/svg/png)
+│   └── batten-style/              # Self-contained coding-style skill (v1.0)
+│       ├── SKILL.md               # Multi-language workflow & quick rules
+│       ├── references/            # Shared principles, Python/PyMTL3 & Rust/PyO3 guides
+│       ├── resources/             # Ready-to-use rustfmt.toml (tab_spaces=2, max_width=74)
+│       ├── scripts/               # check_style.py, check_python_style.py, check_rust_style.py
+│       └── examples/              # Verified 0-warning Python RTL & Rust reference examples
 ├── scripts/
 │   ├── install.ps1                # Windows installer
 │   └── install.sh                 # macOS / Linux installer
@@ -185,6 +192,20 @@ cb-skills/
     ├── showcase/                  # Reproducible paper-grade showcase figures
     ├── benchmarks.md              # V2 6-benchmark blind eval report
     └── roadmap.md                 # Planned skills: batten-plot, batten-table, batten-slides
+```
+
+---
+
+## Auditing Code with `batten-style`
+
+`batten-style` requires **Python 3.8+ standard library only** (zero Node or third-party dependencies):
+
+```bash
+# Audit Python/PyMTL3 and Rust files in one command (or pass --git-diff main..HEAD --changed-only)
+python3 skills/batten-style/scripts/check_style.py skills/batten-style/examples/
+
+# Audit Rust in rustfmt-friendly mode (matching skills/batten-style/resources/rustfmt.toml)
+python3 skills/batten-style/scripts/check_rust_style.py --mode rustfmt path/to/rust/
 ```
 
 ---

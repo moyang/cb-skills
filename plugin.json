@@ -1,8 +1,8 @@
 {
   "name": "cb-skills",
-  "displayName": "CB Visual Skills (Batten Style)",
-  "description": "Publication-grade academic visual skills inspired by Prof. Christopher Batten's Cornell/BRG style — featuring batten-draw for high-density Inkscape-editable SVG diagrams with a two-stage structural + Visual Judge audit, and expanding to scientific plots, tables, and lecture visuals.",
-  "version": "1.1.0",
+  "displayName": "CB Skills (Batten Visual & Coding Style)",
+  "description": "Publication-grade academic visual and coding-style skills inspired by Prof. Christopher Batten's Cornell/BRG aesthetic — featuring batten-draw for high-density Inkscape-editable SVG diagrams with a two-stage structural + Visual Judge audit, and batten-style for Python/PyMTL3 and Rust/PyO3 style enforcement with stdlib-only deterministic checkers.",
+  "version": "1.2.0",
   "author": {
     "name": "yo96",
     "url": "https://github.com/yo96"
@@ -13,6 +13,6 @@
   "suggestedPrompts": [
     "Draw a Batten-style pipelined hardware datapath diagram as SVG and PNG",
     "Create an academic paper figure explaining Mixture of Experts routing and parallelism",
-    "Diagram an ASIC or compiler toolflow in tight Times New Roman Batten style"
+    "Audit my Python/PyMTL3 and Rust git diff against Batten / BRG coding style"
   ]
 }
