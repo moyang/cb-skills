@@ -1,5 +1,5 @@
 ---
-name: batten-draw
+name: cb-draw
 description: >-
   Generate sleek, high-density, publication-grade technical SVG diagrams and high-DPI PNG
   renders in Prof. Christopher Batten's authentic Cornell/BRG academic paper & course visual
@@ -11,7 +11,7 @@ description: >-
   NoCs, FSMs), ASIC/compiler toolflows, or systems/ML/algorithm architecture diagrams.
 ---
 
-# Batten-Style Technical SVG Diagram Skill (`batten-draw` V3)
+# Batten-Style Technical SVG Diagram Skill (`cb-draw` V3)
 
 Create crisp, sleek, publication-dense, Inkscape-editable technical SVG diagrams and high-DPI PNG renders embodying **Prof. Christopher Batten's** authentic Cornell/BRG academic-paper and course visual style—paired with a mandatory **Two-Stage Hybrid Judge** (deterministic structural-ink + style-restraint + alignment-drift auditor + independent comparative Visual Judge subagent).
 

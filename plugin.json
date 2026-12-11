@@ -1,7 +1,7 @@
 {
   "name": "cb-skills",
   "displayName": "CB Skills (Batten Visual & Coding Style)",
-  "description": "Publication-grade academic visual and coding-style skills inspired by Prof. Christopher Batten's Cornell/BRG aesthetic — featuring batten-draw for high-density Inkscape-editable SVG diagrams with a two-stage structural + Visual Judge audit, and batten-style for Python/PyMTL3 and Rust/PyO3 style enforcement with stdlib-only deterministic checkers.",
+  "description": "Publication-grade academic visual and coding-style skills inspired by Prof. Christopher Batten's Cornell/BRG aesthetic — featuring cb-draw for high-density Inkscape-editable SVG diagrams with a two-stage structural + Visual Judge audit, and cb-style for Python/PyMTL3 and Rust/PyO3 style enforcement with stdlib-only deterministic checkers.",
   "version": "1.2.0",
   "author": {
     "name": "yo96",

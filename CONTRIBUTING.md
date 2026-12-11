@@ -1,6 +1,6 @@
 # Contributing to `cb-skills`
 
-Contributions are welcome — especially new skills along the [roadmap](docs/roadmap.md) (such as `batten-plot`, `batten-table`, or `batten-slides`) and improvements to `batten-draw`'s primitives, renderer, or auditor.
+Contributions are welcome — especially new skills along the [roadmap](docs/roadmap.md) (such as `cb-plot`, `cb-table`, or `cb-slides`) and improvements to `cb-draw` or `cb-style`.
 
 ---
 

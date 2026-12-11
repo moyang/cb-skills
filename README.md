@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Publication-grade academic visual &amp; coding-style skills for AI coding agents</strong><br/>
-  Inspired by Prof. Christopher Batten's (Cornell / BRG) technical diagram &amp; engineering code aesthetic — featuring <code>batten-draw</code> and <code>batten-style</code>, and expanding to scientific plots, tables, and lecture visuals.
+  Inspired by Prof. Christopher Batten's (Cornell / BRG) technical diagram &amp; engineering code aesthetic — featuring <code>cb-draw</code> and <code>cb-style</code>, and expanding to scientific plots, tables, and lecture visuals.
 </p>
 
 <p align="center">
@@ -36,11 +36,11 @@ Most AI-generated technical figures suffer from poster-like bloat: sprawling whi
 
 | Skill | Status | Purpose | Output / Tooling |
 | :--- | :---: | :--- | :--- |
-| [**`batten-draw`**](skills/batten-draw/SKILL.md) | **Ready (`v1.1` / V3)** | Sleek white-first hardware/architecture datapaths, SoCs, NoCs, ASIC/compiler toolflows, ML &amp; systems figures | Inkscape SVG 1.1 + High-DPI PNG (+ optional PDF) |
-| [**`batten-style`**](skills/batten-style/SKILL.md) | **Ready (`v1.0`)** | Batten / Cornell BRG coding style enforcement &amp; auditing for **Python / PyMTL3** (RTL, CL, FL, pytest) and **Rust / PyO3** (Classic &amp; `rustfmt`-friendly modes) | Stdlib-only Python AST/lexical checkers (`--git-diff`) + `rustfmt.toml` |
-| **`batten-plot`** | *Planned* | Publication-grade academic bar charts, stacked breakdowns, line/Pareto/roofline plots, and multi-panel experiment figures using `cbatten.gpl` | Vector SVG / PDF + High-DPI PNG |
-| **`batten-table`** | *Planned* | Compact booktabs-style academic comparison tables &amp; architectural spec matrices | LaTeX / SVG + PNG |
-| **`batten-slides`** | *Planned* | Dense 16:9 lecture &amp; conference talk figures with incremental overlay layers | Layered SVG + PNG |
+| [**`cb-draw`**](skills/cb-draw/SKILL.md) | **Ready (`v1.1` / V3)** | Sleek white-first hardware/architecture datapaths, SoCs, NoCs, ASIC/compiler toolflows, ML &amp; systems figures | Inkscape SVG 1.1 + High-DPI PNG (+ optional PDF) |
+| [**`cb-style`**](skills/cb-style/SKILL.md) | **Ready (`v1.0`)** | Batten / Cornell BRG coding style enforcement &amp; auditing for **Python / PyMTL3** (RTL, CL, FL, pytest) and **Rust / PyO3** (Classic &amp; `rustfmt`-friendly modes) | Stdlib-only Python AST/lexical checkers (`--git-diff`) + `rustfmt.toml` |
+| **`cb-plot`** | *Planned* | Publication-grade academic bar charts, stacked breakdowns, line/Pareto/roofline plots, and multi-panel experiment figures using `cbatten.gpl` | Vector SVG / PDF + High-DPI PNG |
+| **`cb-table`** | *Planned* | Compact booktabs-style academic comparison tables &amp; architectural spec matrices | LaTeX / SVG + PNG |
+| **`cb-slides`** | *Planned* | Dense 16:9 lecture &amp; conference talk figures with incremental overlay layers | Layered SVG + PNG |
 
 See [docs/roadmap.md](docs/roadmap.md) for the detailed architecture of upcoming skills, and [CONTRIBUTING.md](CONTRIBUTING.md) if you want to build or propose a new skill.
 
@@ -48,7 +48,7 @@ See [docs/roadmap.md](docs/roadmap.md) for the detailed architecture of upcoming
 
 ## Showcase
 
-All showcase figures below were produced with `batten-draw` using pure Python (`batten_svg.py`), passed Stage-1 structural-ink &amp; box-tightness checks with `0 errors / 0 warnings`, and scored `28–30 / 30` from an independent Visual Judge. Every script under [docs/showcase/](docs/showcase/) is self-contained and reproducible.
+All showcase figures below were produced with `cb-draw` using pure Python (`batten_svg.py`), passed Stage-1 structural-ink &amp; box-tightness checks with `0 errors / 0 warnings`, and scored `28–30 / 30` from an independent Visual Judge. Every script under [docs/showcase/](docs/showcase/) is self-contained and reproducible.
 
 ### Google TPU 8i "Boardfly" Network Topology
 > Open-canvas 5-panel paper figure (`684×281 px`, Times New Roman, Visual Judge **29/30**): 4-chip `K₄` Building Block, 8-BB `K₈` Copper Group, 36-Group OCS Pod, 7-hop inter-group trace, and 3D Torus vs. Boardfly table.
@@ -74,12 +74,12 @@ All showcase figures below were produced with `batten-draw` using pure Python (`
   <img src="docs/showcase/pbqp_explained.png" alt="Partitioned Boolean Quadratic Programming Explained" width="760" />
 </p>
 
-### Built-In Reference Examples (`skills/batten-draw/examples/`)
+### Built-In Reference Examples (`skills/cb-draw/examples/`)
 
 | Pipelined RTL MAC (`helvetica`) | LLM Serving Toolflow (`helvetica`) | Paper Microarchitecture (`times`) |
 | :---: | :---: | :---: |
-| <img src="skills/batten-draw/examples/ex1_pipelined_mac.png" width="250" alt="Pipelined MAC example" /> | <img src="skills/batten-draw/examples/ex2_llm_serving_flow.png" width="250" alt="LLM Serving Flow example" /> | <img src="skills/batten-draw/examples/ex3_paper_microarch.png" width="250" alt="Paper Microarchitecture example" /> |
-| [ex1_pipelined_mac.py](skills/batten-draw/examples/ex1_pipelined_mac.py) | [ex2_llm_serving_flow.py](skills/batten-draw/examples/ex2_llm_serving_flow.py) | [ex3_paper_microarch.py](skills/batten-draw/examples/ex3_paper_microarch.py) |
+| <img src="skills/cb-draw/examples/ex1_pipelined_mac.png" width="250" alt="Pipelined MAC example" /> | <img src="skills/cb-draw/examples/ex2_llm_serving_flow.png" width="250" alt="LLM Serving Flow example" /> | <img src="skills/cb-draw/examples/ex3_paper_microarch.png" width="250" alt="Paper Microarchitecture example" /> |
+| [ex1_pipelined_mac.py](skills/cb-draw/examples/ex1_pipelined_mac.py) | [ex2_llm_serving_flow.py](skills/cb-draw/examples/ex2_llm_serving_flow.py) | [ex3_paper_microarch.py](skills/cb-draw/examples/ex3_paper_microarch.py) |
 
 ---
 
@@ -91,20 +91,20 @@ All showcase figures below were produced with `batten-draw` using pure Python (`
 
 ### Option 1 — Antigravity Plugin (Recommended)
 
-`cb-skills` ships a valid [`plugin.json`](plugin.json) so Antigravity discovers all included skills automatically — and picks up future skills like `batten-plot` on `git pull`.
+`cb-skills` ships a valid [`plugin.json`](plugin.json) so Antigravity discovers all included skills automatically — and picks up future skills like `cb-plot` on `git pull`.
 
 **Clone directly into Antigravity's plugins folder:**
 
 ```bash
 # macOS / Linux
 git clone https://github.com/yo96/cb-skills.git ~/.gemini/config/plugins/cb-skills
-cd ~/.gemini/config/plugins/cb-skills/skills/batten-draw/scripts && npm install
+cd ~/.gemini/config/plugins/cb-skills/skills/cb-draw/scripts && npm install
 ```
 
 ```powershell
 # Windows (PowerShell)
 git clone https://github.com/yo96/cb-skills.git "$env:USERPROFILE\.gemini\config\plugins\cb-skills"
-cd "$env:USERPROFILE\.gemini\config\plugins\cb-skills\skills\batten-draw\scripts"; npm install
+cd "$env:USERPROFILE\.gemini\config\plugins\cb-skills\skills\cb-draw\scripts"; npm install
 ```
 
 ### Option 2 — Automated Installer Script
@@ -127,14 +127,14 @@ cd cb-skills
 
 ### Option 3 — Standalone Single Skill Copy
 
-Every folder under `skills/<name>/` is **100% self-contained** (it carries its own `resources/cbatten.gpl` and `scripts/package.json`). Copy `skills/batten-draw/` into:
-- Antigravity global skills: `~/.gemini/config/skills/batten-draw/`
-- Claude Code global skills: `~/.claude/skills/batten-draw/`
-- Project-local agents folder: `<your-repo>/.agents/skills/batten-draw/`
+Every folder under `skills/<name>/` is **100% self-contained**. Copy `skills/cb-draw/` and/or `skills/cb-style/` into:
+- Antigravity global skills: `~/.gemini/config/skills/<skill-name>/`
+- Claude Code global skills: `~/.claude/skills/<skill-name>/`
+- Project-local agents folder: `<your-repo>/.agents/skills/<skill-name>/`
 
-Then install the PNG renderer once:
+For `cb-draw`, install the PNG renderer once (`cb-style` needs no Node dependencies):
 ```bash
-cd <installed-path>/batten-draw/scripts
+cd <installed-path>/cb-draw/scripts
 npm install
 ```
 
@@ -142,7 +142,7 @@ npm install
 
 ## How the Two-Stage Judge Works
 
-Every `batten-draw` diagram goes through a closed verification loop before completion:
+Every `cb-draw` diagram goes through a closed verification loop before completion:
 
 1. **Stage 1 — Deterministic Pastel-Proof &amp; Style-Restraint Auditor (`scripts/audit_svg.py` + `scripts/render_svg.mjs`)**:
    - Measures **dark structural ink** (`lum < 185` — preventing pale pastel fills from faking high visual density!), structural grid occupancy, interior dead-zone fraction, median font-to-width print scale (`fs/W`), hollow bloated leaf boxes, `cbatten.gpl` palette pairing, and SVG 1.1 compatibility.
@@ -153,7 +153,7 @@ Every `batten-draw` diagram goes through a closed verification loop before compl
 
 ### Blind Benchmark Highlights (6 Figures: Course + Published Papers)
 
-Across **6 strictly blind fresh-context reproductions** — 3 Cornell ECE 4750/5745 course &amp; RTL diagrams plus 3 published Prof. Batten academic paper figures (IEEE Micro '20, MICRO '14, MICRO '22) — `batten-draw` achieved:
+Across **6 strictly blind fresh-context reproductions** — 3 Cornell ECE 4750/5745 course &amp; RTL diagrams plus 3 published Prof. Batten academic paper figures (IEEE Micro '20, MICRO '14, MICRO '22) — `cb-draw` achieved:
 - **6 / 6** Stage-1 passes with **`0 errors / 0 warnings`** and **`0 bloated leaf boxes`**
 - **28%–52% smaller canvas area** and **+50%–65% larger print font scale (`fs/W`)** compared to our initial V1 baseline
 - **29/30 – 30/30** independent Visual Judge scores across all six blind figures
@@ -173,13 +173,13 @@ cb-skills/
 │   ├── cbatten.gpl                # Authentic Cornell/BRG Inkscape palette
 │   └── palette.json               # Semantic style tokens & hex definitions
 ├── skills/
-│   ├── batten-draw/               # Self-contained SVG diagram skill (v1.1 / V3)
+│   ├── cb-draw/                   # Self-contained SVG diagram skill (v1.1 / V3)
 │   │   ├── SKILL.md               # Agent workflow & compact print-scale rules
 │   │   ├── references/            # 10 Principles, API recipes, Visual Judge rubric
 │   │   ├── resources/             # Local palette copy for standalone installs
 │   │   ├── scripts/               # batten_svg.py, render_svg.mjs, audit_svg.py
 │   │   └── examples/              # 3 verified reference examples (py/svg/png)
-│   └── batten-style/              # Self-contained coding-style skill (v1.0)
+│   └── cb-style/                  # Self-contained coding-style skill (v1.0)
 │       ├── SKILL.md               # Multi-language workflow & quick rules
 │       ├── references/            # Shared principles, Python/PyMTL3 & Rust/PyO3 guides
 │       ├── resources/             # Ready-to-use rustfmt.toml (tab_spaces=2, max_width=74)
@@ -191,21 +191,21 @@ cb-skills/
 └── docs/
     ├── showcase/                  # Reproducible paper-grade showcase figures
     ├── benchmarks.md              # V2 6-benchmark blind eval report
-    └── roadmap.md                 # Planned skills: batten-plot, batten-table, batten-slides
+    └── roadmap.md                 # Planned skills: cb-plot, cb-table, cb-slides
 ```
 
 ---
 
-## Auditing Code with `batten-style`
+## Auditing Code with `cb-style`
 
-`batten-style` requires **Python 3.8+ standard library only** (zero Node or third-party dependencies):
+`cb-style` requires **Python 3.8+ standard library only** (zero Node or third-party dependencies):
 
 ```bash
 # Audit Python/PyMTL3 and Rust files in one command (or pass --git-diff main..HEAD --changed-only)
-python3 skills/batten-style/scripts/check_style.py skills/batten-style/examples/
+python3 skills/cb-style/scripts/check_style.py skills/cb-style/examples/
 
-# Audit Rust in rustfmt-friendly mode (matching skills/batten-style/resources/rustfmt.toml)
-python3 skills/batten-style/scripts/check_rust_style.py --mode rustfmt path/to/rust/
+# Audit Rust in rustfmt-friendly mode (matching skills/cb-style/resources/rustfmt.toml)
+python3 skills/cb-style/scripts/check_rust_style.py --mode rustfmt path/to/rust/
 ```
 
 ---
@@ -214,11 +214,11 @@ python3 skills/batten-style/scripts/check_rust_style.py --mode rustfmt path/to/r
 
 ```bash
 # 1. Install the SVG->PNG renderer once
-cd skills/batten-draw/scripts && npm install && cd ../../..
+cd skills/cb-draw/scripts && npm install && cd ../../..
 
 # 2. Regenerate SVG + high-DPI PNG + Stage-1 audit
 python docs/showcase/pbqp_explained.py
-python skills/batten-draw/scripts/audit_svg.py docs/showcase/pbqp_explained.svg --png docs/showcase/pbqp_explained.png
+python skills/cb-draw/scripts/audit_svg.py docs/showcase/pbqp_explained.svg --png docs/showcase/pbqp_explained.png
 ```
 
 ---

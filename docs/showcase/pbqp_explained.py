@@ -13,7 +13,7 @@ import os
 import re
 import sys
 
-SKILL_SCRIPTS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "skills", "batten-draw", "scripts"))
+SKILL_SCRIPTS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "skills", "cb-draw", "scripts"))
 sys.path.insert(0, SKILL_SCRIPTS)
 from batten_svg import BattenDiagram, PALETTE, fmt, xml_esc, est_text_width
 

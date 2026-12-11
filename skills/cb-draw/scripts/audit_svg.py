@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-audit_svg.py — Stage 1 Deterministic SVG AST + Rendered PNG Auditor (V3 — Sleek Batten Style) for `batten-draw`.
+audit_svg.py — Stage 1 Deterministic SVG AST + Rendered PNG Auditor (V3 — Sleek Batten Style) for `cb-draw`.
 
 Checks:
   1. XML well-formedness & Inkscape/vector hygiene (no <foreignObject>, no <filter>, no external URLs)
@@ -668,7 +668,7 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
     }
 
 def main():
-    ap = argparse.ArgumentParser(description="Deterministic SVG + PNG auditor (V3 — Sleek Batten Style) for batten-draw.")
+    ap = argparse.ArgumentParser(description="Deterministic SVG + PNG auditor (V3 — Sleek Batten Style) for cb-draw.")
     ap.add_argument("svg", help="Input SVG file path")
     ap.add_argument("--png", default=None, help="Output PNG path (defaults to <svg>.png)")
     ap.add_argument("--thumb", default=None, help="Optional 1x print-scale thumbnail PNG output path")
@@ -681,7 +681,7 @@ def main():
         print(json.dumps(res, indent=2))
     else:
         status = "PASS" if res["pass"] else "FAIL"
-        print(f"=== BATTEN-DRAW STAGE-1 AUDIT (V3): {status} ({res['errors']} errors, {res['warnings']} warnings) ===")
+        print(f"=== CB-DRAW STAGE-1 AUDIT (V3): {status} ({res['errors']} errors, {res['warnings']} warnings) ===")
         print(f"SVG: {res['file']}")
         print(f"PNG: {res['png']}")
         pm = res.get("pixel_metrics", {})

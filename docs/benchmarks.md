@@ -1,11 +1,11 @@
-# `batten-draw` V2 Blind Benchmark Evaluation Summary
+# `cb-draw` V2/V3 Blind Benchmark Evaluation Summary
 
-To verify that `batten-draw` generalizes reliably without hand-holding, we ran a **strictly blind evaluation** across **6 technical figures**:
+To verify that `cb-draw` generalizes reliably without hand-holding, we ran a **strictly blind evaluation** across **6 technical figures**:
 - **B1–B3**: 3 course &amp; RTL architecture diagrams (Cornell ECE 4750/5745 style), comparing our initial V1 prototype directly against the paper-calibrated V2 skill.
 - **B4–B6**: 3 complex published academic paper figures from Prof. Christopher Batten's research group (**IEEE Micro '20**, **MICRO '14**, and **MICRO '22**).
 
 ## Evaluation Protocol
-1. Each benchmark was run by a **fresh-context subagent** given *only* the installed `batten-draw` skill and a text-only structural specification (`spec.md`).
+1. Each benchmark was run by a **fresh-context subagent** given *only* the installed `cb-draw` skill and a text-only structural specification (`spec.md`).
 2. The agent had **zero access** to original source figures, paper PDFs, or prior attempts.
 3. Every output ran through the full mandatory 5-step workflow: compact print-scale planning, Python SVG generation, **Stage-1 deterministic audit** (`audit_svg.py`), and an independent **Stage-2 Visual Judge** (`references/judge_rubric.md`) with up to 2 targeted refinement passes.
 
@@ -52,9 +52,9 @@ In addition to blind paper reproductions, three open-ended technical explanation
 
 ---
 
-## 4. Refinements Harvested Back Into `batten-draw`
+## 4. Refinements Harvested Back Into `cb-draw`
 
-Visual Judge critiques across B4–B6 and the showcase figures directly produced permanent library upgrades in `skills/batten-draw/scripts/batten_svg.py` and `references/primitives.md`:
+Visual Judge critiques across B4–B6 and the showcase figures directly produced permanent library upgrades in `skills/cb-draw/scripts/batten_svg.py` and `references/primitives.md`:
 1. **Paper-scale ultra-slim arrowheads**: added `"xxs"` (`3.8×3.0 px`) and tightened `"xs"`/`"sm"` SVG 1.1 markers so dense 6–10 px interior drops never graze neighboring borders.
 2. **Orientation-aware rotated labels on `mini_queue`**: added `label_rotate` support for vertical queues (`UopQ`, `DataQ`, `SAQ`).
 3. **Raised horizontal `bit_width` slash clearance**: eliminated diagonal slash-to-glyph touching on compact RTL buses.

@@ -1,5 +1,5 @@
 ---
-name: batten-style
+name: cb-style
 description: >-
   Enforce and audit Prof. Christopher Batten's (Cornell / BRG) coding style conventions
   across Python / PyMTL3 (RTL, CL, FL, pytest) and Rust (including PyO3 native extensions).
@@ -10,7 +10,7 @@ description: >-
   PyMTL3, or Rust code in Batten / BRG style, or when auditing a git diff for style compliance.
 ---
 
-# Batten / Cornell BRG Coding Style Skill (`batten-style`)
+# Batten / Cornell BRG Coding Style Skill (`cb-style`)
 
 Write, refactor, and audit **Python / PyMTL3** and **Rust** code in **Prof. Christopher Batten's** Cornell / BRG engineering style—compact 2-space indentation, 74-column 4-tier visual banners, scannable vertical alignment, and deterministic AST/lexical auditing with zero external dependencies.
 
