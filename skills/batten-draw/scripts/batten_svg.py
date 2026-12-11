@@ -86,6 +86,29 @@ STYLES: Dict[str, Dict[str, str]] = {
     "paper_red":       {"fill": PALETTE["red_a"],      "stroke": PALETTE["black"],    "text": PALETTE["black"]},
 }
 
+# Authentic Batten Chromatic Priority Ladder (climb strictly from calm -> warm -> alert;
+# NEVER reach for Red on ordinary categorical peers — reserve Red strictly for deltas/hazards/bottlenecks!)
+#   0 (Baseline): White / Neutral Gray ("paper", "paper_gray")
+#   1 (Primary):  Green  ("paper_green",  wire="green_c",   label="green_d")
+#   2 (Peer):     Blue   ("paper_blue",   wire="ctrl_blue", label="ctrl_blue")
+#   3 (Tertiary): Yellow ("paper_yellow", wire="yellow_d",  label="yellow_d")
+#   4 (Boundary): Orange ("paper_orange", wire="orange_c",  label="orange_d")
+#   5 (Alert):    Red    ("paper_red",    wire="red_c",     label="red_d")   <- delta / hazard / bottleneck ONLY
+COLOR_PRIORITY: Tuple[str, ...] = ("green", "blue", "yellow", "orange", "red")
+
+ACCENT_LADDER: List[Dict[str, str]] = [
+    {"name": "green",  "style": "paper_green",  "fill": "green_a",  "fill_b": "green_b",  "wire": "green_c",   "label": "green_d"},
+    {"name": "blue",   "style": "paper_blue",   "fill": "blue_a",   "fill_b": "blue_b",   "wire": "ctrl_blue", "label": "ctrl_blue"},
+    {"name": "yellow", "style": "paper_yellow", "fill": "yellow_a", "fill_b": "yellow_b", "wire": "yellow_d",  "label": "yellow_d"},
+    {"name": "orange", "style": "paper_orange", "fill": "orange_a", "fill_b": "orange_b", "wire": "orange_c",  "label": "orange_d"},
+    {"name": "red",    "style": "paper_red",    "fill": "red_a",    "fill_b": "red_b",    "wire": "red_c",     "label": "red_d"},
+]
+
+def accent_tier(rank: int) -> Dict[str, str]:
+    """Return the (style, fill, wire, label) tokens for 1-based Batten color priority rank (1=Green, 2=Blue, 3=Yellow, 4=Orange, 5=Red)."""
+    idx = max(0, min(len(ACCENT_LADDER) - 1, rank - 1))
+    return ACCENT_LADDER[idx]
+
 # Authentic Batten default font stacks:
 #   - "times": Default for academic papers (MICRO/HPCA/ISCA/ASPLOS/IEEE Micro) & formal toolflows
 #   - "helvetica": Default for modern systems, SoC val/rdy diagrams, course handouts & slides

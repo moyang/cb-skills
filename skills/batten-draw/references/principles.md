@@ -7,18 +7,26 @@ Empirically distilled from **125 authentic Inkscape SVGs** (Cornell ECE 4750/574
 1. **White-First Color Restraint (Color as Scalpel, Not Wallpaper)**
    Authentic Prof. Batten figures look effortlessly sleek because **60%–90% of all shapes are pure `#ffffff` white (or 1–2 light neutral grays)** with crisp black borders.
    - **Pure Monochrome / Grayscale Baseline**: Software frameworks (`PyMTL3` Fig. 1b), Val/Rdy SoC diagrams (`tut09-proc-xcel`), and delta-shaded microarchitectures (`big.VLITTLE` Fig. 1: white baseline cores + `#e6e6e6`/`#d9d9d9` added vector units) use **zero chromatic fill** and look ultra-clean!
-   - **Focused 1–2 Hue Accents (3 Max)**: When using `cbatten.gpl`, keep baseline blocks pure white (`style="paper"`) or light gray (`style="paper_gray"`) and ration color to **1–2 focal concepts** (e.g., `paper_blue` + `paper_yellow` for two system tiers, or neutral white + `paper_red` *exclusively* to spotlight the paper's proposed hardware delta or active path). **NEVER paint 4–5 rainbow pastel families across one figure!**
-   - **Prefer Hairline Black Borders on Soft Tints**: In `T08-full-flow`, `UE-CGRA`, and `HammerBlade`, even pale blue/yellow/green blocks use **crisp thin `#000000` hairlines** (`paper_blue`, `paper_yellow`, `paper_green`, `paper_orange`) rather than thick muddy brown/teal borders. Reserve dark chromatic borders (`Red D` `#800000`) strictly for focal `paper_red` highlights or dedicated RTL datapath registers (`reg`/`sram`).
+   - **Strict Batten Color Priority Ladder (Calm → Warm → Alert)**:
+     Never pick hues arbitrarily or jump straight to Red for neutral categorical items! Climb the palette strictly in this priority order (matching empirical frequencies in Prof. Batten's 125-SVG corpus):
+     1. **Priority 0 (Baseline — 60–90% of shapes)**: Pure `#ffffff` White (`paper`) and light neutral gray (`paper_gray`, `paper_gray_dark`) with `#000000` hairlines.
+     2. **Priority 1 — Green** (`paper_green` / `Green A/B`, wire `green_c` `#5ca212`, text `green_d` `#2b5400`): First chromatic accent — primary active path/token, stateful hardware, registers/SRAM/memory.
+     3. **Priority 2 — Blue** (`paper_blue` / `Blue A`, wire `ctrl_blue` `#1b75bc`, text `ctrl_blue` / `blue_d`): Second chromatic accent — peer active path/token, control plane, shared library rail, compute tiles.
+     4. **Priority 3 — Yellow** (`paper_yellow` / `Yellow A`, stroke `#000000` or `yellow_d`): Third accent when needed — tools, compilers, transforms, tertiary subsystem tier.
+     5. **Priority 4 — Orange** (`paper_orange` / `Orange A`, wire `orange_c`, text `orange_d`): Fourth accent (rare) — interfaces, bitstruct pack/unpack rails, external I/O.
+     6. **Priority 5 — Red (Reserved Escalation Only!)** (`paper_red` / `highlight`, wire `red_c` `#c51717`, text `red_d` `#800000`): **NEVER use as a casual 1st/2nd peer category!** Reserve Red strictly for errors, hazards, exceptions, bottlenecks, critical-path alerts, or explicit proposed hardware deltas vs. a neutral baseline (`XLOOPS` CIB/LSQ).
+   - **Focused 1–2 Hue Accents (3 Max)**: Keep baseline blocks pure white (`style="paper"`) or light gray (`style="paper_gray"`) and ration chromatic color to **1–2 hues** following the ladder above (e.g., White/Gray + **Green** + **Blue** for two peer flows; or White/Gray + **Green** + **Yellow**; or White/Gray + **Red** *only* when spotlighting a single critical bottleneck/delta). **NEVER paint 4–5 rainbow pastel families across one figure!**
+   - **Prefer Hairline Black Borders on Soft Tints**: In `T08-full-flow`, `UE-CGRA`, and `HammerBlade`, pale tinted blocks use **crisp thin `#000000` hairlines** (`paper_green`, `paper_blue`, `paper_yellow`, `paper_orange`, `paper_red`) rather than thick muddy colored borders.
 
-   | Role | Style Key | Fill | Stroke | Authentic Paper & Course Usage |
-   | :--- | :--- | :--- | :--- | :--- |
-   | **Primary Baseline** | `paper` / `neutral` | `#ffffff` | `#000000` | **Default for 60–80% of all blocks**, combinational logic, baseline cores, artifacts |
-   | **Secondary / Shaded** | `paper_gray` / `paper_gray_dark` | `#f2f2f2` / `#d9d9d9` | `#000000` | Secondary tiers, added hardware vs. white baseline (`big.VLITTLE`), inactive/idle blocks |
-   | **Focal Delta / Critical** | `paper_red` / `highlight` | `Red A` `#fed9d9` | `Red D` `#800000` | **Primary emphasis**: proposed hardware additions (`XLOOPS` CIB/LSQ), active token/path (`Red C` `#c51717` wires) |
-   | **Tier / Control / Rail** | `paper_blue` / `control` | `Blue A` `#e8f6ff` | `#000000` / `Blue D` | Control plane, library rail, compute tiles (`UE-CGRA` PEs), second active path (`ctrl_blue` `#1b75bc`) |
-   | **Tool / Transform** | `paper_yellow` / `tool` | `Yellow A` `#fffbd7` | `#000000` / `Yellow D` | Toolflow steps (`rx=4–5`, dashed=verification), SRAM blocks (`UE-CGRA`) |
-   | **State / Memory** | `paper_green` / `sram` / `reg` | `Green A/B` | `#000000` / `Green D` | SRAM/L1/L2 memory arrays, pipeline registers/FIFOs in RTL datapaths |
-   | **Interface / I/O** | `paper_orange` / `interface` | `Orange A` `#ffedd7` | `#000000` / `Orange D` | Bitstruct pack/unpack rails, spotlighted interface/DUT |
+   | Priority | Role | Style Key | Fill | Stroke / Wire | Authentic Paper & Course Usage |
+   | :---: | :--- | :--- | :--- | :--- | :--- |
+   | **0** | **Primary Baseline** | `paper` / `neutral` | `#ffffff` | `#000000` | **Default for 60–80% of all blocks**, combinational logic, baseline cores, artifacts |
+   | **0** | **Secondary / Shaded** | `paper_gray` / `paper_gray_dark` | `#f2f2f2` / `#d9d9d9` | `#000000` | Secondary tiers, added hardware vs. white baseline (`big.VLITTLE`), idle blocks |
+   | **1** | **Primary Accent / State** | `paper_green` / `sram` / `reg` | `Green A/B` | `#000000` / `green_c` | **1st chromatic choice**: primary traced flow/token, memory arrays, pipeline registers |
+   | **2** | **Peer Accent / Control** | `paper_blue` / `control` | `Blue A` `#e8f6ff` | `#000000` / `ctrl_blue` | **2nd chromatic choice**: peer flow/token, control plane, library rail, compute tiles |
+   | **3** | **Tool / Tertiary Tier** | `paper_yellow` / `tool` | `Yellow A` `#fffbd7` | `#000000` / `yellow_d` | **3rd chromatic choice**: toolflow steps (`rx=4–5`, dashed=verify), SRAMs (`UE-CGRA`) |
+   | **4** | **Interface / Boundary** | `paper_orange` / `interface` | `Orange A` `#ffedd7` | `#000000` / `orange_c` | **4th chromatic choice (sparingly)**: bitstruct pack/unpack rails, external I/O, DUT |
+   | **5** | **Delta / Hazard / Alert** | `paper_red` / `highlight` | `Red A` `#fed9d9` | `#000000` / `red_c` | **Escalation ONLY**: proposed deltas (`XLOOPS`), bottlenecks, exceptions, rollback paths |
 
 2. **Typographic Lightness: Regular-Weight Black `Times New Roman` or `Helvetica`**
    - **`font_mode="times"` (`Times New Roman`)**: Default for academic papers, microarchitecture, algorithms, ML mechanisms, and formal toolflows.

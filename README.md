@@ -58,7 +58,7 @@ All showcase figures below were produced with `batten-draw` using pure Python (`
 </p>
 
 ### Mixture of Experts (MoE) Routing &amp; Expert Parallelism *(V3 Sleek White-First Style)*
-> Open-canvas 3-panel paper figure (`672×256 px`, Times New Roman, **V3 Comparative Visual Judge 28/30**): white-first hairline blocks (`sw=0.85 px`, `bold=8.8%`), strictly 2 focal hues (Red `t₁`, Blue `t₂`), organic UE-CGRA curved zoom callout (`●───➤`), Inkscape feathered darts, single-crossing Top-2 routing, embedded micro-token slots, and `EP=2` All-to-All crossbars.
+> Open-canvas 3-panel paper figure (`672×256 px`, Times New Roman, **V3 Comparative Visual Judge 28/30**): white-first hairline blocks (`sw=0.85 px`, `bold=8.8%`), strict Batten color priority (Priority 1 Green `t₁`, Priority 2 Blue `t₂`, reserving Red for hazards/deltas), organic UE-CGRA curved zoom callout (`●───➤`), Inkscape feathered darts, single-crossing Top-2 routing, embedded micro-token slots, and `EP=2` All-to-All crossbars.
 > Sources: [moe_explained.py](docs/showcase/moe_explained.py) &bull; [moe_explained.svg](docs/showcase/moe_explained.svg)
 
 <p align="center">

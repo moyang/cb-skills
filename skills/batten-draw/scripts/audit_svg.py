@@ -506,7 +506,16 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
     if len(chromatic_fill_hues) >= 4:
         add("warning", "palette", "rainbow-fill-bloat",
             f"Diagram uses {len(chromatic_fill_hues)} distinct chromatic fill hues ({', '.join(sorted(chromatic_fill_hues))}); authentic Batten papers use white/gray baseline + 1-3 focused hues.",
-            "Keep baseline modules white (#ffffff) or neutral gray and reserve 1-2 cbatten.gpl hues strictly for focal/novel concepts.")
+            "Keep baseline modules white (#ffffff) or neutral gray and climb Batten color priority: Green -> Blue -> Yellow -> Orange -> Red (alert/delta only).")
+    # Check Batten color priority ladder: warn if >=2 hues jump to Orange/Red while skipping Priority 1 (Green)
+    # Note: 1 single hue == 'red' (pure monochrome + 1 focal delta/bottleneck) is intentional and allowed!
+    if len(chromatic_fill_hues) >= 2 and ("red" in chromatic_fill_hues or "orange" in chromatic_fill_hues) and "green" not in chromatic_fill_hues:
+        # Count how many leaf rects use red/orange — multi-box peer usage suggests casual category instead of single alert
+        alert_leaves = sum(1 for r in solid_leaf_rects if r["fill_fam"] in ("red", "orange"))
+        if alert_leaves >= 3:
+            add("warning", "palette", "color-priority-order",
+                f"Uses {', '.join(sorted(chromatic_fill_hues))} across {alert_leaves} red/orange leaf boxes while skipping Priority-1 Green.",
+                "Follow Batten color priority (White/Gray -> 1. Green -> 2. Blue -> 3. Yellow -> 4. Orange -> 5. Red); reserve Red strictly for single hazards/bottlenecks/deltas.")
     if len(solid_leaf_rects) >= 6 and neutral_leaf_ratio < 0.22:
         add("warning", "palette", "low-white-baseline",
             f"Only {neutral_leaf_ratio*100:.0f}% of leaf boxes ({neutral_leaves}/{len(solid_leaf_rects)}) are neutral white/gray (over-tinted pastel look).",

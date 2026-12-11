@@ -20,12 +20,15 @@ from batten_svg import BattenDiagram, PALETTE, est_text_width
 d = BattenDiagram(width=680, height=260, font_mode="times", title="...", desc="...")
 ```
 
-## White-First V3 Paper Styles
+## White-First V3 Paper Styles & Color Priority Ladder
 
-Use `paper` / `paper_gray` for **baseline structure** and `paper_*` (soft Tier-A fill + crisp `#000000` hairline) for **1–2 focal accents** (never thick muddy colored borders!):
-- `"paper"` (white + black), `"paper_gray"` (`#f2f2f2` + black), `"paper_gray_dark"` (`#d9d9d9` + black)
-- `"paper_blue"` (`Blue A` + black), `"paper_yellow"` (`Yellow A` + black), `"paper_green"` (`Green A` + black), `"paper_orange"` (`Orange A` + black)
-- `"paper_red"` (`Red A` + `Red D` `#800000` — focal delta/bottleneck/active highlight!)
+Use `paper` / `paper_gray` for **baseline structure** (Priority 0) and climb the **Batten Color Priority Ladder** strictly from calm to alert using `accent_tier(rank)` (all `paper_*` styles use crisp `#000000` hairlines!):
+- **Priority 0 (Baseline)**: `"paper"` (white + black), `"paper_gray"` (`#f2f2f2` + black), `"paper_gray_dark"` (`#d9d9d9` + black)
+- **Priority 1 — Green**: `accent_tier(1)` → `"paper_green"` (`Green A` + black, wire `green_c`, label `green_d`)
+- **Priority 2 — Blue**: `accent_tier(2)` → `"paper_blue"` (`Blue A` + black, wire `ctrl_blue`, label `ctrl_blue`)
+- **Priority 3 — Yellow**: `accent_tier(3)` → `"paper_yellow"` (`Yellow A` + black, wire `yellow_d`, label `yellow_d`)
+- **Priority 4 — Orange**: `accent_tier(4)` → `"paper_orange"` (`Orange A` + black, wire `orange_c`, label `orange_d`)
+- **Priority 5 — Red (Escalation ONLY)**: `accent_tier(5)` → `"paper_red"` (`Red A` + black, wire `red_c`, label `red_d`) — reserve strictly for hazards, bottlenecks, rollbacks, or proposed paper deltas!
 - Legacy RTL datapath styles (`"reg"`, `"sram"`, `"control"`, `"tool"`, `"interface"`, `"highlight"`) remain fully supported.
 
 ## Node Anchor & Handle API (Zero Alignment Drift!)
