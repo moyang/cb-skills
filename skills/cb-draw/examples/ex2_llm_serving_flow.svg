@@ -2,18 +2,15 @@
 <svg xmlns="http://www.w3.org/2000/svg"
      xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
      xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-     viewBox="2 0 576 276" width="576" height="276" role="img">
+     viewBox="2 0 610 294" width="610" height="294" role="img">
   <title>LLM Speculative Inference &amp; Quantized Serving Flow</title>
-  <desc>Sleek V3 white-first Batten-style ML systems architecture combining offline quantization and online speculative decoding.</desc>
+  <desc>V3.2 Batten-style ML systems architecture with semantic block color grouping on clean white backgrounds.</desc>
   <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" inkscape:document-units="px" showgrid="true">
     <inkscape:grid type="xygrid" spacingx="10" spacingy="10" empspacing="5" snapvisiblegridlinesonly="true"/>
   </sodipodi:namedview>
   <defs>
     <marker id="arrow_000000_sm" viewBox="0 0 6.8 4.1" markerWidth="6.8" markerHeight="4.1" refX="6.6" refY="2.05" orient="auto" markerUnits="userSpaceOnUse">
     <path d="M 0,0 L 6.8,2.05 L 0,4.1 L 1.63,2.05 Z" fill="#000000"/>
-  </marker>
-    <marker id="arrow_1b75bc_sm" viewBox="0 0 6.8 4.1" markerWidth="6.8" markerHeight="4.1" refX="6.6" refY="2.05" orient="auto" markerUnits="userSpaceOnUse">
-    <path d="M 0,0 L 6.8,2.05 L 0,4.1 L 1.63,2.05 Z" fill="#1b75bc"/>
   </marker>
     <marker id="arrow_000000_sm_start" viewBox="0 0 6.8 4.1" markerWidth="6.8" markerHeight="4.1" refX="0.2" refY="2.05" orient="auto" markerUnits="userSpaceOnUse">
     <path d="M 6.8,0 L 0,2.05 L 6.8,4.1 L 5.17,2.05 Z" fill="#000000"/>
@@ -22,96 +19,96 @@
     <path d="M 0,0 L 8,2.4 L 0,4.8 L 1.92,2.4 Z" fill="#c51717"/>
   </marker>
   </defs>
-  <rect id="canvas-bg" x="2" y="0" width="576" height="276" fill="#ffffff" stroke="none"/>
+  <rect id="canvas-bg" x="2" y="0" width="610" height="294" fill="#ffffff" stroke="none"/>
   <g id="layer-containers" inkscape:groupmode="layer" inkscape:label="Containers &amp; Frames">
     <g id="cont_2" data-kind="container">
-    <rect x="140" y="8" width="430" height="74" fill="none" stroke="#8c8c8c" stroke-width="0.9" stroke-dasharray="5,3.5"/>
+    <rect x="144" y="8" width="460" height="72" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.85" stroke-dasharray="5,3.5"/>
   </g>
     <g id="cont_7" data-kind="container">
-    <rect x="76" y="98" width="494" height="170" fill="none" stroke="#000000" stroke-width="1.05" stroke-dasharray="5,3.5"/>
+    <rect x="84" y="102" width="520" height="184" fill="#ffffff" stroke="#000000" stroke-width="1" stroke-dasharray="5,3.5"/>
   </g>
   </g>
   <g id="layer-wires" inkscape:groupmode="layer" inkscape:label="Wires &amp; Buses">
-    <path d="M 236,50 L 264,50" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
-    <path d="M 360,50 L 388,50" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
-    <path d="M 484,50 L 508,50" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
-    <path d="M 40,146 L 86,146" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
-    <path d="M 40,231 L 192,231" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
-    <path d="M 534,72 L 534,108 L 496,108 L 496,124" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
-    <path d="M 166,146 L 192,146" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
-    <path d="M 276,146 L 306,146" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
-    <path d="M 398,146 L 432,146" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
-    <path d="M 234,168 L 234,208" fill="none" stroke="#1b75bc" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_1b75bc_sm)"/>
-    <path d="M 276,231 L 306,231" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
-    <path d="M 352,208 L 352,194 L 470,194 L 470,168" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)" marker-start="url(#arrow_000000_sm_start)"/>
-    <path d="M 512,168 L 512,208" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
-    <path d="M 448,168 L 448,180 L 352,180 L 352,168" fill="none" stroke="#c51717" stroke-width="1" stroke-linejoin="miter" stroke-dasharray="3.5,2.5" marker-end="url(#arrow_c51717_md)"/>
+    <path d="M 240,49 L 274,49" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 370,49 L 406,49" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 502,49 L 534,49" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 40,149 L 94,149" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 40,248 L 198,248" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 564,70 L 564,112 L 527,112 L 527,128" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 172,149 L 198,149" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 280,149 L 324,149" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 416,149 L 460,149" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 239,170 L 239,226" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" stroke-dasharray="3.5,2.5" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 280,248 L 324,248" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 370,226 L 370,208 L 499,208 L 499,170" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)" marker-start="url(#arrow_000000_sm_start)"/>
+    <path d="M 543,170 L 543,226" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 476,170 L 476,188 L 370,188 L 370,170" fill="none" stroke="#c51717" stroke-width="1" stroke-linejoin="miter" stroke-dasharray="3.5,2.5" marker-end="url(#arrow_c51717_md)"/>
   </g>
   <g id="layer-blocks" inkscape:groupmode="layer" inkscape:label="Modules &amp; Primitives">
     <g id="box_1" data-kind="node">
-    <rect x="10" y="62" width="30" height="206" fill="#e8f6ff" stroke="#000000" stroke-width="0.85"/>
+    <rect x="10" y="62" width="30" height="224" fill="#ecffd7" stroke="#000000" stroke-width="0.85"/>
   </g>
-    <g transform="rotate(-90,25,165)">
-    <text x="25" y="168.57" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle" font-weight="bold">Model Weights &amp; KV Pool</text>
+    <g transform="rotate(-90,25,174)">
+    <text x="25" y="177.57" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle" font-weight="bold">Model Weights &amp; KV Pool</text>
   </g>
     <g id="box_3" data-kind="node">
-    <rect x="150" y="28" width="86" height="44" fill="#ffffff" stroke="#000000" stroke-width="0.85"/>
+    <rect x="154" y="28" width="86" height="42" fill="#ecffd7" stroke="#000000" stroke-width="0.85"/>
   </g>
-    <text x="193" y="47.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Pretrained</text>
-  <text x="193" y="59.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">LLM (FP16)</text>
+    <text x="197" y="46.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Pretrained</text>
+  <text x="197" y="58.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">LLM (FP16)</text>
     <g id="box_4" data-kind="node">
-    <rect x="264" y="28" width="96" height="44" rx="5" ry="5" fill="#f2f2f2" stroke="#000000" stroke-width="0.85"/>
+    <rect x="274" y="28" width="96" height="42" fill="#fffbd7" stroke="#000000" stroke-width="0.85"/>
   </g>
-    <text x="312" y="47.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">AWQ / GPTQ</text>
-  <text x="312" y="59.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Quantizer</text>
+    <text x="322" y="46.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">AWQ / GPTQ</text>
+  <text x="322" y="58.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Quantizer</text>
     <g id="box_5" data-kind="node">
-    <rect x="388" y="28" width="96" height="44" rx="5" ry="5" fill="#ffffff" stroke="#000000" stroke-width="0.85" stroke-dasharray="3.5,2.2"/>
+    <rect x="406" y="28" width="96" height="42" fill="#fffbd7" stroke="#000000" stroke-width="0.85" stroke-dasharray="3.5,2.2"/>
   </g>
-    <text x="436" y="47.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Perplexity &amp;</text>
-  <text x="436" y="59.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Eval Suite</text>
+    <text x="454" y="46.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Perplexity &amp;</text>
+  <text x="454" y="58.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Eval Suite</text>
     <g id="box_6" data-kind="node">
-    <rect x="508" y="28" width="52" height="44" fill="#e8f6ff" stroke="#000000" stroke-width="0.85"/>
+    <rect x="534" y="28" width="60" height="42" fill="#ecffd7" stroke="#000000" stroke-width="0.85"/>
   </g>
-    <text x="534" y="47.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">INT4</text>
-  <text x="534" y="59.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Ckpt</text>
+    <text x="564" y="46.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">INT4</text>
+  <text x="564" y="58.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Ckpt</text>
     <g id="box_8" data-kind="node">
-    <rect x="86" y="124" width="80" height="44" fill="#ffffff" stroke="#000000" stroke-width="0.85"/>
+    <rect x="94" y="128" width="78" height="42" fill="#f2f2f2" stroke="#000000" stroke-width="0.85"/>
   </g>
-    <text x="126" y="143.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Tokenized</text>
-  <text x="126" y="155.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Prompts</text>
+    <text x="133" y="146.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Tokenized</text>
+  <text x="133" y="158.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Prompts</text>
     <g id="box_9" data-kind="node">
-    <rect x="192" y="124" width="84" height="44" fill="#f2f2f2" stroke="#000000" stroke-width="0.85"/>
+    <rect x="198" y="128" width="82" height="42" fill="#fffbd7" stroke="#000000" stroke-width="0.85"/>
   </g>
-    <text x="234" y="143.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Batch</text>
-  <text x="234" y="155.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Scheduler</text>
+    <text x="239" y="146.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Batch</text>
+  <text x="239" y="158.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Scheduler</text>
     <g id="box_10" data-kind="node">
-    <rect x="306" y="124" width="92" height="44" rx="5" ry="5" fill="#ffffff" stroke="#000000" stroke-width="0.85"/>
+    <rect x="324" y="128" width="92" height="42" fill="#e8f6ff" stroke="#000000" stroke-width="0.85"/>
   </g>
-    <text x="352" y="143.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Draft Model</text>
-  <text x="352" y="155.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">(K Tokens)</text>
+    <text x="370" y="146.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Draft Model</text>
+  <text x="370" y="158.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">(K Tokens)</text>
     <g id="box_11" data-kind="node">
-    <rect x="432" y="124" width="128" height="44" fill="#fed9d9" stroke="#000000" stroke-width="1.1"/>
+    <rect x="460" y="128" width="134" height="42" fill="#fed9d9" stroke="#000000" stroke-width="1.05"/>
   </g>
-    <text x="496" y="143.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Target Verifier</text>
-  <text x="496" y="155.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">(Speculative Check)</text>
+    <text x="527" y="146.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Target Verifier</text>
+  <text x="527" y="158.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">(Speculative Check)</text>
     <g id="sram_12" data-kind="sram">
-    <rect x="195.5" y="211.5" width="84" height="46" fill="#e8f6ff" stroke="#000000" stroke-width="0.85"/>
-    <rect x="192" y="208" width="84" height="46" fill="#e8f6ff" stroke="#000000" stroke-width="0.85"/>
+    <rect x="201.5" y="229.5" width="82" height="44" fill="#ecffd7" stroke="#000000" stroke-width="0.85"/>
+    <rect x="198" y="226" width="82" height="44" fill="#ecffd7" stroke="#000000" stroke-width="0.85"/>
   </g>
-    <text x="234" y="228.38" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Paged KV</text>
-  <text x="234" y="240.76" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Block Table</text>
+    <text x="239" y="245.38" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Paged KV</text>
+  <text x="239" y="257.76" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Block Table</text>
     <g id="stack_13" data-kind="stack">
-    <rect x="313" y="215" width="92" height="46" fill="#ffffff" stroke="#000000" stroke-width="0.85"/>
-    <rect x="309.5" y="211.5" width="92" height="46" fill="#ffffff" stroke="#000000" stroke-width="0.85"/>
-    <rect x="306" y="208" width="92" height="46" fill="#ffffff" stroke="#000000" stroke-width="0.85"/>
+    <rect x="331" y="233" width="92" height="44" fill="#e8f6ff" stroke="#000000" stroke-width="0.85"/>
+    <rect x="327.5" y="229.5" width="92" height="44" fill="#e8f6ff" stroke="#000000" stroke-width="0.85"/>
+    <rect x="324" y="226" width="92" height="44" fill="#e8f6ff" stroke="#000000" stroke-width="0.85"/>
   </g>
-    <text x="352" y="228.69" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">FlashAttn</text>
-  <text x="352" y="240.45" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Workers</text>
+    <text x="370" y="245.69" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">FlashAttn</text>
+  <text x="370" y="257.45" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Workers</text>
     <g id="box_14" data-kind="node">
-    <rect x="432" y="208" width="128" height="46" fill="#ffffff" stroke="#000000" stroke-width="0.85"/>
+    <rect x="460" y="226" width="134" height="44" fill="#f2f2f2" stroke="#000000" stroke-width="0.85"/>
   </g>
-    <text x="496" y="228.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Detokenizer &amp;</text>
-  <text x="496" y="240.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">SSE Stream</text>
+    <text x="527" y="245.48" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">Detokenizer &amp;</text>
+  <text x="527" y="257.66" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="middle">SSE Stream</text>
   </g>
   <g id="layer-annotations" inkscape:groupmode="layer" inkscape:label="Labels &amp; Annotations">
     <text x="10" y="15.41" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="start">FP16</text>
@@ -120,19 +117,19 @@
     <text x="38" y="28.41" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="start">= Quantized Wts</text>
     <text x="10" y="41.41" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="start">KV</text>
     <text x="38" y="41.41" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="start">= Paged Cache</text>
-    <text x="146" y="19.8" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10" fill="#000000" text-anchor="start" font-weight="bold">Offline Preparation</text>
-    <text x="250" y="47.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">FP16</text>
-    <text x="374" y="47.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">INT4</text>
-    <text x="82" y="110.19" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="start" font-weight="bold">Online Serving Engine (Continuous Batching)</text>
-    <text x="63" y="143.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">vocab</text>
-    <text x="116" y="228.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">KV pages</text>
-    <text x="530" y="93.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="end">INT4 weights</text>
-    <text x="291" y="143.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">batch</text>
-    <text x="415" y="143.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">K draft</text>
-    <text x="218" y="191.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#1b75bc" text-anchor="middle">alloc</text>
-    <text x="291" y="226.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">blocks</text>
-    <text x="414" y="190.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">logits</text>
-    <text x="534" y="191.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">accept</text>
-    <text x="400" y="177.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#800000" text-anchor="middle">reject / rollback</text>
+    <text x="150" y="19.8" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10" fill="#000000" text-anchor="start" font-weight="bold">Offline Preparation</text>
+    <text x="257" y="46.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">FP16</text>
+    <text x="388" y="46.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">INT4</text>
+    <text x="90" y="114.19" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="10.5" fill="#000000" text-anchor="start" font-weight="bold">Online Serving Engine (Continuous Batching)</text>
+    <text x="67" y="146.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">vocab</text>
+    <text x="119" y="245.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">KV pages</text>
+    <text x="556" y="94.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="end">INT4 weights</text>
+    <text x="302" y="146.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">batch</text>
+    <text x="438" y="146.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">K draft</text>
+    <text x="223" y="201.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">alloc</text>
+    <text x="302" y="244.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">blocks</text>
+    <text x="438" y="203.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">QKV / attn</text>
+    <text x="565" y="201.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#000000" text-anchor="middle">accept</text>
+    <text x="424" y="183.23" font-family="Helvetica, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif" font-size="9.5" fill="#800000" text-anchor="middle">reject / rollback</text>
   </g>
 </svg>

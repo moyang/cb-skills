@@ -480,7 +480,7 @@ class BattenDiagram:
             "min", "max", "argmin", "argmax", "softmax", "log", "exp", "sin", "cos",
             "Top", "FFN", "Attn", "MHA", "MoE", "MLP", "RMSNorm", "Norm", "EP", "TP", "DP",
             "Dev", "Opt", "Pop", "Push", "All", "idle", "deg", "exact", "of", "in", "for",
-            "sp", "r0", "r1", "r2", "PCB", "Cu", "OCS", "ICI", "HBM", "SRAM", "CAE",
+            "sp", "r0", "r1", "r2", "R0", "R1", "R2", "RN", "PCB", "Cu", "OCS", "ICI", "HBM", "SRAM", "CAE",
         }
         tokens = re.split(r"(_\{[^}]+\}|\^\{[^}]+\})", str(markup))
         plain = re.sub(r"[_^]\{([^}]+)\}", r"\1", str(markup))
@@ -545,10 +545,13 @@ class BattenDiagram:
                 if re.fullmatch(r"(?:^|\s)\([a-f]\)", seg):
                     out_parts.append(xml_esc(seg))
                     continue
-                chunks = re.findall(r"[A-Za-z]+|[^A-Za-z]+", seg)
-                for ch in chunks:
+                chunks = re.findall(r"[A-Za-z0-9]+|[^A-Za-z0-9]+", seg)
+                for ci, ch in enumerate(chunks):
                     if ch.isalpha() and len(ch) == 1 and ch not in upright_words:
                         out_parts.append(f'<tspan font-style="italic">{xml_esc(ch)}</tspan>')
+                    elif (ch.startswith("'") and ci > 0 and chunks[ci - 1].isalpha()
+                          and len(chunks[ci - 1]) == 1 and chunks[ci - 1].isupper()):
+                        out_parts.append(f'<tspan dx="{fmt(fs * 0.14)}">{xml_esc(ch)}</tspan>')
                     else:
                         out_parts.append(xml_esc(ch))
             return "".join(out_parts)
@@ -1472,6 +1475,7 @@ class BattenDiagram:
         mask_label: bool = False,
         bit_width: Optional[str] = None,
         bit_width_seg: int = 0,
+        bit_width_pos: Optional[Tuple[float, float]] = None,
         layer: str = "wires",
     ) -> None:
         if len(pts) < 2:
@@ -1506,7 +1510,10 @@ class BattenDiagram:
             idx = min(bit_width_seg, len(clean_pts) - 2)
             ax, ay = clean_pts[idx]
             bx, by = clean_pts[idx + 1]
-            mx, my = (ax + bx) / 2.0, (ay + by) / 2.0
+            if bit_width_pos is not None:
+                mx, my = bit_width_pos
+            else:
+                mx, my = (ax + bx) / 2.0, (ay + by) / 2.0
             self.layers["annotations"].append(
                 f'<line x1="{fmt(mx - 3.5)}" y1="{fmt(my + 4.5)}" x2="{fmt(mx + 3.5)}" y2="{fmt(my - 4.5)}" '
                 f'stroke="{col}" stroke-width="0.95"/>'
