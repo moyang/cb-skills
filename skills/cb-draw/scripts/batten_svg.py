@@ -78,7 +78,7 @@ STYLES: Dict[str, Dict[str, str]] = {
     # soft Tier-A/neutral fills paired with razor-crisp black hairline borders instead of heavy dark colored borders!)
     "paper":           {"fill": PALETTE["white"],      "stroke": PALETTE["black"],    "text": PALETTE["black"]},
     "paper_gray":      {"fill": PALETTE["gray_bg"],    "stroke": PALETTE["black"],    "text": PALETTE["black"]},
-    "paper_gray_dark": {"fill": PALETTE["gray_tint"],  "stroke": PALETTE["black"],    "text": PALETTE["black"]},
+    "paper_gray_dark": {"fill": PALETTE["gray_light"], "stroke": PALETTE["black"],    "text": PALETTE["black"]},
     "paper_blue":      {"fill": PALETTE["blue_a"],     "stroke": PALETTE["black"],    "text": PALETTE["black"]},
     "paper_green":     {"fill": PALETTE["green_a"],    "stroke": PALETTE["black"],    "text": PALETTE["black"]},
     "paper_yellow":    {"fill": PALETTE["yellow_a"],   "stroke": PALETTE["black"],    "text": PALETTE["black"]},
@@ -713,8 +713,12 @@ class BattenDiagram:
         line_height: float = 1.16,
         id: str = "",
         layer: str = "blocks",
+        fill: Optional[str] = None,
+        stroke: Optional[str] = None,
     ) -> Node:
         st = STYLES.get(style, STYLES["neutral"])
+        fc = resolve_color(fill) if fill is not None else st["fill"]
+        sc = resolve_color(stroke) if stroke is not None else st["stroke"]
         da = ' stroke-dasharray="3.5,2.2"' if dashed else ""
         rx_attr = f' rx="{fmt(rx)}" ry="{fmt(rx)}"' if rx > 0 else ""
         gid = id or self._next_id("box")
@@ -722,7 +726,7 @@ class BattenDiagram:
         self.layers[layer].append(
             f'<g id="{xml_esc(gid)}" data-kind="node">\n'
             f'    <rect x="{fmt(x)}" y="{fmt(y)}" width="{fmt(w)}" height="{fmt(h)}"{rx_attr} '
-            f'fill="{st["fill"]}" stroke="{st["stroke"]}" stroke-width="{fmt(sw)}"{da}/>\n'
+            f'fill="{fc}" stroke="{sc}" stroke-width="{fmt(sw)}"{da}/>\n'
             f'  </g>'
         )
         self._track(x, y, x + w, y + h)

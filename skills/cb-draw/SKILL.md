@@ -3,12 +3,12 @@ name: cb-draw
 description: >-
   Generate sleek, high-density, publication-grade technical SVG diagrams and high-DPI PNG
   renders in Prof. Christopher Batten's authentic Cornell/BRG academic paper & course visual
-  style using Times New Roman or Helvetica typography, white-first cbatten.gpl restraint,
-  crisp hairline strokes, Inkscape feathered dart arrowheads, micro-glyphs, and a mandatory
-  two-stage audit loop (pastel-proof + style-restraint deterministic auditor + spawned
-  independent comparative Visual Judge subagent). Use whenever the user asks to draw, design,
-  or reproduce hardware/computer architecture diagrams (datapaths, pipelines, caches, SoCs,
-  NoCs, FSMs), ASIC/compiler toolflows, or systems/ML/algorithm architecture diagrams.
+  style using Times New Roman or Helvetica typography, semantic cbatten.gpl block color grouping
+  on clean white/lightest backgrounds, crisp hairline strokes, Inkscape feathered dart arrowheads,
+  micro-glyphs, and a mandatory two-stage audit loop (pastel-proof + style-restraint deterministic
+  auditor + spawned independent comparative Visual Judge subagent). Use whenever the user asks to
+  draw, design, or reproduce hardware/computer architecture diagrams (datapaths, pipelines, caches,
+  SoCs, NoCs, FSMs), ASIC/compiler toolflows, or systems/ML/algorithm architecture diagrams.
 ---
 
 # Batten-Style Technical SVG Diagram Skill (`cb-draw` V3)
@@ -42,11 +42,14 @@ Never jump straight to coordinates or rainbow pastel boxes. Read [references/pri
    - **No default title/subtitle banner**: Omit top title/subtitle banners, decorative outer poster frames around `(a)`/`(b)`/`(c)`, and prose takeaway footer boxes unless the user explicitly asks for a standalone poster. Use terse technical tokens (`19.2 Tb/s`, `K₄`, `32b /`, `Top-2`) instead of sentences.
    - **Zero-bloat box sizing**: Leaf boxes tightly hug their label (`d.auto_box(..., pad_x=6..10, pad_y=4..6)`), slim stage/crossbar ribbons are **`18–26 px`** tall, sibling gaps are **`8–24 px`**.
 
-2. **V3 Batten Stylist & Subtraction Pass (CRITICAL for Sleekness!)**:
+2. **V3 Batten Stylist, Color-Grouping & Subtraction Pass (CRITICAL for Clarity & Sleekness!)**:
    - **Subtraction test**: For every planned box, divider, badge, and label, ask *"If I delete this, does the reader lose the core mechanism?"* If not, delete it.
-   - **White-First Color Budget & Strict Color Priority Ladder**: Start every module at **pure `#ffffff` white (`style="paper"`) or soft neutral gray (`style="paper_gray"`) with crisp `0.8–0.9 px` `#000000` hairlines**. When introducing chromatic accents (max **1–2 focal hues**, 3 max — NEVER 4–5 rainbow pastels!), climb the **Batten Color Priority Ladder** strictly in order:
-     **`0. White / Gray (Baseline)` → `1. Green` → `2. Blue` → `3. Yellow` → `4. Orange` → `5. Red (Reserved Escalation Only)`**.
-     Use `accent_tier(1)` (`Green`) and `accent_tier(2)` (`Blue`) for ordinary primary/peer flows (e.g., two traced tokens, data vs. control, storage vs. compute), `Yellow` for tools/transforms/tertiary tiers, `Orange` for interfaces/boundaries, and reserve **`Red` strictly for errors, hazards, bottlenecks, critical paths, or explicit proposed-delta highlights**—never as a casual 1st/2nd categorical color! Prefer `paper_green`/`paper_blue`/`paper_yellow`/`paper_orange`/`paper_red` (soft Tier-A fill + crisp `#000000` hairline).
+   - **Light/White Backgrounds + Semantic Block Color Grouping**:
+     - Keep the **canvas, outer containers, and stage bands** pure `#ffffff` white or the **lightest band tint** (`#f5f5f5`, `band_green`, `band_blue`, `band_yellow`) so foreground blocks pop effortlessly.
+     - **Tint related functional blocks with shared soft `cbatten.gpl` Tier-A/B fills** (`paper_green`, `paper_blue`, `paper_yellow`, `paper_orange`, plus `paper_gray` for supporting/neutral/idle blocks) to **visually group related modules and hint at cross-panel structural connections**! Avoid leaving almost every block sterile `#ffffff` white (unless explicitly drawing a pure monochrome Val/Rdy RTL schematic).
+     - Assign semantic group hues strictly along the **Batten Color Priority Ladder**:
+       **`0. Light Gray / White (Backgrounds, Idle, Secondary)` → `1. Green` → `2. Blue` → `3. Yellow` → `4. Orange` → `5. Red (Reserved Escalation Only)`**.
+       Use 2–4 coherent semantic families (e.g., `Green` & `Blue` for peer flows/storage+control, `Yellow` for compute/experts/tools, `Orange` for routers/interconnects/interfaces) and reserve **`Red` strictly for errors, hazards, bottlenecks, critical paths, or explicit proposed-delta highlights**—never as a casual categorical color! Pair soft Tier-A/B fills with crisp `0.8–0.95 px` `#000000` (or dark family-D) hairlines.
    - **Typographic Lightness Budget**: Keep **75–95% of all text regular weight (`bold=False`) pure `#000000` black** — including leaf box labels, formulas, and `(a)`/`(b)`/`(c)` captions! Reserve `bold=True` strictly for primary top-level headers/panel names.
    - **Visual Encoding Over Text Walls**: Use **micro-glyphs** (`d.micro_alu`, `d.micro_regfile`, `d.micro_grid`, `d.micro_tokens`), **sharp `rx=0` geometry** (reserve rounding for software/tool stages only), **sleek Inkscape dart arrowheads** (V3 default `arrow_style="dart"`), and **organic curved callouts** (`d.callout_arrow` with `●───➤`, `d.scurve`) where zooming or fanning out.
 
@@ -67,7 +70,7 @@ python <skill_dir>/scripts/audit_svg.py <diagram.svg> --png <diagram.png> --thum
 
 Inspect **both** metrics and warnings:
 - **Zero errors**, **`bloated == 0`**, **`structInk ≥ 6.0%`** (`7.5–15%` papers), **`structDz ≤ 12%`**, **`fs/W`** above floor.
-- **V3 Style Line**: aim for **`bold ≤ 35%`**, **`colorTxt ≤ 25%`**, **`hues ≤ 2–3`**, **`neutralLeaves ≥ 45–60%`**, **`medSw ≤ 1.0 px`**, **`alignDrifts == 0`**.
+- **V3 Style Line**: aim for **`bold ≤ 35%`**, **`colorTxt ≤ 25%`**, **`hues = 2–4` purposeful semantic groups** (no unmotivated Red, no sterile all-white blocks on multi-group architectures), **`medSw ≤ 1.0 px`**, **`alignDrifts == 0`**.
 - For dense junctions, optionally render a `6×` zoomed crop (`node <skill_dir>/scripts/render_svg.mjs <diagram.svg> zoom.png --crop x0,y0,x1,y1 --scale 6`).
 
 ### Step 4 — Stage-2 Independent Comparative Visual Judge Subagent (MANDATORY)

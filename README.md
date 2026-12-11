@@ -36,7 +36,7 @@ Most AI-generated technical figures suffer from poster-like bloat: sprawling whi
 
 | Skill | Status | Purpose | Output / Tooling |
 | :--- | :---: | :--- | :--- |
-| [**`cb-draw`**](skills/cb-draw/SKILL.md) | **Ready (`v1.1` / V3)** | Sleek white-first hardware/architecture datapaths, SoCs, NoCs, ASIC/compiler toolflows, ML &amp; systems figures | Inkscape SVG 1.1 + High-DPI PNG (+ optional PDF) |
+| [**`cb-draw`**](skills/cb-draw/SKILL.md) | **Ready (`v1.2` / V3.1)** | Sleek hardware/architecture datapaths, SoCs, NoCs, ASIC/compiler toolflows, ML &amp; systems figures with semantic `cbatten.gpl` block color grouping on white/lightest backgrounds | Inkscape SVG 1.1 + High-DPI PNG (+ optional PDF) |
 | [**`cb-plot`**](skills/cb-plot/SKILL.md) | **Ready (`v1.0`)** | Publication-grade grouped speedup bars (`gmean`, clipped-bar `~` breaks), stacked breakdowns with grayscale-safe SVG hatches, multi-panel Pareto/iso-power/roofline/scaling sweeps, heatmaps | Pure Python SVG 1.1 + High-DPI PNG (+ `.mplstyle` &amp; optional PDF) |
 | [**`cb-style`**](skills/cb-style/SKILL.md) | **Ready (`v1.0`)** | Batten / Cornell BRG coding style enforcement &amp; auditing for **Python / PyMTL3** (RTL, CL, FL, pytest) and **Rust / PyO3** (Classic &amp; `rustfmt`-friendly modes) | Stdlib-only Python AST/lexical checkers (`--git-diff`) + `rustfmt.toml` |
 | **`cb-table`** | *Planned* | Compact booktabs-style academic comparison tables &amp; architectural spec matrices | LaTeX / SVG + PNG |
@@ -58,8 +58,8 @@ All showcase figures below were produced with `cb-draw` using pure Python (`batt
   <img src="docs/showcase/tpu_v8i_boardfly.png" alt="Google TPU 8i Boardfly Network Topology in Batten Style" width="760" />
 </p>
 
-### Mixture of Experts (MoE) Routing &amp; Expert Parallelism *(V3 Sleek White-First Style)*
-> Open-canvas 3-panel paper figure (`672×256 px`, Times New Roman, **V3 Comparative Visual Judge 28/30**): white-first hairline blocks (`sw=0.85 px`, `bold=8.8%`), strict Batten color priority (Priority 1 Green `t₁`, Priority 2 Blue `t₂`, reserving Red for hazards/deltas), organic UE-CGRA curved zoom callout (`●───➤`), Inkscape feathered darts, single-crossing Top-2 routing, embedded micro-token slots, and `EP=2` All-to-All crossbars.
+### Mixture of Experts (MoE) Routing &amp; Expert Parallelism *(V3.1 Semantic Color Grouping)*
+> Open-canvas 3-panel paper figure (`672×258 px`, Times New Roman, **Visual Judge 29/30**): clean pure white / ultra-light backgrounds paired with semantic `cbatten.gpl` block grouping across panels following strict Batten Color Priority (**Green** = `t₁`/Dev 0, **Blue** = `t₂`/Dev 1, **Yellow** = MoE Experts across `(a)`/`(b)`/`(c)`, **Orange** = Router &amp; All-to-All collectives, calm neutral gray = dense Transformer ops &amp; idle `E₃`, zero unmotivated Red), organic curved zoom callout (`●───➤`), Inkscape feathered darts, and embedded micro-token strips.
 > Sources: [moe_explained.py](docs/showcase/moe_explained.py) &bull; [moe_explained.svg](docs/showcase/moe_explained.svg)
 
 <p align="center">
@@ -167,7 +167,7 @@ Every `cb-draw` diagram goes through a closed verification loop before completio
 
 1. **Stage 1 — Deterministic Pastel-Proof &amp; Style-Restraint Auditor (`scripts/audit_svg.py` + `scripts/render_svg.mjs`)**:
    - Measures **dark structural ink** (`lum < 185` — preventing pale pastel fills from faking high visual density!), structural grid occupancy, interior dead-zone fraction, median font-to-width print scale (`fs/W`), hollow bloated leaf boxes, `cbatten.gpl` palette pairing, and SVG 1.1 compatibility.
-   - **V3 Sleekness Linters**: flags over-bolding (`bold > 42%`), rainbow pastel bloat (`≥ 4` chromatic fill hues), low white/neutral baseline, heavy internal borders, and `0.5–2.0 px` sibling alignment drift — plus supports `--thumb` (1× print-scale thumbnail), `--crop x0,y0,x1,y1 --scale 6` zoomed micro-inspection, and `--pdf` vector export.
+   - **V3.1 Style &amp; Grouping Linters**: flags over-bolding (`bold > 42%`), sterile all-white multi-component blocks lacking semantic grouping (`under-grouped-white-blocks`), random 5-hue rainbow bloat, color-priority violations (casual Red skipping Green), heavy internal borders, and `0.5–2.0 px` sibling alignment drift — plus supports `--thumb` (1× print-scale thumbnail), `--crop x0,y0,x1,y1 --scale 6` zoomed micro-inspection, and `--pdf` vector export.
 2. **Stage 2 — Independent Comparative Visual Judge Subagent (`references/judge_rubric.md`)**:
    - A fresh-context critic inspects both the high-DPI PNG and 1× print-scale thumbnail (plus zoomed crops on dense junctions) against a strict anti-inflation **30-point rubric** (Structural Density &amp; Calm Rhythm, Typographic Lightness &amp; Print Scale, White-First Restraint &amp; `cbatten.gpl` Discipline, Alignment/Routing &amp; Sleek Connectors, Hairline Craft &amp; Visual Encoding, and Technical Faithfulness &amp; Cold-Read Clarity).
    - Enforces a Round-1 forced-defect discipline and wire-by-wire endpoint tracing so subtle geometry or restraint flaws are caught and fixed before delivery.

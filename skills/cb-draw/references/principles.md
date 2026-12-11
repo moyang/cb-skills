@@ -4,29 +4,29 @@ Empirically distilled from **125 authentic Inkscape SVGs** (Cornell ECE 4750/574
 
 ## The 10 Core Principles
 
-1. **White-First Color Restraint (Color as Scalpel, Not Wallpaper)**
-   Authentic Prof. Batten figures look effortlessly sleek because **60%–90% of all shapes are pure `#ffffff` white (or 1–2 light neutral grays)** with crisp black borders.
-   - **Pure Monochrome / Grayscale Baseline**: Software frameworks (`PyMTL3` Fig. 1b), Val/Rdy SoC diagrams (`tut09-proc-xcel`), and delta-shaded microarchitectures (`big.VLITTLE` Fig. 1: white baseline cores + `#e6e6e6`/`#d9d9d9` added vector units) use **zero chromatic fill** and look ultra-clean!
+1. **Semantic Color Grouping on White / Lightest Backgrounds (Color as Visual Linkage)**
+   Authentic Prof. Batten figures balance airy lightness with instant visual comprehension:
+   - **Backgrounds & Containers = White or Lightest Tint**: Keep the canvas pure `#ffffff` white and outer enclosures / stage bands pure white (`#ffffff`) or ultra-light neutral/band tints (`#f5f5f5`, `band_green`, `band_blue`, `band_yellow`) so foreground modules lift cleanly off the page.
+   - **Functional Blocks = Semantic `cbatten.gpl` Grouping**: Related blocks should **usually carry a shared soft `cbatten.gpl` Tier-A/B fill** (`paper_green`, `paper_blue`, `paper_yellow`, `paper_orange`, or soft `paper_gray` for supporting/idle blocks) to **visually group related components and hint at structural correspondence across panels** (e.g., all Experts sharing one soft tint across `(a)`/`(b)`/`(c)`, all routing/All-to-All fabrics sharing one tint, all registers/SRAMs sharing Green). Avoid leaving almost every leaf block sterile `#ffffff` white (reserve all-white boxes for intentionally pure-monochrome Val/Rdy RTL schematics or simple combinational primitives).
    - **Strict Batten Color Priority Ladder (Calm → Warm → Alert)**:
-     Never pick hues arbitrarily or jump straight to Red for neutral categorical items! Climb the palette strictly in this priority order (matching empirical frequencies in Prof. Batten's 125-SVG corpus):
-     1. **Priority 0 (Baseline — 60–90% of shapes)**: Pure `#ffffff` White (`paper`) and light neutral gray (`paper_gray`, `paper_gray_dark`) with `#000000` hairlines.
-     2. **Priority 1 — Green** (`paper_green` / `Green A/B`, wire `green_c` `#5ca212`, text `green_d` `#2b5400`): First chromatic accent — primary active path/token, stateful hardware, registers/SRAM/memory.
-     3. **Priority 2 — Blue** (`paper_blue` / `Blue A`, wire `ctrl_blue` `#1b75bc`, text `ctrl_blue` / `blue_d`): Second chromatic accent — peer active path/token, control plane, shared library rail, compute tiles.
-     4. **Priority 3 — Yellow** (`paper_yellow` / `Yellow A`, stroke `#000000` or `yellow_d`): Third accent when needed — tools, compilers, transforms, tertiary subsystem tier.
-     5. **Priority 4 — Orange** (`paper_orange` / `Orange A`, wire `orange_c`, text `orange_d`): Fourth accent (rare) — interfaces, bitstruct pack/unpack rails, external I/O.
-     6. **Priority 5 — Red (Reserved Escalation Only!)** (`paper_red` / `highlight`, wire `red_c` `#c51717`, text `red_d` `#800000`): **NEVER use as a casual 1st/2nd peer category!** Reserve Red strictly for errors, hazards, exceptions, bottlenecks, critical-path alerts, or explicit proposed hardware deltas vs. a neutral baseline (`XLOOPS` CIB/LSQ).
-   - **Focused 1–2 Hue Accents (3 Max)**: Keep baseline blocks pure white (`style="paper"`) or light gray (`style="paper_gray"`) and ration chromatic color to **1–2 hues** following the ladder above (e.g., White/Gray + **Green** + **Blue** for two peer flows; or White/Gray + **Green** + **Yellow**; or White/Gray + **Red** *only* when spotlighting a single critical bottleneck/delta). **NEVER paint 4–5 rainbow pastel families across one figure!**
-   - **Prefer Hairline Black Borders on Soft Tints**: In `T08-full-flow`, `UE-CGRA`, and `HammerBlade`, pale tinted blocks use **crisp thin `#000000` hairlines** (`paper_green`, `paper_blue`, `paper_yellow`, `paper_orange`, `paper_red`) rather than thick muddy colored borders.
+     Never pick hues randomly or jump to Red for ordinary peer categories! Assign semantic groups strictly in this priority order (matching empirical frequencies in Prof. Batten's 125-SVG corpus):
+     1. **Priority 0 (Backgrounds, Neutral Logic & Idle)**: Pure `#ffffff` White (canvas, outer containers, simple combinational gates) and soft neutral grays (`paper_gray` `#f5f5f5`, `paper_gray_dark` `#e6e6e6`) for supporting/baseline/idle blocks and lane bands.
+     2. **Priority 1 — Green** (`paper_green` / `Green A/B`, wire `green_c` `#5ca212`, text `green_d` `#2b5400`): First chromatic group — primary active path/token, stateful hardware, registers/SRAM/memory.
+     3. **Priority 2 — Blue** (`paper_blue` / `Blue A/B`, wire `ctrl_blue` `#1b75bc`, text `ctrl_blue` / `blue_d`): Second chromatic group — peer active path/token, control plane, shared library rail, compute tiles.
+     4. **Priority 3 — Yellow** (`paper_yellow` / `Yellow A`, stroke `#000000` or `yellow_d`): Third semantic group — compute experts/FFNs, tools, compilers, transforms, SRAM sub-arrays (`UE-CGRA`).
+     5. **Priority 4 — Orange** (`paper_orange` / `Orange A`, wire `orange_c`, text `orange_d`): Fourth semantic group — routers, interconnects, All-to-All crossbars, bitstruct pack/unpack rails, external I/O.
+     6. **Priority 5 — Red (Reserved Escalation Only!)** (`paper_red` / `highlight`, wire `red_c` `#c51717`, text `red_d` `#800000`): **NEVER use as a casual categorical color!** Reserve Red strictly for errors, hazards, exceptions, bottlenecks, critical-path alerts, or explicit proposed hardware deltas vs. a neutral baseline (`XLOOPS` CIB/LSQ).
+   - **Purposeful 2–4 Coherent Groups (Never Random Rainbow!)**: Every chromatic fill must map to a clear semantic role shared across related blocks (2–4 soft Tier-A/B families max, zero unmotivated Red). Keep **crisp thin `#000000` hairlines** (`0.8–0.95 px` via `paper_green`, `paper_blue`, `paper_yellow`, `paper_orange`, `paper_gray`) so tinted groups stay razor-sharp and cohesive.
 
    | Priority | Role | Style Key | Fill | Stroke / Wire | Authentic Paper & Course Usage |
    | :---: | :--- | :--- | :--- | :--- | :--- |
-   | **0** | **Primary Baseline** | `paper` / `neutral` | `#ffffff` | `#000000` | **Default for 60–80% of all blocks**, combinational logic, baseline cores, artifacts |
-   | **0** | **Secondary / Shaded** | `paper_gray` / `paper_gray_dark` | `#f2f2f2` / `#d9d9d9` | `#000000` | Secondary tiers, added hardware vs. white baseline (`big.VLITTLE`), idle blocks |
-   | **1** | **Primary Accent / State** | `paper_green` / `sram` / `reg` | `Green A/B` | `#000000` / `green_c` | **1st chromatic choice**: primary traced flow/token, memory arrays, pipeline registers |
-   | **2** | **Peer Accent / Control** | `paper_blue` / `control` | `Blue A` `#e8f6ff` | `#000000` / `ctrl_blue` | **2nd chromatic choice**: peer flow/token, control plane, library rail, compute tiles |
-   | **3** | **Tool / Tertiary Tier** | `paper_yellow` / `tool` | `Yellow A` `#fffbd7` | `#000000` / `yellow_d` | **3rd chromatic choice**: toolflow steps (`rx=4–5`, dashed=verify), SRAMs (`UE-CGRA`) |
-   | **4** | **Interface / Boundary** | `paper_orange` / `interface` | `Orange A` `#ffedd7` | `#000000` / `orange_c` | **4th chromatic choice (sparingly)**: bitstruct pack/unpack rails, external I/O, DUT |
-   | **5** | **Delta / Hazard / Alert** | `paper_red` / `highlight` | `Red A` `#fed9d9` | `#000000` / `red_c` | **Escalation ONLY**: proposed deltas (`XLOOPS`), bottlenecks, exceptions, rollback paths |
+   | **0** | **Background / Base** | `paper` / `neutral` | `#ffffff` | `#000000` | Canvas, outer containers, zoomed interiors, simple combinational primitives |
+   | **0** | **Supporting / Idle** | `paper_gray` / `paper_gray_dark` | `#f5f5f5` / `#e6e6e6` | `#000000` | Supporting dense ops (`RMSNorm`/`Attn`), lane bands, baseline/idle blocks |
+   | **1** | **Primary Group / State** | `paper_green` / `sram` / `reg` | `Green A/B` | `#000000` / `green_c` | **1st semantic group**: primary flow/token, memory arrays, pipeline registers |
+   | **2** | **Peer Group / Control** | `paper_blue` / `control` | `Blue A/B` | `#000000` / `ctrl_blue` | **2nd semantic group**: peer flow/token, control plane, library rail, compute tiles |
+   | **3** | **Compute / Tool Group** | `paper_yellow` / `tool` | `Yellow A` `#fffbd7` | `#000000` / `yellow_d` | **3rd semantic group**: MoE experts/FFNs, toolflow stages, compilers, SRAMs |
+   | **4** | **Routing / Interface** | `paper_orange` / `interface` | `Orange A` `#ffedd7` | `#000000` / `orange_c` | **4th semantic group**: routers, All-to-All crossbars, bitstruct/IO boundaries |
+   | **5** | **Delta / Hazard / Alert** | `paper_red` / `highlight` | `Red A` `#fed9d9` | `#000000` / `red_c` | **Escalation ONLY**: proposed deltas (`XLOOPS`), bottlenecks, exceptions, hazards |
 
 2. **Typographic Lightness: Regular-Weight Black `Times New Roman` or `Helvetica`**
    - **`font_mode="times"` (`Times New Roman`)**: Default for academic papers, microarchitecture, algorithms, ML mechanisms, and formal toolflows.
@@ -77,7 +77,7 @@ Empirically distilled from **125 authentic Inkscape SVGs** (Cornell ECE 4750/574
 
 | Anti-Pattern | Why It Breaks Sleek Batten Style | V3 Fix |
 | :--- | :--- | :--- |
-| **Pastel rainbow fills (`≥ 4` hues, `< 30%` white/gray leaves)** | Looks busy, heavy, and "slide-template-ish" | Convert baseline blocks to `style="paper"` (white) / `paper_gray`; ration 1–2 hues strictly for focal concepts |
+| **Sterile all-white blocks OR random 5-hue rainbow clutter** | All-white blocks hide cross-panel connections; arbitrary rainbows look noisy | Keep backgrounds pure white/lightest tint, and group related blocks with 2–4 coherent Tier-A/B `cbatten.gpl` fills (`Green → Blue → Yellow → Orange`, Red alert-only) |
 | **Over-bolding (`> 40%` bold text) or colored text clutter** | Shouts visually and destroys refined print typography | Keep `bold=False` and `color="black"` on ~80–90% of labels (including subpanel captions & equations) |
 | **Heavy colored borders & rounded UI cards (`rx=4` everywhere)** | Looks like a SaaS diagram instead of a MICRO/HPCA figure | Use sharp `rx=0` boxes with crisp `0.8–0.9 px` `#000000` hairlines (`paper_*` styles) |
 | **Chunky blunt triangle arrows & awkward stairstep detours** | Feels programmatic/coarse compared to Inkscape | Use V3 default feathered `dart` arrowheads, `d.scurve()`, and `d.callout_arrow()` (`●───➤`) |
