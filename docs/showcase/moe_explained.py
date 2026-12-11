@@ -1,316 +1,295 @@
 """
-Mixture of Experts (MoE) Architecture, Sparse Top-K Routing & Expert Parallelism
-— Prof. Christopher Batten Open-Canvas Academic Paper Style (Rev 2).
+Mixture of Experts (MoE) — V3 Sleek Prof. Christopher Batten Academic Paper Style (Rev 2).
 
-Double-column IEEE/MICRO/NeurIPS figure (~680x266 px, Times New Roman, cbatten.gpl):
-  - NO top title/subtitle banner, NO decorative outer poster frames, NO prose footer cards.
-  (a) Transformer MoE Layer (x -> [RMSNorm -> MHA -> + -> RMSNorm -> Sparse MoE FFN -> +] x L -> y)
-      with both residual skip connections cleanly inside x L and sharp zoom callouts into (b).
-  (b) Sparse Top-2 Routing (N=4 Experts): concrete 2-token trace (t1 Red -> E0 0.7, E2 0.3;
-      t2 Blue -> E1 0.6, E2 0.4; E3 idle) through Router softmax(Wg x) and weighted Sigma combine.
-  (c) Distributed Expert Parallelism (EP=2): Dev 0 (E0, E1) & Dev 1 (E2, E3) with Yellow A
-      All-to-All Dispatch/Combine bars keeping Red/Blue strictly dedicated to tokens t1/t2.
+Double-column IEEE/MICRO/ISCA figure (~676x252 px, Times New Roman, Inkscape feathered darts):
+  - White-first restraint: crisp #ffffff / #f2f2f2 hairline blocks (sw=0.8-0.85px, rx=0, uniform #000000 borders)
+  - Strictly 2 focal cbatten.gpl hues: Red (token t1 path) & Blue (token t2 path)
+  - Typographic lightness: ~90% regular-weight pure #000000 text (UE-CGRA / big.VLITTLE style)
+  - Organic UE-CGRA curved zoom callout (●───➤) from sole shaded focal block (Sparse MoE FFN) into (b)
+  - Single-crossing Router fan-out + symmetric cardinal top/left entries on both Σ combine nodes
+  - Embedded micro-token slot strips inside experts + slim XLOOPS-style All-to-All crossbars
 """
-import math
 import os
-import re
 import sys
 
-SKILL_SCRIPTS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "skills", "batten-draw", "scripts"))
+SKILL_SCRIPTS = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "..", "..", "skills", "batten-draw", "scripts")
+)
 sys.path.insert(0, SKILL_SCRIPTS)
-from batten_svg import BattenDiagram, PALETTE, fmt, xml_esc, est_text_width
+from batten_svg import BattenDiagram, PALETTE, fmt
 
 d = BattenDiagram(
-    width=680,
-    height=266,
+    width=676,
+    height=252,
     font_mode="times",
+    arrow_style="dart",
     title="Mixture of Experts (MoE) Layer, Sparse Top-2 Routing, and Expert Parallelism",
-    desc="Open-canvas Batten-style academic figure explaining Transformer MoE layer, sparse Top-2 token routing across N=4 experts, and Expert Parallelism All-to-All execution.",
+    desc="Sleek white-first Batten-style academic figure explaining Transformer MoE layer, sparse Top-2 token routing across N=4 experts, and Expert Parallelism All-to-All execution.",
 )
 
-# ---------------------------------------------------------------------------
-# Helpers: Native SVG 1.1 sub/superscript math text & clean primitives
-# ---------------------------------------------------------------------------
-def math_text(x, y, markup, fs=10.5, color="black", anchor="middle",
-              bold=False, italic=False, valign="center", layer="annotations"):
-    col = PALETTE.get(color, color)
-    tokens = re.split(r"(_\{[^}]+\}|\^\{[^}]+\})", markup)
-    plain = re.sub(r"[_^]\{([^}]+)\}", r"\1", markup)
-    tw = est_text_width(plain, fs=fs, bold=bold, serif=True) * 0.94
 
-    if valign == "top":
-        base_y = y + fs * 0.78
-    elif valign == "bottom":
-        base_y = y - fs * 0.22
-    else:
-        base_y = y + fs * 0.34
+def sum_circle(cx, cy, r=8.0, label="Σ", fs=10.5, fill="white", stroke="black", sw=0.9):
+    fc = PALETTE.get(fill, fill)
+    sc = PALETTE.get(stroke, stroke)
+    d.add_raw(
+        f'<circle cx="{fmt(cx)}" cy="{fmt(cy)}" r="{fmt(r)}" fill="{fc}" stroke="{sc}" stroke-width="{fmt(sw)}"/>',
+        layer="blocks",
+        bbox=(cx - r, cy - r, cx + r, cy + r),
+    )
+    d.text(cx, cy, label, fs=fs, bold=False, color="black", layer="blocks")
 
-    attrs = [
-        f'x="{fmt(x)}"',
-        f'y="{fmt(base_y)}"',
-        f'font-family="{d.base_font}"',
-        f'font-size="{fmt(fs)}"',
-        f'fill="{col}"',
-        f'text-anchor="{anchor}"',
-    ]
-    if bold:
-        attrs.append('font-weight="bold"')
-    if italic:
-        attrs.append('font-style="italic"')
 
-    sub_fs = fmt(fs * 0.75)
-    parts = []
-    cur_shift = 0.0
-    for tok in tokens:
-        if not tok:
-            continue
-        if tok.startswith("_{") and tok.endswith("}"):
-            inner = xml_esc(tok[2:-1])
-            dy = 2.2 - cur_shift
-            parts.append(f'<tspan dy="{fmt(dy)}" font-size="{sub_fs}">{inner}</tspan>')
-            cur_shift = 2.2
-        elif tok.startswith("^{") and tok.endswith("}"):
-            inner = xml_esc(tok[2:-1])
-            dy = -3.2 - cur_shift
-            parts.append(f'<tspan dy="{fmt(dy)}" font-size="{sub_fs}">{inner}</tspan>')
-            cur_shift = -3.2
+def token_chip(x, y, w, h, markup, style="paper_red", sw=0.85, fs=10.5):
+    node = d.box(x, y, w, h, "", style=style, sw=sw, rx=0)
+    d.math_text(node.cx, node.cy, markup, fs=fs, color="black", layer="blocks")
+    return node
+
+
+def expert_block(x, y, w, h, idx, active_slots, idle=False):
+    """Crisp white hairline FFN Expert block with embedded micro-token slot strip."""
+    if idle:
+        node = d.box(x, y, w, h, "", style="paper_gray", dashed=True, sw=0.80, rx=0)
+        d.math_text(node.cx, node.y + 11.5, f"FFN E_{{{idx}}}", fs=10.5, color="gray_dark", layer="blocks")
+        d.text(node.cx, node.y + 24.5, "idle", fs=9.5, italic=True, color="gray_dark", layer="blocks")
+        return node
+
+    node = d.box(x, y, w, h, "", style="paper", sw=0.85, rx=0)
+    d.math_text(node.cx, node.y + 11.5, f"FFN E_{{{idx}}}", fs=10.5, color="black", layer="blocks")
+    sw_cell, sh_cell = 18.0, 10.5
+    gx = node.cx - sw_cell
+    gy = node.y + h - sh_cell - 4.0
+    hl = {}
+    lbls = []
+    for s_i, tok in enumerate(active_slots):
+        if tok == "t1":
+            hl[s_i] = "red_a"
+            lbls.append("t_{1}")
+        elif tok == "t2":
+            hl[s_i] = "blue_a"
+            lbls.append("t_{2}")
         else:
-            inner = xml_esc(tok)
-            if cur_shift != 0.0:
-                parts.append(f'<tspan dy="{fmt(-cur_shift)}">{inner}</tspan>')
-                cur_shift = 0.0
-            else:
-                parts.append(inner)
-
-    svg = f'<text {" ".join(attrs)}>{"".join(parts)}</text>'
-    bx0 = x - tw / 2.0 if anchor == "middle" else (x - tw if anchor == "end" else x)
-    d.add_raw(svg, layer=layer, bbox=(bx0, base_y - fs * 0.8, bx0 + tw, base_y + fs * 0.3))
+            hl[s_i] = "gray_bg"
+            lbls.append("–")
+    d.micro_tokens(gx, gy, n=2, cell_w=sw_cell, cell_h=sh_cell, highlights=hl, labels=lbls, fs=8.5, sw=0.65)
+    return node
 
 
-def card_bg(x, y, w, h, style="neutral", rx=0.0, dashed=False, sw=1.0):
-    d.box(x, y, w, h, "", style=style, rx=rx, dashed=dashed, sw=sw, layer="containers")
+# ===========================================================================
+# PANEL (a): Transformer MoE Layer  [x = 12..144] — Monochrome + Sole Shaded Focal Block
+# ===========================================================================
+a_cx = 84.0
+a_bw = 94.0
+a_bx = a_cx - a_bw / 2.0  # 37..131
+skip_x = 22.0
+
+# Dashed layer repeat scope (× L) aligned cleanly with Panel (b)/(c) top y=14, ending at y=212!
+d.container(12, 14, 132, 198, "", style="neutral", dashed=True,
+            fill="none", stroke="gray_divider", sw=0.80, rx=0)
+d.math_text(138, 25, "× L", fs=10.2, anchor="end", color="black", layer="annotations")
+
+# Input x cleanly outside below the y=212 dashed scope
+d.wire([(a_cx, 224), (a_cx, 193)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
+d.math_text(a_cx + 9, 219.5, "x", fs=10.8, color="black")
+
+# Sub-block 1: pure white RMSNorm -> Multi-Head Attn -> (+)
+norm1 = d.box(a_bx, 173, a_bw, 20, "RMSNorm", style="paper", sw=0.85, fs=10.5)
+d.connect(norm1.n, (a_cx, 163), arrow_end=True, sw=0.90, arrow_size="xs")
+
+mha = d.box(a_bx, 139, a_bw, 24, "Multi-Head Attn", style="paper", sw=0.85, fs=10.5)
+d.connect(mha.n, (a_cx, 130.5), arrow_end=True, sw=0.90, arrow_size="xs")
+sum_circle(a_cx, 123, r=7.5, label="+", fs=11.0)
+
+# Residual skip 1 (tap cleanly inside y=212 boundary)
+d.dot(a_cx, 203, r=1.8)
+d.wire([(a_cx, 203), (skip_x, 203), (skip_x, 123), (a_cx - 7.5, 123)],
+       arrow_end=True, color="black", sw=0.85, arrow_size="xs")
+
+# Sub-block 2: pure white RMSNorm -> SOLE shaded Sparse MoE FFN -> (+)
+d.wire([(a_cx, 115.5), (a_cx, 103)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
+norm2 = d.box(a_bx, 83, a_bw, 20, "RMSNorm", style="paper", sw=0.85, fs=10.5)
+d.connect(norm2.n, (a_cx, 74), arrow_end=True, sw=0.90, arrow_size="xs")
+
+moe_blk = d.box(a_bx, 44, a_bw, 30, "Sparse MoE\nFFN", style="paper_gray", sw=1.35, fs=10.8, bold=True)
+d.connect(moe_blk.n, (a_cx, 35.5), arrow_end=True, sw=0.90, arrow_size="xs")
+sum_circle(a_cx, 28, r=7.5, label="+", fs=11.0)
+
+# Residual skip 2
+d.dot(a_cx, 109.5, r=1.8)
+d.wire([(a_cx, 109.5), (skip_x, 109.5), (skip_x, 28), (a_cx - 7.5, 28)],
+       arrow_end=True, color="black", sw=0.85, arrow_size="xs")
+
+# Output y cleanly outside above the y=14 dashed scope
+d.wire([(a_cx, 20.5), (a_cx, 2)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
+d.math_text(a_cx + 9, 8, "y", fs=10.8, color="black")
 
 
-def sum_node(cx, cy, r=8.0, label="+", style="neutral", sw=1.0, fs=11.0):
-    d.fsm_state(cx, cy, r=r, label=label, style=style, sw=sw, fs=fs, bold=True)
+# ===========================================================================
+# PANEL (b): Sparse Top-2 Routing (N = 4 Experts)  [x = 180..460]
+# ===========================================================================
+pb = d.container(180, 14, 280, 206, "", style="neutral", dashed=False,
+                 fill="white", stroke="black", sw=1.20, rx=0)
 
-
-# ---------------------------------------------------------------------------
-# PANEL (a): Transformer MoE Layer (Bottom-to-Top, x=8..146, y=6..238)
-# Both residual skip taps cleanly INSIDE dashed x L scope (y=22..226)!
-# ---------------------------------------------------------------------------
-d.container(18, 22, 128, 204, title="× L", style="neutral", dashed=True,
-            fill="none", stroke="gray_divider", sw=0.95, title_pos="top-left", fs=10.2, bold=True)
-
-cx_a = 88.0
-bw_a = 98.0
-bx_a = cx_a - bw_a / 2.0  # 39..137
-
-# Clean vertical rhythm with >=14px stems around both residual tap dots!
-n1   = d.box(bx_a, 190, bw_a, 18, "RMSNorm",         style="gray_bg",   sw=0.9,  fs=10.2)
-mha  = d.box(bx_a, 158, bw_a, 22, "Multi-Head Attn", style="neutral",   sw=1.0,  fs=10.4, bold=True)
-add1 = (cx_a, 141.0)
-n2   = d.box(bx_a, 98,  bw_a, 18, "RMSNorm",         style="gray_bg",   sw=0.9,  fs=10.2)
-moe  = d.box(bx_a, 54,  bw_a, 34, "Sparse MoE\nFFN", style="interface", sw=1.25, fs=10.6, bold=True, line_height=1.12)
-add2 = (cx_a, 37.0)
-
-sum_node(add1[0], add1[1], r=7.5, label="+")
-sum_node(add2[0], add2[1], r=7.5, label="+")
-
-# Vertical backbone arrows (bottom -> top)
-d.wire([(cx_a, 238), (cx_a, 208)], arrow_end=True, sw=1.05, arrow_size="xs")
-d.text(cx_a + 10, 235, "x", fs=10.8, italic=True, bold=True, anchor="start")
-d.wire([(cx_a, 190), (cx_a, 180)], arrow_end=True, sw=1.05, arrow_size="xs")
-d.wire([(cx_a, 158), (cx_a, 148.5)], arrow_end=True, sw=1.05, arrow_size="xs")
-# Generous 17.5px stem between lower + (133.5) and upper RMSNorm (116) -> dot at 126 clears arrowhead (116..120.8) & circle!
-d.wire([(cx_a, 133.5), (cx_a, 116)], arrow_end=True, sw=1.05, arrow_size="xs")
-d.wire([(cx_a, 98),  (cx_a, 88)], arrow_end=True, sw=1.05, arrow_size="xs")
-d.wire([(cx_a, 54),  (cx_a, 44.5)], arrow_end=True, sw=1.05, arrow_size="xs")
-d.wire([(cx_a, 29.5), (cx_a, 10)], arrow_end=True, sw=1.05, arrow_size="xs")
-d.text(cx_a + 10, 13, "y", fs=10.8, italic=True, bold=True, anchor="start")
-
-# Both residual skip connections cleanly INSIDE dashed x L box (y=22..226)!
-skip_x = 27.0
-d.dot(cx_a, 218, r=2.0)
-d.wire([(cx_a, 218), (skip_x, 218), (skip_x, add1[1]), (add1[0] - 7.5, add1[1])], arrow_end=True, sw=0.95, arrow_size="xs")
-d.dot(cx_a, 126, r=2.0)
-d.wire([(cx_a, 126), (skip_x, 126), (skip_x, add2[1]), (add2[0] - 7.5, add2[1])], arrow_end=True, sw=0.95, arrow_size="xs")
-
-
-# ---------------------------------------------------------------------------
-# PANEL (b): Sparse Top-2 Routing Inside MoE FFN (x=176..464, w=288, y=10..238)
-# Sharp rx=0 container matches Sparse MoE FFN so zoom lines terminate exact on corners!
-# ---------------------------------------------------------------------------
-card_bg(176, 10, 288, 228, style="interface", rx=0, sw=1.15)
-
-# Pure Times-native equation (ZERO Unicode U+2208 fallback — true bold Times New Roman!)
-math_text(320, 22, "y = Σ_{i=1..K} g_{i}(x) · E_{i}(x)   (Top-2 of N=4)", fs=10.8, bold=True, color="orange_d")
-
-# Zoom callout lines meeting exact sharp corners of Sparse MoE FFN & Panel (b)!
-d.zoom_callout(
-    (moe.right_x, moe.y),
-    (moe.right_x, moe.bottom_y),
-    (176, 10),
-    (176, 238),
-    color="orange_d", sw=0.85, dashed=True,
+# Organic UE-CGRA curved zoom callout arrow (●───➤) kissing Panel (b)'s border flush at x=179.4
+d.callout_arrow(
+    src=(moe_blk.right_x - 6, moe_blk.cy),
+    dst=(pb.x - 0.6, 59),
+    c1=(152, 50),
+    c2=(163, 66),
+    dot_r=2.3,
+    color="black",
+    sw=1.25,
+    arrow_size="md",
 )
 
-# 1. Input Token Column (t1 Red, t2 Blue) aligned directly to Router for ZERO-dogleg straight arrows!
-t1 = d.box(184, 100, 24, 22, "", style="highlight", rx=2, sw=1.05)
-math_text(196, 111, "t_{1}", fs=10.6, bold=True, color="red_d", layer="blocks")
-t2 = d.box(184, 134, 24, 22, "", style="control",   rx=2, sw=1.05)
-math_text(196, 145, "t_{2}", fs=10.6, bold=True, color="blue_d", layer="blocks")
-d.text(196, 89, "Tokens", fs=9.8, italic=True, color="gray_dark")
+# Clean centered publication math equation at top of (b)
+d.math_text(pb.cx, 28, "y = Σ_{i=1..K} g_{i}(x) · E_{i}(x)   (Top-2 of N = 4)", fs=10.4, color="black")
 
-# 2. Router / Gate Block at x=220..280 (w=60, y=94..162, rounded Yellow A transform)
-rtr = d.tool_box(220, 94, 60, 68, "", verify=False, style="tool", rx=5, sw=1.05)
-d.text(250, 109, "Router", fs=10.8, bold=True, layer="blocks")
-d.text(250, 123, "Top-2", fs=10.2, bold=True, color="yellow_d", layer="blocks")
-math_text(250, 137, "softmax", fs=9.8, italic=True, layer="blocks")
-math_text(250, 150, "(W_{g} x)", fs=9.8, italic=True, layer="blocks")
+# Input token chips t1 (Red) & t2 (Blue) — uniform crisp #000000 hairlines!
+d.text(200, 77, "Tokens", fs=9.5, italic=True, color="gray_dark")
+t1 = token_chip(190, 86, 22, 22, "t_{1}", style="paper_red", sw=0.85, fs=10.5)   # cy = 97 (6px clear of E1 y=104!)
+t2 = token_chip(190, 130, 22, 22, "t_{2}", style="paper_blue", sw=0.85, fs=10.5) # cy = 141
 
-# Straight horizontal Token -> Router arrows (zero doglegs!)
-d.wire([t1.right(), (220, 111)], arrow_end=True, color="red_c", sw=1.25, arrow_size="xs")
-d.wire([t2.right(), (220, 145)], arrow_end=True, color="ctrl_blue", sw=1.25, arrow_size="xs")
+# Router block — sharp crisp white hairline block
+router = d.box(226, 86, 54, 70, "", style="paper", sw=0.85, rx=0)
+d.text(router.cx, 101, "Router", fs=10.8, bold=True, color="black", layer="blocks")
+d.text(router.cx, 117, "Top-2", fs=10.0, color="black", layer="blocks")
+d.math_text(router.cx, 132, "softmax", fs=9.5, color="gray_dark", layer="blocks")
+d.math_text(router.cx, 144, "(W_{g} x)", fs=9.5, color="gray_dark", layer="blocks")
 
-# 3. Four Expert FFN Blocks stacked vertically at x=326..388 (w=62, h=34)
-ex_x, ex_w, ex_h = 326, 62, 34
-e_ys = [40, 88, 138, 186]
-e_specs = [
-    ("FFN E_{0}", "t_{1}",       "sram",    False, "red_d"),
-    ("FFN E_{1}", "t_{2}",       "sram",    False, "blue_d"),
-    ("FFN E_{2}", "t_{1}, t_{2}","green_b", False, "black"),
-    ("FFN E_{3}", "idle",        "gray_bg", True,  "gray_dark"),
-]
-experts = []
-for idx, (ey, (etitle, esub, est, edash, esub_c)) in enumerate(zip(e_ys, e_specs)):
-    nd = d.box(ex_x, ey, ex_w, ex_h, "", style=est, dashed=edash, sw=1.0)
-    math_text(ex_x + ex_w / 2.0, ey + 11.5, etitle, fs=10.4, bold=True, layer="blocks")
-    math_text(ex_x + ex_w / 2.0, ey + 24.5, esub,   fs=9.6, bold=(idx < 3), italic=(idx == 3), color=esub_c, layer="blocks")
-    experts.append(nd)
+# Token wires into Router (aligned straight through at y=101 and y=141!)
+d.connect(t1.e, (router.x, t1.cy), color="red_c", sw=1.05, arrow_size="xs")
+d.connect(t2.e, (router.x, t2.cy), color="ctrl_blue", sw=1.05, arrow_size="xs")
 
-# Clean orthogonal Top-2 routed dispatch wires:
-# Red bus x=292, Blue bus x=302, Weights centered cleanly at x=314 (12px clear of blue wire & Expert edge!)
-# Red Router exit at y=111 -> E0 (y=57) and E2 top-port (y=149)
-d.wire([(280, 111), (292, 111), (292, 57),  (ex_x, 57)],  arrow_end=True, color="red_c", sw=1.35, arrow_size="xs")
-d.dot(292, 111, color="red_c", r=2.0)
-d.wire([(292, 111), (292, 149), (ex_x, 149)], arrow_end=True, color="red_c", sw=1.35, arrow_size="xs")
-d.text(314, 49.5,  "0.7", fs=9.6, bold=True, color="red_d")
-d.text(314, 141.5, "0.3", fs=9.6, bold=True, color="red_d")
+# 4 Experts (strictly aligned x = 326, w = 64, h = 36, 8px vertical gap!)
+ex_x, ex_w, ex_h = 326.0, 64.0, 36.0
+e0 = expert_block(ex_x, 42,  ex_w, ex_h, 0, ["t1", None])  # cy = 60
+e1 = expert_block(ex_x, 86,  ex_w, ex_h, 1, [None, "t2"])  # cy = 104
+e2 = expert_block(ex_x, 130, ex_w, ex_h, 2, ["t1", "t2"])  # top=142, bot=156
+e3 = expert_block(ex_x, 174, ex_w, ex_h, 3, [], idle=True)
 
-# Blue Router exit at y=135 (14px clean gap ABOVE red crossing at y=149!) -> E1 (y=105) and E2 bot-port (y=163)
-d.wire([(280, 135), (302, 135), (302, 105), (ex_x, 105)], arrow_end=True, color="ctrl_blue", sw=1.35, arrow_size="xs")
-d.dot(302, 135, color="ctrl_blue", r=2.0)
-d.wire([(302, 135), (302, 163), (ex_x, 163)], arrow_end=True, color="ctrl_blue", sw=1.35, arrow_size="xs")
-d.text(314, 97.5,  "0.6", fs=9.6, bold=True, color="blue_d")
-d.text(314, 172.5, "0.4", fs=9.6, bold=True, color="blue_d")
+# Sparse note tucked cleanly in lower-left pocket of (b)
+d.text(236, 186, "50% active", fs=9.5, italic=True, color="gray_dark")
+d.math_text(236, 198, "(K / N = 2 / 4)", fs=9.5, color="gray_dark")
 
-# 4. Weighted Combine Nodes (Sigma) and Final Token Outputs (y1 Red, y2 Blue)
-# Red Sigma at (420, 86), Blue Sigma at (420, 163) -> ZERO stubby backward arrowheads!
-sum1_xy = (420.0, 86.0)
-sum2_xy = (420.0, 163.0)
-sr = 9.0
-sum_node(sum1_xy[0], sum1_xy[1], r=sr, label="Σ", style="highlight", sw=1.05, fs=10.8)
-sum_node(sum2_xy[0], sum2_xy[1], r=sr, label="Σ", style="control",   sw=1.05, fs=10.8)
+# Single-crossing Router fan-out: aligned with t1 (y=101) & t2 (y=141), blue trunk x=292, red trunk x=301!
+tx_blue = 292.0
+tx_red  = 301.0
 
-# Outputs y1, y2
-y1 = d.box(436, 75,  22, 22, "", style="highlight", rx=2, sw=1.05)
-math_text(447, 86, "y_{1}", fs=10.6, bold=True, color="red_d", layer="blocks")
-y2 = d.box(436, 152, 22, 22, "", style="control",   rx=2, sw=1.05)
-math_text(447, 163, "y_{2}", fs=10.6, bold=True, color="blue_d", layer="blocks")
+# t1 (Red): exits straight at y=101 -> trunk x=301 -> E0 (y=60, 0.7) & E2 top-port (y=142, 0.3)
+d.wire([(router.right_x, t1.cy), (tx_red, t1.cy)], arrow_end=False, color="red_c", sw=1.05)
+d.dot(tx_red, t1.cy, color="red_c", r=1.8)
+d.wire([(tx_red, t1.cy), (tx_red, e0.cy), (e0.x, e0.cy)], arrow_end=True, color="red_c", sw=1.05, arrow_size="xs",
+       label="0.7", label_pos=(314, e0.cy - 7.5), label_fs=9.5, label_color="red_d")
+d.wire([(tx_red, t1.cy), (tx_red, e2.y + 12), (e2.x, e2.y + 12)], arrow_end=True, color="red_c", sw=1.05, arrow_size="xs",
+       label="0.3", label_pos=(314, e2.y + 4.5), label_fs=9.5, label_color="red_d")
 
-# Exact circumference entry points for Red Sigma (dy = ±4 -> dx = sqrt(81 - 16) = 8.06 -> x = 411.94, clean 10px stub from x=402!)
-red_cx_hit = sum1_xy[0] - math.sqrt(sr * sr - 16.0)
-d.wire([(ex_x + ex_w, 57),  (402, 57),  (402, 82), (red_cx_hit, 82)], arrow_end=True, color="red_c", sw=1.25, arrow_size="xs")
-d.wire([(ex_x + ex_w, 149), (402, 149), (402, 90), (red_cx_hit, 90)], arrow_end=True, color="red_c", sw=1.25, arrow_size="xs")
+# t2 (Blue): exits straight at y=141 -> trunk x=292 -> E1 (y=104, 0.6) & E2 bot-port (y=156, 0.4)
+# Only ONE clean crossing in the entire fan-out at (301, 104)!
+d.wire([(router.right_x, t2.cy), (tx_blue, t2.cy)], arrow_end=False, color="ctrl_blue", sw=1.05)
+d.dot(tx_blue, t2.cy, color="ctrl_blue", r=1.8)
+d.wire([(tx_blue, t2.cy), (tx_blue, e1.cy), (e1.x, e1.cy)], arrow_end=True, color="ctrl_blue", sw=1.05, arrow_size="xs",
+       label="0.6", label_pos=(314, e1.cy - 7.5), label_fs=9.5, label_color="ctrl_blue")
+d.wire([(tx_blue, t2.cy), (tx_blue, e2.y + 26), (e2.x, e2.y + 26)], arrow_end=True, color="ctrl_blue", sw=1.05, arrow_size="xs",
+       label="0.4", label_pos=(314, e2.y + 34), label_fs=9.5, label_color="ctrl_blue")
 
-# Blue Sigma: E2 blue enters DEAD STRAIGHT horizontally (388->411, y=163); E1 blue drops cleanly into TOP (x=420, y=105->154)!
-# Note Red Sigma bottom is y=95 -> 10px clean vertical gap above E1 wire at y=105!
-d.wire([(ex_x + ex_w, 163), (sum2_xy[0] - sr, 163)], arrow_end=True, color="ctrl_blue", sw=1.25, arrow_size="xs")
-d.wire([(ex_x + ex_w, 105), (sum2_xy[0], 105), (sum2_xy[0], sum2_xy[1] - sr)], arrow_end=True, color="ctrl_blue", sw=1.25, arrow_size="xs")
+# Weighted Σ combine nodes — symmetric cardinal top + left entries & uniform #000000 borders!
+s1_cx, s1_cy, sr = 415.0, 82.0, 8.0
+s2_cx, s2_cy = 415.0, e2.y + 26.0  # y = 156.0
+sum_circle(s1_cx, s1_cy, r=sr, label="Σ", fs=10.5, fill="white", stroke="black", sw=0.90)
+sum_circle(s2_cx, s2_cy, r=sr, label="Σ", fs=10.5, fill="white", stroke="black", sw=0.90)
 
-# Sigma -> y1, y2 arrows
-d.wire([(sum1_xy[0] + sr, sum1_xy[1]), (y1.x, y1.cy)], arrow_end=True, color="red_c", sw=1.25, arrow_size="xs")
-d.wire([(sum2_xy[0] + sr, sum2_xy[1]), (y2.x, y2.cy)], arrow_end=True, color="ctrl_blue", sw=1.25, arrow_size="xs")
+# Red Σ: E0 -> top pole (415, 74) and E2 -> left pole (407, 82)
+d.wire([(e0.right_x, e0.cy), (s1_cx, e0.cy), (s1_cx, s1_cy - sr)],
+       arrow_end=True, color="red_c", sw=1.00, arrow_size="xs")
+d.wire([(e2.right_x, e2.y + 12), (401, e2.y + 12), (401, s1_cy), (s1_cx - sr, s1_cy)],
+       arrow_end=True, color="red_c", sw=1.00, arrow_size="xs")
 
-# Compact sparse-compute ratio tucked cleanly in lower-left pocket
-d.text(250, 212, "50% FFN active\n(K / N = 2 / 4)", fs=9.8, italic=True, color="gray_dark", line_height=1.15)
+# Blue Σ: E1 -> top pole (415, 148) and E2 -> left pole (407, 156)
+d.wire([(e1.right_x, e1.cy), (s2_cx, e1.cy), (s2_cx, s2_cy - sr)],
+       arrow_end=True, color="ctrl_blue", sw=1.00, arrow_size="xs")
+d.wire([(e2.right_x, s2_cy), (s2_cx - sr, s2_cy)],
+       arrow_end=True, color="ctrl_blue", sw=1.00, arrow_size="xs")
+
+# Output chips y1 (Red) & y2 (Blue) — uniform #000000 hairlines!
+y1 = token_chip(432, s1_cy - 11, 22, 22, "y_{1}", style="paper_red", sw=0.85, fs=10.5)
+y2 = token_chip(432, s2_cy - 11, 22, 22, "y_{2}", style="paper_blue", sw=0.85, fs=10.5)
+d.wire([(s1_cx + sr, s1_cy), (y1.x, s1_cy)], arrow_end=True, color="red_c", sw=1.05, arrow_size="xs")
+d.wire([(s2_cx + sr, s2_cy), (y2.x, s2_cy)], arrow_end=True, color="ctrl_blue", sw=1.05, arrow_size="xs")
 
 
-# Subtle vertical dashed divider between (b) and (c)
-d.wire([(476, 10), (476, 238)], arrow_end=False, color="gray_mid", sw=0.75, dashed=True)
+# ===========================================================================
+# PANEL (c): Expert Parallelism (EP = 2)  [x = 480..668]
+# ===========================================================================
+d0_x, d1_x, dw = 480.0, 580.0, 88.0
+d0_cx, d1_cx = d0_x + dw / 2.0, d1_x + dw / 2.0
+tot_w = (d1_x + dw) - d0_x  # 188 px
+
+# Ultra-subtle borderless device column bands
+d.stage_band(d0_x, 14, dw, 206, "", band="gray")
+d.stage_band(d1_x, 14, dw, 206, "", band="gray")
+
+# Device headers
+dev0 = d.box(d0_x, 14, dw, 22, "", style="paper", sw=0.85, rx=0)
+d.math_text(dev0.cx, dev0.cy, "Dev 0 (t_{1})", fs=10.5, bold=True, color="black", layer="blocks")
+dev1 = d.box(d1_x, 14, dw, 22, "", style="paper", sw=0.85, rx=0)
+d.math_text(dev1.cx, dev1.cy, "Dev 1 (t_{2})", fs=10.5, bold=True, color="black", layer="blocks")
+
+# Slim sharp-cornered All-to-All (Dispatch) crossbar ribbon
+disp = d.box(d0_x, 54, tot_w, 22, "All-to-All (Dispatch)", style="paper", sw=0.95, fs=10.5)
+d.connect(dev0.s, (d0_cx, disp.y), color="red_c", sw=1.05, arrow_size="xs")
+d.connect(dev1.s, (d1_cx, disp.y), color="ctrl_blue", sw=1.05, arrow_size="xs")
+
+# Sharded Local Experts (E0, E1 on Dev 0; E2, E3 on Dev 1)
+c_ey, c_eh, c_ew = 98.0, 38.0, 40.0
+ce0 = d.box(d0_x + 2,       c_ey, c_ew, c_eh, "", style="paper", sw=0.85)
+d.math_text(ce0.cx, c_ey + 12, "E_{0}", fs=10.5, color="black", layer="blocks")
+d.micro_tokens(ce0.cx - 10, c_ey + 22, n=1, cell_w=20, cell_h=10.5, highlights={0: "red_a"}, labels=["t_{1}"], fs=8.5, sw=0.65)
+
+ce1 = d.box(d0_x + dw - 42, c_ey, c_ew, c_eh, "", style="paper", sw=0.85)
+d.math_text(ce1.cx, c_ey + 12, "E_{1}", fs=10.5, color="black", layer="blocks")
+d.micro_tokens(ce1.cx - 10, c_ey + 22, n=1, cell_w=20, cell_h=10.5, highlights={0: "blue_a"}, labels=["t_{2}"], fs=8.5, sw=0.65)
+
+ce2 = d.box(d1_x + 2,       c_ey, c_ew, c_eh, "", style="paper", sw=0.85)
+d.math_text(ce2.cx, c_ey + 12, "E_{2}", fs=10.5, color="black", layer="blocks")
+# Micro-token slots span x = (ce2.cx - 16)..ce2.cx..(+16) = 586..602..618 -> slot centers 594 and 610!
+d.micro_tokens(ce2.cx - 16, c_ey + 22, n=2, cell_w=16, cell_h=10.5, highlights={0: "red_a", 1: "blue_a"}, labels=["t_{1}", "t_{2}"], fs=8.2, sw=0.65)
+
+ce3 = d.box(d1_x + dw - 42, c_ey, c_ew, c_eh, "", style="paper_gray", dashed=True, sw=0.80)
+d.math_text(ce3.cx, c_ey + 12, "E_{3}", fs=10.5, color="gray_dark", layer="blocks")
+d.text(ce3.cx, c_ey + 26, "idle", fs=9.0, italic=True, color="gray_dark", layer="blocks")
+
+# Dispatch -> Local Experts wires (centered exactly over E2 micro-token slots at x=594 and x=610!)
+e2_t1_x = ce2.cx - 8.0  # 594.0
+e2_t2_x = ce2.cx + 8.0  # 610.0
+d.wire([(ce0.cx, disp.bottom_y), (ce0.cx, ce0.y)], arrow_end=True, color="red_c", sw=1.05, arrow_size="xs")
+d.wire([(ce1.cx, disp.bottom_y), (ce1.cx, ce1.y)], arrow_end=True, color="ctrl_blue", sw=1.05, arrow_size="xs")
+d.wire([(e2_t1_x, disp.bottom_y), (e2_t1_x, ce2.y)], arrow_end=True, color="red_c", sw=1.05, arrow_size="xs")
+d.wire([(e2_t2_x, disp.bottom_y), (e2_t2_x, ce2.y)], arrow_end=True, color="ctrl_blue", sw=1.05, arrow_size="xs")
+
+# Slim All-to-All (Combine) crossbar ribbon
+comb = d.box(d0_x, 158, tot_w, 22, "All-to-All (Combine)", style="paper", sw=0.95, fs=10.5)
+d.wire([(ce0.cx, ce0.bottom_y), (ce0.cx, comb.y)], arrow_end=True, color="red_c", sw=1.05, arrow_size="xs")
+d.wire([(ce1.cx, ce1.bottom_y), (ce1.cx, comb.y)], arrow_end=True, color="ctrl_blue", sw=1.05, arrow_size="xs")
+d.wire([(e2_t1_x, ce2.bottom_y), (e2_t1_x, comb.y)], arrow_end=True, color="red_c", sw=1.05, arrow_size="xs")
+d.wire([(e2_t2_x, ce2.bottom_y), (e2_t2_x, comb.y)], arrow_end=True, color="ctrl_blue", sw=1.05, arrow_size="xs")
+
+# Home Weighted Outputs y1 & y2 (uniform #000000 hairlines + clean dot multiplication!)
+out0 = d.box(d0_x, 196, dw, 24, "", style="paper_red", sw=0.85, rx=0)
+d.math_text(out0.cx, out0.cy, "y_{1} = Σ g_{i} · E_{i}(t_{1})", fs=9.8, color="black", layer="blocks")
+out1 = d.box(d1_x, 196, dw, 24, "", style="paper_blue", sw=0.85, rx=0)
+d.math_text(out1.cx, out1.cy, "y_{2} = Σ g_{i} · E_{i}(t_{2})", fs=9.8, color="black", layer="blocks")
+
+d.connect((d0_cx, comb.bottom_y), out0.n, color="red_c", sw=1.05, arrow_size="xs")
+d.connect((d1_cx, comb.bottom_y), out1.n, color="ctrl_blue", sw=1.05, arrow_size="xs")
 
 
-# ---------------------------------------------------------------------------
-# PANEL (c): Expert Parallelism (EP = 2 Devices, x=486..674, y=10..238)
-# Yellow A collective bars keep Red/Blue strictly reserved for tokens t1/t2!
-# ---------------------------------------------------------------------------
-d0_x, d1_x, dw = 488, 588, 86
-d0_cx, d1_cx = d0_x + dw / 2.0, d1_x + dw / 2.0  # 531, 631
-
-d.stage_band(d0_x, 10, dw, 228, title="", band="gray")
-d.stage_band(d1_x, 10, dw, 228, title="", band="gray")
-
-# Device headers + home input tokens
-d.box(d0_x, 10, dw, 24, "", style="neutral", sw=1.05)
-math_text(d0_cx, 22, "Dev 0  (t_{1})", fs=10.5, bold=True, color="red_d", layer="blocks")
-d.box(d1_x, 10, dw, 24, "", style="neutral", sw=1.05)
-math_text(d1_cx, 22, "Dev 1  (t_{2})", fs=10.5, bold=True, color="blue_d", layer="blocks")
-
-# Step 1: All-to-All Dispatch bar (Yellow A tool/collective primitive!)
-d.tool_box(d0_x, 54, 186, 24, "All-to-All (Dispatch)", verify=False, style="tool", rx=4, sw=1.1, fs=10.5, bold=True)
-
-d.wire([(d0_cx, 34), (d0_cx, 54)], arrow_end=True, color="red_c", sw=1.25, arrow_size="xs")
-d.wire([(d1_cx, 34), (d1_cx, 54)], arrow_end=True, color="ctrl_blue", sw=1.25, arrow_size="xs")
-
-# Step 2: Parallel Local Expert Shards on Dev 0 (E0, E1) & Dev 1 (E2, E3)
-d.box(d0_x + 4, 102, 37, 36, "", style="sram", sw=1.0)
-math_text(d0_x + 22.5, 113, "E_{0}", fs=10.4, bold=True, layer="blocks")
-math_text(d0_x + 22.5, 127, "(t_{1})", fs=9.8, bold=True, color="red_d", layer="blocks")
-
-d.box(d0_x + 45, 102, 37, 36, "", style="sram", sw=1.0)
-math_text(d0_x + 63.5, 113, "E_{1}", fs=10.4, bold=True, layer="blocks")
-math_text(d0_x + 63.5, 127, "(t_{2})", fs=9.8, bold=True, color="blue_d", layer="blocks")
-
-d.box(d1_x + 4, 102, 39, 36, "", style="green_b", sw=1.0)
-math_text(d1_x + 23.5, 113, "E_{2}", fs=10.4, bold=True, layer="blocks")
-math_text(d1_x + 23.5, 127, "t_{1}, t_{2}", fs=9.4, bold=True, color="black", layer="blocks")
-
-d.box(d1_x + 47, 102, 35, 36, "", style="gray_bg", dashed=True, sw=0.9)
-math_text(d1_x + 64.5, 113, "E_{3}", fs=10.2, bold=True, color="gray_dark", layer="blocks")
-d.text(d1_x + 64.5, 127, "idle", fs=9.2, italic=True, color="gray_dark", layer="blocks")
-
-# Dispatch -> Experts
-d.wire([(d0_x + 22.5, 78), (d0_x + 22.5, 102)], arrow_end=True, color="red_c", sw=1.2, arrow_size="xs")
-d.wire([(d0_x + 63.5, 78), (d0_x + 63.5, 102)], arrow_end=True, color="ctrl_blue", sw=1.2, arrow_size="xs")
-d.wire([(d1_x + 17.0, 78), (d1_x + 17.0, 102)], arrow_end=True, color="red_c", sw=1.2, arrow_size="xs")
-d.wire([(d1_x + 30.0, 78), (d1_x + 30.0, 102)], arrow_end=True, color="ctrl_blue", sw=1.2, arrow_size="xs")
-
-# Step 3: All-to-All Combine bar (Yellow A tool/collective primitive!)
-d.tool_box(d0_x, 162, 186, 24, "All-to-All (Combine)", verify=False, style="tool", rx=4, sw=1.1, fs=10.5, bold=True)
-
-# Experts -> Combine
-d.wire([(d0_x + 22.5, 138), (d0_x + 22.5, 162)], arrow_end=True, color="red_c", sw=1.2, arrow_size="xs")
-d.wire([(d0_x + 63.5, 138), (d0_x + 63.5, 162)], arrow_end=True, color="ctrl_blue", sw=1.2, arrow_size="xs")
-d.wire([(d1_x + 17.0, 138), (d1_x + 17.0, 162)], arrow_end=True, color="red_c", sw=1.2, arrow_size="xs")
-d.wire([(d1_x + 30.0, 138), (d1_x + 30.0, 162)], arrow_end=True, color="ctrl_blue", sw=1.2, arrow_size="xs")
-
-# Step 4: Home Weighted Outputs y1 (Dev 0) & y2 (Dev 1)
-d.wire([(d0_cx, 186), (d0_cx, 210)], arrow_end=True, color="red_c", sw=1.25, arrow_size="xs")
-d.wire([(d1_cx, 186), (d1_cx, 210)], arrow_end=True, color="ctrl_blue", sw=1.25, arrow_size="xs")
-
-d.box(d0_x, 210, dw, 28, "", style="highlight", sw=1.05)
-math_text(d0_cx, 224, "y_{1} = Σ g_{i}E_{i}(t_{1})", fs=10.0, bold=True, color="red_d", layer="blocks")
-d.box(d1_x, 210, dw, 28, "", style="control", sw=1.05)
-math_text(d1_cx, 224, "y_{2} = Σ g_{i}E_{i}(t_{2})", fs=10.0, bold=True, color="blue_d", layer="blocks")
-
-
-# ---------------------------------------------------------------------------
-# Flush Open-Paper Subpanel Captions
-# ---------------------------------------------------------------------------
-d.subpanel_caption(82,  246, "(a) Transformer MoE Layer", fs=10.8, bold=True)
-d.subpanel_caption(320, 246, "(b) Sparse Top-2 Routing (N = 4 Experts)", fs=10.8, bold=True)
-d.subpanel_caption(581, 246, "(c) Expert Parallelism (EP = 2)", fs=10.8, bold=True)
+# ===========================================================================
+# Authentic Regular-Weight Times New Roman Subpanel Captions (upright (a), (b), (c)!)
+# ===========================================================================
+cap_y = 229.0
+d.subpanel_caption(78,    cap_y, "(a) Transformer MoE Layer", fs=11.0, bold=False)
+d.math_text(pb.cx,        cap_y, "(b) Sparse Top-2 Routing (N = 4)", fs=11.0, valign="top", color="black")
+d.subpanel_caption(d0_x + tot_w / 2.0, cap_y, "(c) Expert Parallelism (EP = 2)", fs=11.0, bold=False)
 
 out_svg = os.path.join(os.path.dirname(__file__), "moe_explained.svg")
 d.save(out_svg, auto_fit=True, pad=8)

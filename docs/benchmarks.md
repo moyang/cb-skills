@@ -48,7 +48,7 @@ In addition to blind paper reproductions, three open-ended technical explanation
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | [**PBQP Explained**](showcase/pbqp_explained.png) | `689×271` | `8.8%` | `3.1%` | `1.51%` | PASS (0 err, 0 warn) | **30 / 30** |
 | [**TPU 8i Boardfly Topology**](showcase/tpu_v8i_boardfly.png) | `684×281` | `10.5%` | `4.2%` | `1.49%` | PASS (0 err, 0 warn) | **29 / 30** |
-| [**Mixture of Experts (MoE)**](showcase/moe_explained.png) | `677×266` | `7.2%` | `2.6%` | `1.54%` | PASS (0 err, 0 warn) | **28 / 30** |
+| [**Mixture of Experts (MoE) — V3 Sleek**](showcase/moe_explained.png) | `672×256` | `7.0%` | `4.2%` | `1.56%` | PASS (0 err, 0 warn; `bold=8.8%`, `hues=2`, `alignDrifts=0`) | **28 / 30** *(V3 Strict)* |
 
 ---
 
@@ -59,3 +59,7 @@ Visual Judge critiques across B4–B6 and the showcase figures directly produced
 2. **Orientation-aware rotated labels on `mini_queue`**: added `label_rotate` support for vertical queues (`UopQ`, `DataQ`, `SAQ`).
 3. **Raised horizontal `bit_width` slash clearance**: eliminated diagonal slash-to-glyph touching on compact RTL buses.
 4. **No-default-title &amp; open-canvas discipline**: removed poster-like banners and prose takeaway footers unless explicitly requested by the user.
+5. **V3 Sleek Batten Style Engine (`v1.1.0`)**:
+   - Switched default arrowheads to **Inkscape `Arrow1Mend` concave-notched feathered darts**, default internal strokes to **`0.85 px` crisp `#000000` hairlines**, and added white-first `paper_*` styles (`paper`, `paper_gray`, `paper_red`/`blue`/`green`/`yellow`/`orange`).
+   - Added **handle-based routing** (`Node` anchors `.n`/`.s`/`.e`/`.w_pt` + `d.connect()`), smooth cubic Bézier `d.scurve()`, organic UE-CGRA `d.callout_arrow()` (`●───➤`), native publication **`d.math_text()`** (italic variables, upright operators/subcaptions), and the **Batten Micro-Glyph Kit** (`micro_alu`, `micro_regfile`, `micro_grid`, `micro_tokens`, `metric_table`).
+   - Upgraded `audit_svg.py` &amp; `render_svg.mjs` with **over-bolding, rainbow-bloat, white-baseline, stroke-weight, and `0.5–2.0 px` alignment-drift linters**, plus `--thumb`, `--crop`, and `--pdf` modes, paired with a strict **V3 Comparative Visual Judge** (`MoE V2 → V3`: `bold` `83% → 8.8%`, chromatic fill hues `5 → 2`, alignment drifts `5 → 0`, Round-1 `22/30 REVISE` → Round-2 `28/30 PASS`).

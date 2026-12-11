@@ -74,6 +74,16 @@ STYLES: Dict[str, Dict[str, str]] = {
     "accent_blue":   {"fill": PALETTE["blue_c"],     "stroke": PALETTE["blue_d"],   "text": PALETTE["white"]},
     "accent_green":  {"fill": PALETTE["green_c"],    "stroke": PALETTE["green_d"],  "text": PALETTE["white"]},
     "accent_orange": {"fill": PALETTE["orange_c"],   "stroke": PALETTE["orange_d"], "text": PALETTE["white"]},
+    # V3 Paper-Hairline styles (authentic UE-CGRA / XLOOPS / big.VLITTLE / T08 sleek look:
+    # soft Tier-A/neutral fills paired with razor-crisp black hairline borders instead of heavy dark colored borders!)
+    "paper":           {"fill": PALETTE["white"],      "stroke": PALETTE["black"],    "text": PALETTE["black"]},
+    "paper_gray":      {"fill": PALETTE["gray_bg"],    "stroke": PALETTE["black"],    "text": PALETTE["black"]},
+    "paper_gray_dark": {"fill": PALETTE["gray_tint"],  "stroke": PALETTE["black"],    "text": PALETTE["black"]},
+    "paper_blue":      {"fill": PALETTE["blue_a"],     "stroke": PALETTE["black"],    "text": PALETTE["black"]},
+    "paper_green":     {"fill": PALETTE["green_a"],    "stroke": PALETTE["black"],    "text": PALETTE["black"]},
+    "paper_yellow":    {"fill": PALETTE["yellow_a"],   "stroke": PALETTE["black"],    "text": PALETTE["black"]},
+    "paper_orange":    {"fill": PALETTE["orange_a"],   "stroke": PALETTE["black"],    "text": PALETTE["black"]},
+    "paper_red":       {"fill": PALETTE["red_a"],      "stroke": PALETTE["black"],    "text": PALETTE["black"]},
 }
 
 # Authentic Batten default font stacks:
@@ -169,6 +179,33 @@ class Node:
     def right_x(self) -> float: return self.x + self.w
     @property
     def bottom_y(self) -> float: return self.y + self.h
+    @property
+    def n(self) -> Tuple[float, float]: return (self.cx, self.y)
+    @property
+    def s(self) -> Tuple[float, float]: return (self.cx, self.y + self.h)
+    @property
+    def e(self) -> Tuple[float, float]: return (self.x + self.w, self.cy)
+    @property
+    def w_pt(self) -> Tuple[float, float]: return (self.x, self.cy)
+    @property
+    def nw(self) -> Tuple[float, float]: return (self.x, self.y)
+    @property
+    def ne(self) -> Tuple[float, float]: return (self.x + self.w, self.y)
+    @property
+    def sw(self) -> Tuple[float, float]: return (self.x, self.y + self.h)
+    @property
+    def se(self) -> Tuple[float, float]: return (self.x + self.w, self.y + self.h)
+
+    def edge(self, side: str, frac: float = 0.5) -> Tuple[float, float]:
+        """Return point along 'top'/'bottom'/'left'/'right' at normalized fraction frac in [0, 1]."""
+        s = side.lower()
+        if s in ("top", "n"):
+            return (self.x + self.w * frac, self.y)
+        if s in ("bottom", "s"):
+            return (self.x + self.w * frac, self.y + self.h)
+        if s in ("left", "w"):
+            return (self.x, self.y + self.h * frac)
+        return (self.x + self.w, self.y + self.h * frac)
 
     def left(self, dy: float = 0.0) -> Tuple[float, float]:
         return (self.x, self.cy + dy)
@@ -203,12 +240,16 @@ class BattenDiagram:
         title: str = "",
         desc: str = "",
         grid: int = 10,
+        arrow_style: str = "dart",  # V3 default: "dart" (sleek Inkscape Arrow1Mend) or "triangle"
     ):
         """
         font_mode:
           - "times" (default, alias "serif"/"paper"): Times New Roman — authentic IEEE/ACM paper style.
           - "helvetica" (alias "sans"/"arial"/"slide"): Helvetica/Arial — authentic modern systems/SoC/slide style.
           - "palatino": Optional classic Cornell ECE course handout serif.
+        arrow_style:
+          - "dart" (V3 default): Sleek Inkscape Arrow1Mend concave-notched feathered dart.
+          - "triangle": Classic flat-backed TriangleOut arrowhead.
         """
         self.width = float(width)
         self.height = float(height)
@@ -219,6 +260,7 @@ class BattenDiagram:
         self.title = title
         self.desc = desc
         self.grid = grid
+        self.arrow_style = arrow_style
 
         self.layers: Dict[str, List[str]] = {
             "bg": [],
@@ -241,21 +283,44 @@ class BattenDiagram:
         self._bbox[2] = max(self._bbox[2], x0, x1)
         self._bbox[3] = max(self._bbox[3], y0, y1)
 
-    def _ensure_arrow(self, color_hex: str, size: str = "md", start: bool = False) -> str:
-        """Create crisp TriangleOut arrowhead with SVG 1.1 orient='auto' and markerUnits='userSpaceOnUse'."""
+    def _ensure_arrow(self, color_hex: str, size: str = "md", start: bool = False,
+                      arrow_style: Optional[str] = None) -> str:
+        """Create crisp SVG 1.1 arrowhead (orient='auto', markerUnits='userSpaceOnUse').
+        V3 default 'dart' matches Prof. Batten's sleek concave-notched Inkscape Arrow1Mend."""
+        astyle = arrow_style or self.arrow_style
         c_clean = re.sub(r"[^a-zA-Z0-9]", "", color_hex.lower())
         suffix = "_start" if start else ""
-        mid = f"arrow_{c_clean}_{size}{suffix}"
+        st_tag = "" if astyle == "dart" else f"_{astyle}"
+        mid = f"arrow_{c_clean}_{size}{st_tag}{suffix}"
         if mid not in self._markers:
-            dims = {"xxs": (3.8, 3.0), "xs": (4.8, 3.6), "sm": (5.8, 4.2), "md": (7.0, 5.2), "lg": (9.2, 7.0)}[size]
-            mw, mh = dims
-            hy = mh / 2.0
-            if start:
-                path_d = f"M {fmt(mw)},0 L 0,{fmt(hy)} L {fmt(mw)},{fmt(mh)} z"
-                ref_x = "0"
+            if astyle == "dart":
+                # Sleek tapered Inkscape Arrow1Mend proportions (~1.65-1.8x length:width, concave notch)
+                dims = {
+                    "xxs": (4.4, 2.8),
+                    "xs":  (5.6, 3.5),
+                    "sm":  (6.8, 4.1),
+                    "md":  (8.0, 4.8),
+                    "lg":  (10.2, 6.2),
+                }[size]
+                mw, mh = dims
+                hy = mh / 2.0
+                notch = mw * 0.24
+                if start:
+                    path_d = f"M {fmt(mw)},0 L 0,{fmt(hy)} L {fmt(mw)},{fmt(mh)} L {fmt(mw - notch)},{fmt(hy)} Z"
+                    ref_x = "0.2"
+                else:
+                    path_d = f"M 0,0 L {fmt(mw)},{fmt(hy)} L 0,{fmt(mh)} L {fmt(notch)},{fmt(hy)} Z"
+                    ref_x = fmt(mw - 0.2)
             else:
-                path_d = f"M 0,0 L {fmt(mw)},{fmt(hy)} L 0,{fmt(mh)} z"
-                ref_x = fmt(mw)
+                dims = {"xxs": (3.8, 3.0), "xs": (4.8, 3.6), "sm": (5.8, 4.2), "md": (7.0, 5.2), "lg": (9.2, 7.0)}[size]
+                mw, mh = dims
+                hy = mh / 2.0
+                if start:
+                    path_d = f"M {fmt(mw)},0 L 0,{fmt(hy)} L {fmt(mw)},{fmt(mh)} z"
+                    ref_x = "0"
+                else:
+                    path_d = f"M 0,0 L {fmt(mw)},{fmt(hy)} L 0,{fmt(mh)} z"
+                    ref_x = fmt(mw)
             self._markers[mid] = (
                 f'  <marker id="{mid}" viewBox="0 0 {fmt(mw)} {fmt(mh)}" '
                 f'markerWidth="{fmt(mw)}" markerHeight="{fmt(mh)}" '
@@ -365,6 +430,126 @@ class BattenDiagram:
 
         self.layers[layer].append(snippet)
         return out_bbox
+
+    def math_text(
+        self,
+        x: float,
+        y: float,
+        markup: str,
+        fs: float = 10.5,
+        color: str = "black",
+        anchor: str = "middle",
+        bold: bool = False,
+        italic_vars: bool = True,
+        valign: str = "center",
+        mask: bool = False,
+        mask_pad: Tuple[float, float] = (2.5, 1.2),
+        layer: str = "annotations",
+    ) -> Tuple[float, float, float, float]:
+        """Publication-grade native SVG 1.1 math text supporting _{sub}, ^{sup}, and italic math variables.
+        Example: d.math_text(cx, cy, 'y = Σ_{i=1..K} g_{i}(x) · E_{i}(x)')
+        Automatically keeps operators (min, max, softmax, Top, FFN, Attn, Σ) & digits upright while
+        italicizing standalone math variable letters (x, y, g, t, E, W, K, N, L, i, j, k, u, v)."""
+        col = resolve_color(color)
+        ff = self.base_font
+        upright_words = {
+            "min", "max", "argmin", "argmax", "softmax", "log", "exp", "sin", "cos",
+            "Top", "FFN", "Attn", "MHA", "MoE", "MLP", "RMSNorm", "Norm", "EP", "TP", "DP",
+            "Dev", "Opt", "Pop", "Push", "All", "idle", "deg", "exact", "of", "in", "for",
+            "sp", "r0", "r1", "r2", "PCB", "Cu", "OCS", "ICI", "HBM", "SRAM", "CAE",
+        }
+        tokens = re.split(r"(_\{[^}]+\}|\^\{[^}]+\})", str(markup))
+        plain = re.sub(r"[_^]\{([^}]+)\}", r"\1", str(markup))
+        tw = est_text_width(plain, fs=fs, bold=bold, serif=self.is_serif) * 0.94
+        th = fs * 1.08
+
+        if valign == "top":
+            y0 = y + fs * 0.78
+            by0 = y
+        elif valign == "bottom":
+            y0 = y - fs * 0.22
+            by0 = y - th
+        elif valign == "baseline":
+            y0 = y
+            by0 = y - fs * 0.78
+        else:
+            y0 = y + fs * 0.34
+            by0 = y - th / 2.0
+
+        if anchor == "middle":
+            bx0, bx1 = x - tw / 2.0, x + tw / 2.0
+        elif anchor == "end":
+            bx0, bx1 = x - tw, x
+        else:
+            bx0, bx1 = x, x + tw
+        by1 = by0 + th
+
+        attrs = [
+            f'font-family="{ff}"',
+            f'font-size="{fmt(fs)}"',
+            f'fill="{col}"',
+            f'text-anchor="{anchor}"',
+        ]
+        if bold:
+            attrs.append('font-weight="bold"')
+
+        def _format_run(run_str: str) -> str:
+            if not italic_vars or not run_str:
+                return xml_esc(run_str)
+            # Keep subfigure markers like '(a) ', '(b) ', '(c) ' upright, while italicizing math args like g(x)!
+            parts = re.split(r"((?:^|\s)\([a-f]\)(?=\s))", run_str)
+            out_parts = []
+            for seg in parts:
+                if not seg:
+                    continue
+                if re.fullmatch(r"(?:^|\s)\([a-f]\)", seg):
+                    out_parts.append(xml_esc(seg))
+                    continue
+                chunks = re.findall(r"[A-Za-z]+|[^A-Za-z]+", seg)
+                for ch in chunks:
+                    if ch.isalpha() and len(ch) == 1 and ch not in upright_words:
+                        out_parts.append(f'<tspan font-style="italic">{xml_esc(ch)}</tspan>')
+                    else:
+                        out_parts.append(xml_esc(ch))
+            return "".join(out_parts)
+
+        sub_fs = fmt(fs * 0.72)
+        sub_dy = fmt(fs * 0.23)
+        sup_dy = fmt(-fs * 0.34)
+        pieces: List[str] = []
+        pending_reset = 0.0
+        for tok in tokens:
+            if not tok:
+                continue
+            if tok.startswith("_{") and tok.endswith("}"):
+                inner = tok[2:-1]
+                dy_val = float(sub_dy) - pending_reset
+                pieces.append(f'<tspan font-size="{sub_fs}" dy="{fmt(dy_val)}">{_format_run(inner)}</tspan>')
+                pending_reset = float(sub_dy)
+            elif tok.startswith("^{") and tok.endswith("}"):
+                inner = tok[2:-1]
+                dy_val = float(sup_dy) - pending_reset
+                pieces.append(f'<tspan font-size="{sub_fs}" dy="{fmt(dy_val)}">{_format_run(inner)}</tspan>')
+                pending_reset = float(sup_dy)
+            else:
+                if abs(pending_reset) > 1e-4:
+                    pieces.append(f'<tspan dy="{fmt(-pending_reset)}">{_format_run(tok)}</tspan>')
+                    pending_reset = 0.0
+                else:
+                    pieces.append(_format_run(tok))
+
+        elems = []
+        if mask:
+            px, py = mask_pad
+            elems.append(
+                f'<rect x="{fmt(bx0 - px)}" y="{fmt(by0 - py)}" '
+                f'width="{fmt((bx1 - bx0) + 2 * px)}" height="{fmt((by1 - by0) + 2 * py)}" '
+                f'fill="#ffffff" stroke="none"/>'
+            )
+        elems.append(f'<text x="{fmt(x)}" y="{fmt(y0)}" {" ".join(attrs)}>{"".join(pieces)}</text>')
+        self.layers[layer].append("\n  ".join(elems))
+        self._track(bx0, by0, bx1, by1)
+        return (bx0, by0, bx1, by1)
 
     # -----------------------------------------------------------------------
     # Containers, Stage Bands & Dividers
@@ -494,7 +679,7 @@ class BattenDiagram:
         style: str = "neutral",
         rx: float = 0.0,
         dashed: bool = False,
-        sw: float = 1.0,
+        sw: float = 0.85,
         fs: float = 11.5,
         bold: bool = False,
         italic: bool = False,
@@ -544,7 +729,7 @@ class BattenDiagram:
         style: str = "neutral",
         rx: float = 0.0,
         dashed: bool = False,
-        sw: float = 1.0,
+        sw: float = 0.85,
         fs: float = 11.5,
         bold: bool = False,
         mono: bool = False,
@@ -1229,9 +1414,10 @@ class BattenDiagram:
         arrow_end: bool = True,
         arrow_start: bool = False,
         color: str = "black",
-        sw: float = 1.0,
+        sw: float = 0.90,
         dashed: bool = False,
         arrow_size: Optional[str] = None,
+        arrow_style: Optional[str] = None,
         label: Optional[str] = None,
         label_pos: Any = "mid",
         label_dx: float = 0.0,
@@ -1257,9 +1443,9 @@ class BattenDiagram:
         if dashed:
             attrs.append('stroke-dasharray="3.5,2.5"')
         if arrow_end:
-            attrs.append(f'marker-end="url(#{self._ensure_arrow(col, sz, start=False)})"')
+            attrs.append(f'marker-end="url(#{self._ensure_arrow(col, sz, start=False, arrow_style=arrow_style)})"')
         if arrow_start:
-            attrs.append(f'marker-start="url(#{self._ensure_arrow(col, sz, start=True)})"')
+            attrs.append(f'marker-start="url(#{self._ensure_arrow(col, sz, start=True, arrow_style=arrow_style)})"')
 
         clean_pts = [pts[0]]
         for pt in pts[1:]:
@@ -1326,6 +1512,308 @@ class BattenDiagram:
         col = resolve_color(color)
         self.layers["wires"].append(f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="{fmt(r)}" fill="{col}"/>')
         self._track(x - r, y - r, x + r, y + r)
+
+    # -----------------------------------------------------------------------
+    # V3 Sleek Routing: Handle Connectors, Smooth Inkscape S-Curves & Callout Arrows
+    # -----------------------------------------------------------------------
+    def scurve(
+        self,
+        p1: Tuple[float, float],
+        p2: Tuple[float, float],
+        orient: str = "h",          # "h" (horizontal tangents) or "v" (vertical tangents)
+        tension: float = 0.50,
+        arrow_end: bool = True,
+        arrow_start: bool = False,
+        color: str = "black",
+        sw: float = 0.90,
+        dashed: bool = False,
+        arrow_size: str = "sm",
+        arrow_style: Optional[str] = None,
+        label: Optional[str] = None,
+        label_pos: Optional[Tuple[float, float]] = None,
+        label_fs: float = 9.8,
+        label_color: Optional[str] = None,
+        mask_label: bool = False,
+        layer: str = "wires",
+    ) -> None:
+        """Smooth Inkscape cubic Bezier S-curve (authentic XLOOPS GPP->LLFU fan-out & T08 designer curve)."""
+        x1, y1 = p1
+        x2, y2 = p2
+        col = resolve_color(color)
+        if orient == "v":
+            dy = (y2 - y1) * tension
+            c1, c2 = (x1, y1 + dy), (x2, y2 - dy)
+        else:
+            dx = (x2 - x1) * tension
+            c1, c2 = (x1 + dx, y1), (x2 - dx, y2)
+        d_str = f"M {fmt(x1)},{fmt(y1)} C {fmt(c1[0])},{fmt(c1[1])} {fmt(c2[0])},{fmt(c2[1])} {fmt(x2)},{fmt(y2)}"
+        attrs = ['fill="none"', f'stroke="{col}"', f'stroke-width="{fmt(sw)}"']
+        if dashed:
+            attrs.append('stroke-dasharray="3.5,2.5"')
+        if arrow_end:
+            attrs.append(f'marker-end="url(#{self._ensure_arrow(col, arrow_size, start=False, arrow_style=arrow_style)})"')
+        if arrow_start:
+            attrs.append(f'marker-start="url(#{self._ensure_arrow(col, arrow_size, start=True, arrow_style=arrow_style)})"')
+        self.layers[layer].append(f'<path d="{d_str}" {" ".join(attrs)}/>')
+        self._track(min(x1, x2) - sw, min(y1, y2) - sw, max(x1, x2) + sw, max(y1, y2) + sw)
+        if label:
+            lx, ly = label_pos if label_pos else ((x1 + x2) / 2.0, (y1 + y2) / 2.0 - 6.0)
+            self.text(lx, ly, label, fs=label_fs, color=label_color or col, mask=mask_label, layer="annotations")
+
+    def connect(
+        self,
+        p1: Tuple[float, float],
+        p2: Tuple[float, float],
+        route: str = "auto",        # "auto", "direct", "hv", "vh", "hvh", "vhv", "scurve"
+        mid: Optional[float] = None,
+        orient: str = "h",
+        **kwargs: Any,
+    ) -> None:
+        """Handle-to-handle connector eliminating raw manual jog arithmetic."""
+        x1, y1 = p1
+        x2, y2 = p2
+        if route == "scurve":
+            self.scurve(p1, p2, orient=orient, **kwargs)
+            return
+        if route == "auto":
+            if abs(x1 - x2) < 1e-3 or abs(y1 - y2) < 1e-3:
+                pts = [p1, p2]
+            elif abs(x2 - x1) >= abs(y2 - y1):
+                mx = mid if mid is not None else (x1 + x2) / 2.0
+                pts = [p1, (mx, y1), (mx, y2), p2]
+            else:
+                my = mid if mid is not None else (y1 + y2) / 2.0
+                pts = [p1, (x1, my), (x2, my), p2]
+        elif route == "direct":
+            pts = [p1, p2]
+        elif route == "hv":
+            pts = [p1, (x2, y1), p2]
+        elif route == "vh":
+            pts = [p1, (x1, y2), p2]
+        elif route == "hvh":
+            mx = mid if mid is not None else (x1 + x2) / 2.0
+            pts = [p1, (mx, y1), (mx, y2), p2]
+        elif route == "vhv":
+            my = mid if mid is not None else (y1 + y2) / 2.0
+            pts = [p1, (x1, my), (x2, my), p2]
+        else:
+            pts = [p1, p2]
+        self.wire(pts, **kwargs)
+
+    def callout_arrow(
+        self,
+        src: Tuple[float, float],
+        dst: Tuple[float, float],
+        c1: Optional[Tuple[float, float]] = None,
+        c2: Optional[Tuple[float, float]] = None,
+        dot_r: float = 2.4,
+        color: str = "black",
+        sw: float = 1.35,
+        arrow_size: str = "md",
+        layer: str = "annotations",
+    ) -> None:
+        """Authentic UE-CGRA Fig. 6 organic curved zoom/section callout arrow:
+        starts with a crisp filled origin dot ● and sweeps with a sleek cubic Bezier + feathered dart."""
+        x1, y1 = src
+        x2, y2 = dst
+        col = resolve_color(color)
+        dx, dy = x2 - x1, y2 - y1
+        if c1 is None:
+            c1 = (x1 + dx * 0.45, y1 + dy * 0.08)
+        if c2 is None:
+            c2 = (x1 + dx * 0.55, y2 - dy * 0.08)
+        d_str = f"M {fmt(x1)},{fmt(y1)} C {fmt(c1[0])},{fmt(c1[1])} {fmt(c2[0])},{fmt(c2[1])} {fmt(x2)},{fmt(y2)}"
+        mid = self._ensure_arrow(col, arrow_size, start=False, arrow_style="dart")
+        parts = []
+        if dot_r > 0:
+            parts.append(f'<circle cx="{fmt(x1)}" cy="{fmt(y1)}" r="{fmt(dot_r)}" fill="{col}"/>')
+        parts.append(
+            f'<path d="{d_str}" fill="none" stroke="{col}" stroke-width="{fmt(sw)}" marker-end="url(#{mid})"/>'
+        )
+        self.layers[layer].append("\n  ".join(parts))
+        self._track(min(x1, x2, c1[0], c2[0]) - dot_r, min(y1, y2, c1[1], c2[1]) - dot_r,
+                    max(x1, x2, c1[0], c2[0]) + dot_r, max(y1, y2, c1[1], c2[1]) + dot_r)
+
+    # -----------------------------------------------------------------------
+    # V3 Batten Micro-Glyph Kit (Visual Structure Inside Modules!)
+    # -----------------------------------------------------------------------
+    def micro_alu(
+        self,
+        x: float,
+        y: float,
+        w: float = 18.0,
+        h: float = 14.0,
+        facing: str = "down",
+        fill: str = "gray_light",
+        stroke: str = "black",
+        sw: float = 0.75,
+        layer: str = "blocks",
+    ) -> Node:
+        """Tiny sleek ALU chevron icon tucked inside core/compute blocks (HammerBlade Fig. 2 style)."""
+        fc, sc = resolve_color(fill), resolve_color(stroke)
+        taper = w * 0.22
+        nw = w * 0.16
+        nd = h * 0.36
+        cx = x + w / 2.0
+        if facing == "down":
+            pts = [(x, y), (cx - nw, y), (cx, y + nd), (cx + nw, y), (x + w, y),
+                   (x + w - taper, y + h), (x + taper, y + h)]
+        else:
+            pts = [(x + taper, y), (x + w - taper, y), (x + w, y + h),
+                   (cx + nw, y + h), (cx, y + h - nd), (cx - nw, y + h), (x, y + h)]
+        pstr = " ".join(f"{fmt(px)},{fmt(py)}" for px, py in pts)
+        self.layers[layer].append(
+            f'<polygon points="{pstr}" fill="{fc}" stroke="{sc}" stroke-width="{fmt(sw)}" stroke-linejoin="miter"/>'
+        )
+        self._track(x, y, x + w, y + h)
+        return Node(x, y, w, h)
+
+    def micro_regfile(
+        self,
+        x: float,
+        y: float,
+        w: float = 16.0,
+        h: float = 14.0,
+        rows: int = 4,
+        fill: str = "gray_light",
+        stroke: str = "black",
+        sw: float = 0.7,
+        layer: str = "blocks",
+    ) -> Node:
+        """Tiny hatched regfile/memory icon tucked inside cores (HammerBlade Fig. 2 style)."""
+        fc, sc = resolve_color(fill), resolve_color(stroke)
+        parts = [f'<rect x="{fmt(x)}" y="{fmt(y)}" width="{fmt(w)}" height="{fmt(h)}" fill="{fc}" stroke="{sc}" stroke-width="{fmt(sw)}"/>']
+        for i in range(1, rows):
+            ry = y + h * i / rows
+            parts.append(
+                f'<line x1="{fmt(x + 1)}" y1="{fmt(ry)}" x2="{fmt(x + w - 1)}" y2="{fmt(ry)}" '
+                f'stroke="#666666" stroke-width="{fmt(sw * 0.75)}" stroke-dasharray="1.8,1.2"/>'
+            )
+        self.layers[layer].append('<g data-kind="micro-rf">\n    ' + "\n    ".join(parts) + "\n  </g>")
+        self._track(x, y, x + w, y + h)
+        return Node(x, y, w, h)
+
+    def micro_grid(
+        self,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        rows: int = 4,
+        cols: int = 4,
+        cell_fill: str = "white",
+        stroke: str = "black",
+        highlight_cells: Optional[Dict[Tuple[int, int], str]] = None,
+        cell_labels: Optional[Dict[Tuple[int, int], str]] = None,
+        fs: float = 8.0,
+        sw: float = 0.65,
+        layer: str = "blocks",
+    ) -> Node:
+        """Compact tile/PE/matrix miniature grid (UE-CGRA embedded 4x4 PEs, tensor/weight matrices)."""
+        hl = highlight_cells or {}
+        lbls = cell_labels or {}
+        cw, ch = w / max(1, cols), h / max(1, rows)
+        sc = resolve_color(stroke)
+        parts = []
+        for r in range(rows):
+            for c in range(cols):
+                cx0, cy0 = x + c * cw, y + r * ch
+                fc = resolve_color(hl.get((r, c), cell_fill))
+                parts.append(
+                    f'<rect x="{fmt(cx0)}" y="{fmt(cy0)}" width="{fmt(cw)}" height="{fmt(ch)}" '
+                    f'fill="{fc}" stroke="{sc}" stroke-width="{fmt(sw)}"/>'
+                )
+        self.layers[layer].append('<g data-kind="micro-grid">\n    ' + "\n    ".join(parts) + "\n  </g>")
+        for (r, c), txt in lbls.items():
+            self.text(x + (c + 0.5) * cw, y + (r + 0.5) * ch, txt, fs=fs, color="black", layer=layer)
+        self._track(x, y, x + w, y + h)
+        return Node(x, y, w, h)
+
+    def micro_tokens(
+        self,
+        x: float,
+        y: float,
+        n: int = 4,
+        cell_w: float = 11.0,
+        cell_h: float = 11.0,
+        orient: str = "h",
+        highlights: Optional[Dict[int, str]] = None,
+        labels: Optional[Sequence[str]] = None,
+        stroke: str = "black",
+        fs: float = 8.5,
+        sw: float = 0.75,
+        layer: str = "blocks",
+    ) -> Node:
+        """Crisp token/vector strip encoding ML tokens, slots, or bitfields visually."""
+        hl = highlights or {}
+        sc = resolve_color(stroke)
+        parts = []
+        for i in range(n):
+            cx0 = x + (i * cell_w if orient == "h" else 0.0)
+            cy0 = y + (0.0 if orient == "h" else i * cell_h)
+            fc = resolve_color(hl.get(i, "white"))
+            parts.append(
+                f'<rect x="{fmt(cx0)}" y="{fmt(cy0)}" width="{fmt(cell_w)}" height="{fmt(cell_h)}" '
+                f'fill="{fc}" stroke="{sc}" stroke-width="{fmt(sw)}"/>'
+            )
+        self.layers[layer].append('<g data-kind="micro-tokens">\n    ' + "\n    ".join(parts) + "\n  </g>")
+        if labels:
+            for i, lb in enumerate(labels[:n]):
+                if not lb:
+                    continue
+                cx = x + (i + 0.5) * cell_w if orient == "h" else x + cell_w / 2.0
+                cy = y + cell_h / 2.0 if orient == "h" else y + (i + 0.5) * cell_h
+                self.math_text(cx, cy, lb, fs=fs, color="black", layer=layer)
+        tw = n * cell_w if orient == "h" else cell_w
+        th = cell_h if orient == "h" else n * cell_h
+        self._track(x, y, x + tw, y + th)
+        return Node(x, y, tw, th)
+
+    def metric_table(
+        self,
+        x: float,
+        y: float,
+        headers: Sequence[str],
+        rows: Sequence[Sequence[str]],
+        col_widths: Sequence[float],
+        row_h: float = 17.0,
+        highlight_cells: Optional[Dict[Tuple[int, int], str]] = None,
+        fs: float = 9.8,
+        sw: float = 0.75,
+        layer: str = "blocks",
+    ) -> Node:
+        """Crisp booktabs-inspired hairline academic comparison table (clean black rules, restrained shading)."""
+        hl = highlight_cells or {}
+        total_w = sum(col_widths)
+        total_h = (1 + len(rows)) * row_h
+        all_rows = [list(headers)] + [list(r) for r in rows]
+        parts = []
+        for r_idx, row in enumerate(all_rows):
+            ry = y + r_idx * row_h
+            cx = x
+            for c_idx, val in enumerate(row):
+                cw = col_widths[c_idx]
+                default_fill = "gray_bg" if r_idx == 0 else "white"
+                fc = resolve_color(hl.get((r_idx, c_idx), default_fill))
+                parts.append(
+                    f'<rect x="{fmt(cx)}" y="{fmt(ry)}" width="{fmt(cw)}" height="{fmt(row_h)}" '
+                    f'fill="{fc}" stroke="#b3b3b3" stroke-width="0.5"/>'
+                )
+                cx += cw
+        # Crisp booktabs outer & header black rules
+        parts.append(f'<line x1="{fmt(x)}" y1="{fmt(y)}" x2="{fmt(x + total_w)}" y2="{fmt(y)}" stroke="#000000" stroke-width="{fmt(sw * 1.4)}"/>')
+        parts.append(f'<line x1="{fmt(x)}" y1="{fmt(y + row_h)}" x2="{fmt(x + total_w)}" y2="{fmt(y + row_h)}" stroke="#000000" stroke-width="{fmt(sw * 1.1)}"/>')
+        parts.append(f'<line x1="{fmt(x)}" y1="{fmt(y + total_h)}" x2="{fmt(x + total_w)}" y2="{fmt(y + total_h)}" stroke="#000000" stroke-width="{fmt(sw * 1.4)}"/>')
+        self.layers[layer].append('<g data-kind="table">\n    ' + "\n    ".join(parts) + "\n  </g>")
+        for r_idx, row in enumerate(all_rows):
+            ry = y + (r_idx + 0.5) * row_h
+            cx = x
+            for c_idx, val in enumerate(row):
+                cw = col_widths[c_idx]
+                self.text(cx + cw / 2.0, ry, str(val), fs=fs, bold=(r_idx == 0), color="black", layer=layer)
+                cx += cw
+        self._track(x, y, x + total_w, y + total_h)
+        return Node(x, y, total_w, total_h)
 
     def val_rdy(
         self,

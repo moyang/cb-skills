@@ -7,6 +7,7 @@
  *
  * Usage:
  *   node render_svg.mjs <input.svg> [output.png] [--scale 2] [--width N] [--bg #ffffff] [--metrics]
+ *                       [--crop x0,y0,x1,y1] [--thumb thumb.png] [--pdf out.pdf]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,16 +17,27 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 
 function parseArgs(argv) {
-  const args = { input: null, output: null, scale: 2, width: null, bg: '#ffffff', metrics: false };
+  const args = {
+    input: null, output: null, scale: 2, width: null, bg: '#ffffff',
+    metrics: false, crop: null, thumb: null, pdf: null,
+  };
   const pos = [];
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--scale' && argv[i + 1]) { args.scale = parseFloat(argv[++i]); }
     else if (a === '--width' && argv[i + 1]) { args.width = parseInt(argv[++i], 10); }
     else if (a === '--bg' && argv[i + 1]) { args.bg = argv[++i]; }
+    else if (a === '--crop' && argv[i + 1]) {
+      const parts = argv[++i].split(',').map((s) => parseFloat(s.trim()));
+      if (parts.length === 4 && parts.every((n) => Number.isFinite(n))) {
+        args.crop = parts;
+      }
+    }
+    else if (a === '--thumb' && argv[i + 1]) { args.thumb = argv[++i]; }
+    else if (a === '--pdf' && argv[i + 1]) { args.pdf = argv[++i]; }
     else if (a === '--metrics') { args.metrics = true; }
     else if (a === '-h' || a === '--help') {
-      console.log('Usage: node render_svg.mjs <input.svg> [output.png] [--scale 2] [--width N] [--bg #ffffff] [--metrics]');
+      console.log('Usage: node render_svg.mjs <input.svg> [output.png] [--scale 2] [--width N] [--bg #ffffff] [--metrics] [--crop x0,y0,x1,y1] [--thumb thumb.png] [--pdf out.pdf]');
       process.exit(0);
     } else {
       pos.push(a);
@@ -34,6 +46,28 @@ function parseArgs(argv) {
   args.input = pos[0];
   args.output = pos[1] || (args.input ? args.input.replace(/\.svg$/i, '.png') : null);
   return args;
+}
+
+function applyCropViewBox(svgStr, crop) {
+  if (!crop) return svgStr;
+  const [x0, y0, x1, y1] = crop;
+  const cw = Math.max(1, x1 - x0);
+  const ch = Math.max(1, y1 - y0);
+  return svgStr.replace(/<svg\b([^>]*)>/i, (full, attrs) => {
+    let next = attrs;
+    if (/viewBox\s*=/i.test(next)) {
+      next = next.replace(/viewBox\s*=\s*"[^"]*"/i, `viewBox="${x0} ${y0} ${cw} ${ch}"`);
+    } else {
+      next += ` viewBox="${x0} ${y0} ${cw} ${ch}"`;
+    }
+    if (/\bwidth\s*=/i.test(next)) {
+      next = next.replace(/\bwidth\s*=\s*"[^"]*"/i, `width="${cw}"`);
+    }
+    if (/\bheight\s*=/i.test(next)) {
+      next = next.replace(/\bheight\s*=\s*"[^"]*"/i, `height="${ch}"`);
+    }
+    return `<svg${next}>`;
+  });
 }
 
 function findCrispFontFiles() {
@@ -243,20 +277,23 @@ function renderWithResvg(svgStr, args) {
     ? { mode: 'width', value: args.width }
     : { mode: 'zoom', value: args.scale };
 
+  const fontOpts = {
+    fontFiles,
+    loadSystemFonts: true,
+    defaultFontFamily: process.platform === 'win32' ? 'Times New Roman' : 'Liberation Serif',
+    serifFamily: process.platform === 'win32' ? 'Times New Roman' : 'Liberation Serif',
+    sansSerifFamily: process.platform === 'win32' ? 'Arial' : 'Liberation Sans',
+    monospaceFamily: process.platform === 'win32' ? 'Consolas' : 'DejaVu Sans Mono',
+  };
+
+  const renderSvg = args.crop ? applyCropViewBox(svgStr, args.crop) : svgStr;
   const opts = {
     background: args.bg === 'transparent' ? undefined : args.bg,
     fitTo,
-    font: {
-      fontFiles,
-      loadSystemFonts: true,
-      defaultFontFamily: process.platform === 'win32' ? 'Times New Roman' : 'Liberation Serif',
-      serifFamily: process.platform === 'win32' ? 'Times New Roman' : 'Liberation Serif',
-      sansSerifFamily: process.platform === 'win32' ? 'Arial' : 'Liberation Sans',
-      monospaceFamily: process.platform === 'win32' ? 'Consolas' : 'DejaVu Sans Mono',
-    },
+    font: fontOpts,
   };
 
-  const resvg = new Resvg(svgStr, opts);
+  const resvg = new Resvg(renderSvg, opts);
   const rendered = resvg.render();
   const pngBuf = rendered.asPng();
   fs.mkdirSync(path.dirname(path.resolve(args.output)), { recursive: true });
@@ -270,8 +307,40 @@ function renderWithResvg(svgStr, args) {
     height: rendered.height,
     bytes: pngBuf.length,
   };
+  if (args.crop) {
+    result.crop = args.crop;
+  }
   if (args.metrics) {
     result.metrics = computePixelMetrics(rendered.pixels, rendered.width, rendered.height);
+  }
+  if (args.thumb) {
+    // True 1x print-scale thumbnail (<= 560px wide) for cold-read legibility audit
+    const thumbResvg = new Resvg(svgStr, {
+      background: args.bg === 'transparent' ? undefined : args.bg,
+      fitTo: { mode: 'zoom', value: 1.0 },
+      font: fontOpts,
+    });
+    const thumbRendered = thumbResvg.render();
+    fs.mkdirSync(path.dirname(path.resolve(args.thumb)), { recursive: true });
+    fs.writeFileSync(args.thumb, thumbRendered.asPng());
+    result.thumb = {
+      output: path.resolve(args.thumb),
+      width: thumbRendered.width,
+      height: thumbRendered.height,
+    };
+  }
+  if (args.pdf) {
+    try {
+      execFileSync('inkscape', [
+        path.resolve(args.input),
+        '--export-type=pdf',
+        `--export-filename=${path.resolve(args.pdf)}`,
+      ], { stdio: 'pipe' });
+      result.pdf = path.resolve(args.pdf);
+    } catch (_) {
+      result.pdf = null;
+      result.pdf_note = 'Inkscape CLI not found; skipped vector PDF export.';
+    }
   }
   return result;
 }

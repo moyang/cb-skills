@@ -1,90 +1,77 @@
-# Prof. Christopher Batten's 10 Diagram Principles & Anti-Patterns (V2 — Academic Paper & Course Calibrated)
+# Prof. Christopher Batten's 10 Diagram Principles & Anti-Patterns (V3 — Sleek Academic Paper Edition)
 
 Empirically distilled from **125 authentic Inkscape SVGs** (Cornell ECE 4750/5745/6745, PyMTL, BRG), **12 published academic papers** (MICRO'14 XLOOPS & PyMTL, IEEE Micro'18 Celerity & '20 PyMTL3, HPCA'21 UE-CGRA & CAPE, MICRO'22 big.VLITTLE, ASPLOS'23 HammerBlade, HPCA'23 EVE, ISCA'24 HammerBlade, MICRO'25 GSI APU & SMX), and [cbatten.gpl](../resources/cbatten.gpl).
 
 ## The 10 Core Principles
 
-1. **Academic-Paper Information Density (No Hollow Boxes, No Empty Corridors)**
-   Published Batten figures (XLOOPS, big.VLITTLE, PyMTL3, UE-CGRA, HammerBlade) achieve **7.5%–16.3% dark structural ink**, **64%–99% structural tile occupancy**, and **0.2%–5.2% structural dead zone**. Every square centimeter carries real architectural substance—signal names, bit widths, port names, SRAM capacities (`24 × 32b 2r2w`, `128×`, `16 KB`), pass lists, concrete protocols.
-   - **Zero hollow leaf boxes**: Leaf boxes MUST tightly hug their labels (`pad_x = 5–12 px`, `pad_y = 3–8 px`; 1-line slim bars like `Front End`, `Issue`, `Back End`, `Funnel/Router`, `L1 I$ 16 KB` are **`18–26 px` tall**!). Never draw a `220×120 px` box around one tiny word unless it is a container enclosing sub-blocks or routing dense internal ports.
-   - **Tight inter-block gaps**: Sibling blocks sit **`8–24 px`** apart (expanding to `30–46 px` ONLY where multi-wire bundles, Val/Rdy lassos, or dense buses physically require the room).
-   - **Never mask empty space with giant pastel fills or unsolicited filler legend boxes**: Stage-1 measures *structural ink* (`lum < 185`, dark strokes & glyphs ONLY), so bloated pastel boxes still fail!
+1. **White-First Color Restraint (Color as Scalpel, Not Wallpaper)**
+   Authentic Prof. Batten figures look effortlessly sleek because **60%–90% of all shapes are pure `#ffffff` white (or 1–2 light neutral grays)** with crisp black borders.
+   - **Pure Monochrome / Grayscale Baseline**: Software frameworks (`PyMTL3` Fig. 1b), Val/Rdy SoC diagrams (`tut09-proc-xcel`), and delta-shaded microarchitectures (`big.VLITTLE` Fig. 1: white baseline cores + `#e6e6e6`/`#d9d9d9` added vector units) use **zero chromatic fill** and look ultra-clean!
+   - **Focused 1–2 Hue Accents (3 Max)**: When using `cbatten.gpl`, keep baseline blocks pure white (`style="paper"`) or light gray (`style="paper_gray"`) and ration color to **1–2 focal concepts** (e.g., `paper_blue` + `paper_yellow` for two system tiers, or neutral white + `paper_red` *exclusively* to spotlight the paper's proposed hardware delta or active path). **NEVER paint 4–5 rainbow pastel families across one figure!**
+   - **Prefer Hairline Black Borders on Soft Tints**: In `T08-full-flow`, `UE-CGRA`, and `HammerBlade`, even pale blue/yellow/green blocks use **crisp thin `#000000` hairlines** (`paper_blue`, `paper_yellow`, `paper_green`, `paper_orange`) rather than thick muddy brown/teal borders. Reserve dark chromatic borders (`Red D` `#800000`) strictly for focal `paper_red` highlights or dedicated RTL datapath registers (`reg`/`sram`).
 
-2. **True-to-Print Canvas Budgets & Tight Framing**
-   - **Single-column IEEE/ACM paper or vertical toolflow (`~3.3–3.5 in`)**: **`340–460 px` wide**.
-   - **Double-column IEEE/ACM paper or complex datapath (`~6.5–7.0 in`)**: **`580–760 px` wide**.
-   - **Compact SoC / Val-Rdy / block diagram**: **`460–600 px` wide**.
-   - **16:9 Slide figure**: **`640–800 px` wide**.
-   - **Outer margins**: **`1.5%–3.5%`** of canvas (`auto_fit=True, pad=8..10`; `bbox_area_ratio ≥ 0.85`; authentic Batten median is **90%**).
-   - **Never inflate the canvas to `850–1000+ px` with tiny `8–9 px` text!** Compact canvases make `10.5–13 px` labels read bold, crisp, and authoritative at IEEE print scale.
+   | Role | Style Key | Fill | Stroke | Authentic Paper & Course Usage |
+   | :--- | :--- | :--- | :--- | :--- |
+   | **Primary Baseline** | `paper` / `neutral` | `#ffffff` | `#000000` | **Default for 60–80% of all blocks**, combinational logic, baseline cores, artifacts |
+   | **Secondary / Shaded** | `paper_gray` / `paper_gray_dark` | `#f2f2f2` / `#d9d9d9` | `#000000` | Secondary tiers, added hardware vs. white baseline (`big.VLITTLE`), inactive/idle blocks |
+   | **Focal Delta / Critical** | `paper_red` / `highlight` | `Red A` `#fed9d9` | `Red D` `#800000` | **Primary emphasis**: proposed hardware additions (`XLOOPS` CIB/LSQ), active token/path (`Red C` `#c51717` wires) |
+   | **Tier / Control / Rail** | `paper_blue` / `control` | `Blue A` `#e8f6ff` | `#000000` / `Blue D` | Control plane, library rail, compute tiles (`UE-CGRA` PEs), second active path (`ctrl_blue` `#1b75bc`) |
+   | **Tool / Transform** | `paper_yellow` / `tool` | `Yellow A` `#fffbd7` | `#000000` / `Yellow D` | Toolflow steps (`rx=4–5`, dashed=verification), SRAM blocks (`UE-CGRA`) |
+   | **State / Memory** | `paper_green` / `sram` / `reg` | `Green A/B` | `#000000` / `Green D` | SRAM/L1/L2 memory arrays, pipeline registers/FIFOs in RTL datapaths |
+   | **Interface / I/O** | `paper_orange` / `interface` | `Orange A` `#ffedd7` | `#000000` / `Orange D` | Bitstruct pack/unpack rails, spotlighted interface/DUT |
 
-3. **Authentic Typography: `Times New Roman` or `Helvetica` + Print-Scale Ratio**
-   Prof. Batten's diagrams use two crisp canonical typefaces—NEVER spindly condensed fallbacks or trendy web fonts:
-   - **`font_mode="times"` (`'Times New Roman', Times, serif`) — Default for academic papers, microarchitecture, compiler/framework pipelines, and formal toolflows** (used in XLOOPS, big.VLITTLE, PyMTL/PyMTL3, UE-CGRA, HammerBlade ASPLOS'23, EVE).
-   - **`font_mode="helvetica"` (`Helvetica, 'Helvetica Neue', Arial, sans-serif`) — Default for clean modern systems/SoCs, Val/Rdy block diagrams, course handouts, and slides** (used in `tut09-proc-xcel`, Celerity, GSI APU, SMX, HammerBlade ISCA'24).
-   - **`mono` (`Consolas, 'Courier New', monospace`)** — Reserved for inline code/CLI/bitfield literals only.
-   - **Print-scale font ratio (CRITICAL!)**:
-     - Single-col / portrait (`W ≤ 520 px`): box labels **`11–13 px`**, headers **`12–14 px`**, port/wire labels **`9.5–11 px`** → **`med_fs / W ≥ 2.1%`** (`~6–8 pt` when printed at `3.5"`!).
-     - Double-col / wide (`W > 520 px`): box labels **`11–13 px`**, headers **`12–14 px`**, port/wire labels **`9.5–11 px`** → **`med_fs / W ≥ 1.40%`** (`~7–9 pt` when printed at `7.0"`!).
-     - Absolute floor: **≥ 8.0 px** (hard error `< 7.5 px`). Never shrink fonts to squeeze a bad layout—compact empty corridors instead!
+2. **Typographic Lightness: Regular-Weight Black `Times New Roman` or `Helvetica`**
+   - **`font_mode="times"` (`Times New Roman`)**: Default for academic papers, microarchitecture, algorithms, ML mechanisms, and formal toolflows.
+   - **`font_mode="helvetica"` (`Helvetica / Arial`)**: Default for modern systems/SoCs, Val/Rdy block diagrams, course handouts, and slides.
+   - **Regular weight by default (`bold=False`)**: In Prof. Batten's real papers (`XLOOPS`, `big.VLITTLE`, `PyMTL3`, `UE-CGRA`), **75%–95% of all text is regular-weight pure `#000000` black** — including leaf box labels (`Front End`, `Issue`, `SLFU`, `L1 I$ 16 KB`), equations, annotations, and `(a)`/`(b)`/`(c)` captions! Reserve `bold=True` strictly for top-level structural headers (`Lane 0`, `GPP`, `Analysis Passes`). Over-bolding (`>40%` bold) makes figures look cramped and amateurish!
+   - **Crisp black ink on text**: Keep `≥ 80%` of text pure `#000000` black; use colored text only on tiny direct wire-label tags matching a colored signal wire (`Red C` or `ctrl_blue`).
+   - **Print-scale font ratio**: Single-col (`W ≤ 520 px`): `med_fs / W ≥ 2.1%` (`10.5–12.5 px`); double-col (`W > 520 px`): `med_fs / W ≥ 1.40%` (`10.5–12.5 px`). Never shrink below `8.0 px` (error `< 7.5 px`).
+   - **Publication Math**: Use `d.math_text(...)` for italicized single-letter variables (`x`, `y`, `g`, `E`), upright operators/digits (`min`, `softmax`, `Top-2`, `Σ`), and properly positioned `_{sub}` / `^{sup}`.
 
-4. **Restrained, Purposeful `cbatten.gpl` Semantic Coloring**
-   Published Batten papers practice **disciplined color restraint**—never painting every single box a different loud rainbow pastel!
-   - **Monochrome / Grayscale baseline**: For pure software frameworks (`PyMTL3` Fig. 1b), monochrome Val/Rdy block diagrams (`tut09-proc-xcel`), or delta-shaded microarchitectures (`big.VLITTLE` Fig. 1: white baseline scalar cores + `#d9d9d9`/`#e6e6e6` shaded vector additions), crisp black-and-white + grayscale is 100% authentic and ultra-legible!
-   - **Focused `cbatten.gpl` semantic accents**: When color encodes hardware/system roles, apply **1–3 purposeful `cbatten.gpl` families** strictly pairing **Tier A/B fill + Tier D stroke from the SAME hue family** (with crisp black text):
+3. **Hairline Stroke Hierarchy & Sharp Architectural Geometry**
+   - **`1.3–1.6 px`**: Outer chip/system enclosures, focal zoomed tiles (`PE(1,2)`), or bold highlight/delta paths (`Red C` / organic callout arrows).
+   - **`0.8–0.95 px` (DEFAULT)**: Internal module rectangles, ALUs, muxes, and standard data wires — razor-crisp hairline look matching `UE-CGRA` and `big.VLITTLE`!
+   - **`0.65–0.80 px`**: Sub-module ticks, micro-glyph internals, dashed Val/Rdy lassos, subtle table inner rules.
+   - **Sharp `rx="0"` by default**: Almost all hardware, memory, matrix, and architectural boxes have sharp `90°` corners. Reserve `rx="4–5"` rounding strictly for software tools/processes (`T08` toolflow) or DSL input blocks (`PyMTL3`) — never generic rounded UI cards everywhere!
 
-   | Role | Fill | Stroke | Authentic Paper & Course Usage |
-   | :--- | :--- | :--- | :--- |
-   | **Neutral / Baseline** (`neutral`) | `#ffffff` | `#000000` | Combinational logic (ALUs, muxes), baseline cores, artifacts, primary data wires |
-   | **Shaded Delta / Secondary** (`gray` / `gray_tint`) | `#e6e6e6` / `#d9d9d9` | `#000000` | Added/vectorized units vs. white baseline (big.VLITTLE Fig. 1), secondary blocks |
-   | **State / Registers** (`reg`) | `Green B` `#ccf59f` | `Green D` `#2b5400` | Registers, pipeline regs, FIFOs/queues |
-   | **Memory / Storage** (`sram`) | `Green A` `#ecffd7` | `Green D` `#2b5400` | SRAM/cache arrays, regfiles, L1/L2 caches (XLOOPS, ECE 4750) |
-   | **Control / Infra** (`control`) | `Blue A` `#e8f6ff` | `Blue D` `#004455` | Control plane, LMU/lanes/crossbar containers (XLOOPS), Standard-Cell Library rail |
-   | **Control Wires** (`ctrl_blue`) | — | `#1b75bc` | Control/select/enable/status wires & labels in RTL datapaths |
-   | **Tools / Compute** (`tool`) | `Yellow A` `#fffbd7` | `Yellow D` `#544300` | Toolflow steps (`rx=5`, solid=synthesis/P&R, dashed=verification/sim) — avoid loud `Yellow B` unless specifically spotlighted! |
-   | **Interfaces / I/O** (`interface`) | `Orange A` `#ffedd7` | `Orange D` `#9e5500` | Vertical bitstruct pack/unpack bars, external I/O, spotlighted DUT |
-   | **Paper Delta / Highlight** (`highlight`) | `Red A` `#fed9d9` | `Red D` `#800000` | Proposed hardware additions (`CIB 8×`, `LSQ 16×` in XLOOPS), hazards, critical paths (`Red C` `#c51717` arrows) |
+4. **Sleek Inkscape Arrowheads, Smooth S-Curves & Organic Callout Pointers**
+   - **Feathered Inkscape Dart Arrowheads (`arrow_style="dart"`, V3 default)**: Concave-notched, narrow tapered darts (`Arrow1Mend` geometry) look dramatically sleeker than chunky flat-backed triangles.
+   - **Orthogonal-first routing**: Keep structural data/control buses strictly `0°`/`90°` with uniform parallel track spacing and solid junction dots (`r=1.8–2.0 px`) *only* at electrical joins.
+   - **Intentional Smooth Curves Where Batten Uses Them**:
+     - `d.scurve(...)`: Smooth cubic Bézier S-curves for tight parallel bundle fan-outs (as in `XLOOPS` `GPP → LLFU` and `T08` designer fan-out).
+     - `d.callout_arrow(...)`: Organic `●───➤` curved callout arrows anchored with a filled dot inside a zoomed sub-block or pointing to section callouts (as in `UE-CGRA` Fig. 6!).
 
-5. **Crisp Paper-Grade Stroke Hierarchy (Thin, Not Cartoony)**
-   Published Batten figures look sharp because their line weights are refined and disciplined:
-   - **`1.3–1.6 px`**: Outer chip/system frames or bold highlight/delta paths (`Red C` proposed interconnects).
-   - **`0.95–1.1 px`**: Standard module borders, ALUs, muxes, and primary data wires.
-   - **`0.8–0.95 px`**: Internal sub-blocks, control wires, array ticks, mini queues, and zoom callout lines.
-   - **`0.7–0.85 px`**: Gray dashed stage dividers, Val/Rdy oval lassos, and dashed leader lines.
-   - **Shape encodes role**: Sharp `rx="0"` rectangles for hardware modules, storage, and pass cards; subtle `rx="4–6"` rounded rectangles *specifically* for tools/processes/DSL stages; dashed borders for verification steps or logical scopes.
+5. **Visual Encoding & Micro-Glyphs Over Text Walls (Isomorphism Test)**
+   Shape should reveal structure even if text were blurred:
+   - Embed crisp vector micro-glyphs inside blocks instead of prose paragraphs: `d.micro_alu` + `d.micro_regfile` inside compute cores (`HammerBlade` Fig. 2), `d.micro_grid` for PE arrays/weight matrices (`UE-CGRA`), `d.micro_tokens` for ML token/slot strips, plus `d.mux`/`d.vertical_mux`, `d.alu`/`d.vertical_alu`, `d.register`, `d.array_box`, `d.mini_queue`, `d.stacked_box`, `d.val_rdy`, `d.compact_list_box`, and `d.metric_table`.
 
-6. **Grid-Snapped Rectilinear Precision**
-   - Align sibling module edges, baselines, and parallel wire tracks cleanly on a **5 px / 10 px grid** (2.5 px fine step allowed for dense single-col microarchitecture).
-   - **Orthogonal-first routing**: Keep wires strictly horizontal/vertical (`0°`/`90°`). Reserve diagonals strictly for mux/ALU trapezoids, zoom-callout lines, or direct fan-in arrows (as in `PyMTL3` Fig. 1b).
-   - Place solid junction dots (`r ≈ 2.0 px`) *only* where wires electrically join (never on crossings).
+6. **Academic-Paper Density WITH Calm Breathing Rhythm (No Bloated Boxes, No Over-Stuffing)**
+   - **Zero hollow leaf boxes**: Leaf boxes hug their text (`d.auto_box(pad_x=6..10, pad_y=4..6)`; slim bars `h=18–26 px`).
+   - **Calm structured negative space**: Compact sibling gaps (`8–22 px`, `28–42 px` where multi-wire bundles live) with clear visual separation between panels — **never** stuff extra badges, mini-legends, or thick divider frames just to pump `structInk`! Target `structInk = 6.5%–14%`, `structDz ≤ 10%`, `bbox ≥ 85%`.
 
-7. **Domain-True Iconography (Isomorphism Test)**
-   Shape should carry meaning even if text were hidden:
-   - Horizontal & vertical mux trapezoids (`d.mux`, `d.vertical_mux`), horizontal & vertical notched ALUs (`d.alu`, `d.vertical_alu`), clock-triangled registers (`d.register`), entry-ticked RF/buffer arrays (`d.array_box`), open/closed segmented mini-queues (`d.mini_queue`), 3D offset stacks (`d.stacked_box`, `d.sram(..., stack=2)`), orange bitstruct rails (`d.bitstruct_bar`), compact 3-arrow Val/Rdy bundles + dashed oval lassos (`d.val_rdy`), dense inline-arrow list cards (`d.compact_list_box`), and multi-zoom projection callouts (`d.zoom_callout`).
+7. **True-to-Print Canvas Budgets & Tight Framing**
+   - Single-column / vertical toolflow: **`340–460 px`**; compact SoC: **`480–580 px`**; double-column / 3-panel paper figure: **`580–760 px`**.
+   - Outer padding **`pad=8`** (`1.5%–3.5%` margins, `auto_fit=True`).
 
-8. **Unambiguous Directional Flow & Multi-Panel Cohesion**
-   - Left-to-right for datapaths, pipelines, and frameworks; top-to-bottom for toolflows, vertical lanes (XLOOPS), and memory hierarchies (big.VLITTLE).
-   - Route feedback/bypass/coherence paths along dedicated thin horizontal/vertical bus tracks (`10–18 px` pitch) so arrows never slice across boxes.
-   - Align `(a)` and `(b)` panels cleanly along shared top/bottom baselines with `12–18 px` gutters and centered `(a) ...` / `(b) ...` captions.
+8. **Subtraction Discipline & Minimal Prose (No Default Title Block)**
+   - **Subtraction Rule**: Before drawing, delete every box, border, divider line, badge, and word that is not essential to the core mechanism.
+   - **No default title/subtitle banner**: Unless the user explicitly asks for a standalone poster, omit boxed top title headers, italic subtitles, decorative outer frames around `(a)`/`(b)`/`(c)`, and prose footer blurbs. Let panels sit cleanly on open white paper with regular-weight `(a) ...` / `(b) ...` captions.
 
-9. **Concrete Technical Specificity & Minimal Prose (No Default Title Block)**
-   - **No default title/subtitle banner**: Unless the user explicitly asks for a standalone poster or self-contained sheet, **do NOT put a boxed title header or explanatory italic subtitle inside the figure**—in academic papers and docs, the surrounding caption owns the title and prose.
-   - **Terse technical tokens, not sentences**: Pack real capacities, port counts, signal names, bit-widths, and formulas (`Lane RF / 24 × 32b / 2r2w`, `19.2 Tb/s`, `384 MB`, `32b /`, `argmin`, `C₁₂`) directly on the geometry—avoid full-sentence descriptions, "Key Takeaway / Why X Beats Y" prose boxes, or multi-line footer blurbs inside the SVG.
-   - **Borders mean real scope**: Unless a poster layout is explicitly requested, let subpanels `(a)`, `(b)`, `(c)` sit directly on clean white paper (as in `UE-CGRA Fig. 6` and `PyMTL3 Fig. 1`) rather than wrapping every panel in a decorative black outer frame.
+9. **Razor-Sharp Alignment & Zero Drift**
+   - Build layouts from `Node` handles (`.n`, `.s`, `.e`, `.w_pt`, `.edge(...)`) and `d.connect(...)` so sibling edges snap to exact shared coordinates (zero `0.5–2.0 px` near-miss alignment drift!).
 
 10. **Inkscape-Clean Vector Hygiene**
-    Standard SVG 1.1 with semantic Inkscape `<g>` layers (`bg` → `containers` → `wires` → `blocks` → `annotations`), explicit `viewBox`, opaque `#ffffff` canvas rect, `markerUnits="userSpaceOnUse"` on crisp triangular arrowheads, escaped XML entities (`&amp;`, `&lt;`, `&gt;`), zero `<foreignObject>`, zero `<filter>`, zero gradients, zero external URLs.
+    Standard SVG 1.1 with semantic Inkscape `<g>` layers (`bg` → `containers` → `wires` → `blocks` → `annotations`), explicit `viewBox`, opaque `#ffffff` canvas rect, `markerUnits="userSpaceOnUse"`, escaped XML entities, zero `<foreignObject>`, zero `<filter>`, zero gradients, zero external URLs.
 
 ---
 
-## Anti-Patterns (Automatic Judge Flags)
+## Anti-Patterns (Automatic Stage-1 & Visual Judge Flags)
 
-| Anti-Pattern | Why It Fails Batten Standards | Fix |
+| Anti-Pattern | Why It Breaks Sleek Batten Style | V3 Fix |
 | :--- | :--- | :--- |
-| **Hollow oversized boxes (`200×120 px` holding 1 word)** | Destroys information density even when filled with pastel color! | Use `d.auto_box(pad_x=8, pad_y=5)` or pack internal sub-blocks/ports inside the box |
-| **Tiny spindly text on an oversized canvas (`W > 820 px`, `fs/W < 1.3%`)** | Unreadable when printed in an IEEE/ACM paper column | Shrink canvas width to `340–460 px` (1-col) or `580–760 px` (2-col) and use `10.5–13 px` Times/Helvetica labels |
-| **Wide empty wire corridors or unused interior holes** | Wasted paper real estate (`struct_ink < 6%`, `struct_dz > 14%`) | Tighten inter-block spacing to `10–26 px`, tuck annotations/glossaries cleanly into corner pockets |
-| **Gratuitous rainbow pastels or loud bright fills (`Yellow B` everywhere)** | Looks like PowerPoint clip-art instead of a MICRO/HPCA paper | Keep baseline neutral white/gray; use soft Tier A fills + Tier D strokes purposefully for 1–3 semantic roles |
-| **Unsolicited title/subtitle banners, prose takeaway boxes, or filler legends** | Turns an academic paper figure into a wordy poster and clutters the graphic with prose that belongs in the caption | Omit top title banners unless a poster/standalone sheet is requested; replace prose boxes with terse inline labels on the geometry itself |
-| **Chunky `1.8–2.5 px` strokes on internal boxes/wires** | Looks coarse and crowds dense microarchitecture | Use refined `0.9–1.05 px` internal borders/wires, reserving `1.3–1.6 px` for outer frames or delta highlights |
-| **Wires slicing through boxes/text or missing arrowheads/junction dots** | Breaks technical readability | Route strictly rectilinearly, mask inline labels cleanly, verify every arrowhead touches its target edge |
+| **Pastel rainbow fills (`≥ 4` hues, `< 30%` white/gray leaves)** | Looks busy, heavy, and "slide-template-ish" | Convert baseline blocks to `style="paper"` (white) / `paper_gray`; ration 1–2 hues strictly for focal concepts |
+| **Over-bolding (`> 40%` bold text) or colored text clutter** | Shouts visually and destroys refined print typography | Keep `bold=False` and `color="black"` on ~80–90% of labels (including subpanel captions & equations) |
+| **Heavy colored borders & rounded UI cards (`rx=4` everywhere)** | Looks like a SaaS diagram instead of a MICRO/HPCA figure | Use sharp `rx=0` boxes with crisp `0.8–0.9 px` `#000000` hairlines (`paper_*` styles) |
+| **Chunky blunt triangle arrows & awkward stairstep detours** | Feels programmatic/coarse compared to Inkscape | Use V3 default feathered `dart` arrowheads, `d.scurve()`, and `d.callout_arrow()` (`●───➤`) |
+| **Hollow oversized boxes or wide empty corridors** | Wastes column space (`structInk < 6%`, `bloated > 0`) | Size leaf boxes with `d.auto_box(pad_x=7, pad_y=4)` and compact gaps to `10–22 px` |
+| **Unsolicited title banners, prose boxes, or near-miss alignment** | Clutters the figure and reads as unpolished | Omit banners unless poster requested; snap sibling edges via `Node` handles (`alignDrifts == 0`) |

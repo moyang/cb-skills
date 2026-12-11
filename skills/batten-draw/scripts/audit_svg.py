@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """
-audit_svg.py — Stage 1 Deterministic SVG AST + Rendered PNG Auditor (V2) for `batten-draw`.
+audit_svg.py — Stage 1 Deterministic SVG AST + Rendered PNG Auditor (V3 — Sleek Batten Style) for `batten-draw`.
 
 Checks:
   1. XML well-formedness & Inkscape/vector hygiene (no <foreignObject>, no <filter>, no external URLs)
   2. viewBox & viewport clipping + compact print-scale canvas budget
-  3. Authentic cbatten.gpl palette adherence + same-box hue pairing consistency
+  3. Authentic cbatten.gpl palette adherence + same-box hue pairing + V3 White-First restraint (anti-rainbow)
   4. Marker hygiene (markerUnits="userSpaceOnUse")
   5. Typography authenticity (Times New Roman / Helvetica / Arial / Consolas),
      absolute floor (>= 7.5px), relative print-scale ratio (med_fs / canvas_w),
-     box text overflow, sibling text collisions
-  6. Leaf-box tightness (bloated hollow box detector — catches oversized padded boxes!)
+     V3 over-bolding restraint (<=40% bold), box text overflow, sibling text collisions
+  6. Leaf-box tightness (bloated hollow box detector) + V3 alignment-drift detector (0.6-2.5px near-misses)
+     + stroke-weight & rounding restraint
   7. Rendered PNG dual pixel density (via render_svg.mjs --metrics):
      - bbox_area_ratio (tight framing)
      - struct_ink_ratio (dark strokes + glyphs ONLY, immune to pastel fills!)
@@ -18,7 +19,7 @@ Checks:
      - struct_dead_zone_inner (largest empty structural void — pastel-proof!)
 
 Usage:
-  python audit_svg.py <diagram.svg> [--png <diagram.png>] [--scale 2] [--json]
+  python audit_svg.py <diagram.svg> [--png <diagram.png>] [--thumb <thumb.png>] [--scale 2] [--json]
 """
 from __future__ import annotations
 import argparse
@@ -150,7 +151,8 @@ def est_text_w(text: str, fs: float, bold: bool = False, serif: bool = False) ->
 def bbox_overlap(a: Tuple[float, float, float, float], b: Tuple[float, float, float, float], pad: float = 0.0) -> bool:
     return (a[0] + pad < b[2] and b[0] + pad < a[2] and a[1] + pad < b[3] and b[1] + pad < a[3])
 
-def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0) -> Dict[str, Any]:
+def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
+              thumb_path: Optional[str] = None) -> Dict[str, Any]:
     findings: List[Dict[str, Any]] = []
     def add(severity: str, check: str, code: str, message: str, repair: str = ""):
         findings.append({"severity": severity, "check": check, "code": code, "message": message, "repair": repair})
@@ -189,9 +191,13 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0)
     grid_snapped = 0
     min_fs = 999.0
     rotated_texts = 0
+    bold_text_count = 0
+    colored_text_count = 0
+    chromatic_fill_hues: set = set()
 
     def walk(elem: ET.Element, in_defs: bool = False, tx: float = 0.0, ty: float = 0.0, has_rotate: bool = False):
         nonlocal total_rects, rounded_rects, grid_total, grid_snapped, min_fs, rotated_texts
+        nonlocal bold_text_count, colored_text_count
         tag = strip_ns(elem.tag)
         if tag == "defs":
             in_defs = True
@@ -245,6 +251,8 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0)
                     add("error", "palette", "hue-pair-mismatch",
                         f"<{tag}> mixes {f_fam} fill ({fc}) with {s_fam} stroke ({sc}).",
                         "Pair Tier A/B fill with Tier D stroke from the SAME cbatten.gpl hue family (or neutral black stroke).")
+            if tag in ("rect", "polygon", "circle") and not is_bg_rect and f_fam and f_fam not in ("neutral", "off_palette"):
+                chromatic_fill_hues.add(f_fam)
 
         # Geometry collection
         if not in_defs and tag == "rect" and not is_bg_rect:
@@ -257,7 +265,10 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0)
                 x += tx; y += ty
                 sc = props.get("stroke", "none")
                 da = props.get("stroke-dasharray", "none")
-                is_mask = (parse_color(props.get("fill")) == "#ffffff" and sc in ("none", "", None))
+                sw_val = parse_num(props.get("stroke-width")) or 1.0
+                fc_hex = parse_color(props.get("fill"))
+                fill_fam = classify_color(fc_hex, hex_to_family)[0] if fc_hex else "neutral"
+                is_mask = (fc_hex == "#ffffff" and sc in ("none", "", None))
                 if not is_mask and sc not in ("none", "", None):
                     total_rects += 1
                     if rx_val > 0.5:
@@ -271,6 +282,9 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0)
                         "bbox": (x, y, x + w, y + h),
                         "dashed": (da not in ("none", "", None)),
                         "area": w * h,
+                        "rx": rx_val,
+                        "sw": sw_val,
+                        "fill_fam": fill_fam,
                     })
 
         elif not in_defs and tag == "text":
@@ -283,14 +297,19 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0)
             if txt:
                 min_fs = min(min_fs, fs)
                 all_fss.append(fs)
+                is_bold = props.get("font-weight", "") in ("bold", "600", "700")
+                if is_bold:
+                    bold_text_count += 1
+                tc_hex = parse_color(props.get("fill"))
+                if tc_hex and not is_grayscale(tc_hex):
+                    colored_text_count += 1
                 if has_rotate:
                     rotated_texts += 1
                 else:
                     x = (parse_num(elem.attrib.get("x")) or 0.0) + tx
                     y = (parse_num(elem.attrib.get("y")) or 0.0) + ty
                     anc = props.get("text-anchor", "start")
-                    bold = props.get("font-weight", "") in ("bold", "600", "700")
-                    tw = est_text_w(txt, fs, bold=bold, serif=is_serif)
+                    tw = est_text_w(txt, fs, bold=is_bold, serif=is_serif)
                     if anc == "middle":
                         bx0, bx1 = x - tw / 2.0, x + tw / 2.0
                     elif anc == "end":
@@ -469,14 +488,77 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0)
             f"Detected {slanted_wires} slightly slanted wire segment(s) (1-18 deg off horizontal/vertical).",
             "Align source/target ports or add an explicit 90-degree orthogonal jog so wires stay strictly rectilinear.")
 
+    # V3 Sleekness & Restraint Checks (White-First Palette, Regular Typography, Hairline Strokes, Alignment Drift)
+    total_text_count = len(text_items) + rotated_texts
+    bold_ratio = (bold_text_count / total_text_count) if total_text_count > 0 else 0.0
+    colored_text_ratio = (colored_text_count / total_text_count) if total_text_count > 0 else 0.0
+    if total_text_count >= 8 and bold_ratio > 0.42:
+        add("warning", "style", "excessive-bold-text",
+            f"{bold_ratio*100:.0f}% of text labels ({bold_text_count}/{total_text_count}) are bold (authentic Batten papers keep ~75-95% regular weight).",
+            "Set bold=False on leaf box labels, annotations, and subpanel captions; reserve bold strictly for primary headers.")
+    if total_text_count >= 10 and colored_text_ratio > 0.45:
+        add("warning", "style", "excessive-colored-text",
+            f"{colored_text_ratio*100:.0f}% of text labels use chromatic ink instead of crisp black (authentic Batten papers keep >=80% text pure #000000).",
+            "Use color='black' on labels and let clean strokes/focal fills carry visual hierarchy.")
+
+    neutral_leaves = sum(1 for r in solid_leaf_rects if r["fill_fam"] == "neutral")
+    neutral_leaf_ratio = (neutral_leaves / len(solid_leaf_rects)) if solid_leaf_rects else 1.0
+    if len(chromatic_fill_hues) >= 4:
+        add("warning", "palette", "rainbow-fill-bloat",
+            f"Diagram uses {len(chromatic_fill_hues)} distinct chromatic fill hues ({', '.join(sorted(chromatic_fill_hues))}); authentic Batten papers use white/gray baseline + 1-3 focused hues.",
+            "Keep baseline modules white (#ffffff) or neutral gray and reserve 1-2 cbatten.gpl hues strictly for focal/novel concepts.")
+    if len(solid_leaf_rects) >= 6 and neutral_leaf_ratio < 0.22:
+        add("warning", "palette", "low-white-baseline",
+            f"Only {neutral_leaf_ratio*100:.0f}% of leaf boxes ({neutral_leaves}/{len(solid_leaf_rects)}) are neutral white/gray (over-tinted pastel look).",
+            "Convert baseline/supporting blocks to crisp white ('paper'/'neutral') or soft gray ('paper_gray') so focal accents actually pop.")
+
+    leaf_sws = [r["sw"] for r in solid_leaf_rects if r["w"] >= 16 and r["h"] >= 12]
+    med_leaf_sw = statistics.median(leaf_sws) if leaf_sws else 0.9
+    if leaf_sws and med_leaf_sw > 1.25:
+        add("warning", "style", "heavy-internal-strokes",
+            f"Median internal leaf-box stroke width is {med_leaf_sw:.2f}px (authentic Batten paper hairlines are 0.75-1.0px).",
+            "Lower internal box strokes to sw=0.8-0.95px and keep 1.25-1.5px exclusively for outer architectural enclosures.")
+
+    # Alignment-drift near-miss detector (adapted from FigGenie: flags 0.5-2.0px almost-aligned adjacent siblings!)
+    align_drifts: List[str] = []
+    check_rects = [r for r in solid_leaf_rects if r["w"] >= 20 and r["h"] >= 14]
+    for i in range(len(check_rects)):
+        for j in range(i + 1, len(check_rects)):
+            a, b = check_rects[i], check_rects[j]
+            # Ignore intentional 3D stacked-box offsets (overlapping siblings)
+            if bbox_overlap(a["bbox"], b["bbox"], pad=1.0):
+                continue
+            # Vertically neighboring siblings within 140px
+            v_gap = max(b["y"] - (a["y"] + a["h"]), a["y"] - (b["y"] + b["h"]))
+            if 2.0 <= v_gap <= 140.0 and (a["x"] < b["x"] + b["w"] and b["x"] < a["x"] + a["w"]):
+                dl = abs(a["x"] - b["x"])
+                dr = abs((a["x"] + a["w"]) - (b["x"] + b["w"]))
+                if 0.5 <= dl <= 2.0:
+                    align_drifts.append(f"left x={a['x']:.1f} vs {b['x']:.1f}")
+                elif 0.5 <= dr <= 2.0:
+                    align_drifts.append(f"right x={a['x']+a['w']:.1f} vs {b['x']+b['w']:.1f}")
+            # Horizontally neighboring siblings within 140px
+            h_gap = max(b["x"] - (a["x"] + a["w"]), a["x"] - (b["x"] + b["w"]))
+            if 2.0 <= h_gap <= 140.0 and (a["y"] < b["y"] + b["h"] and b["y"] < a["y"] + a["h"]):
+                dt = abs(a["y"] - b["y"])
+                db = abs((a["y"] + a["h"]) - (b["y"] + b["h"]))
+                if 0.5 <= dt <= 2.0:
+                    align_drifts.append(f"top y={a['y']:.1f} vs {b['y']:.1f}")
+                elif 0.5 <= db <= 2.0:
+                    align_drifts.append(f"bottom y={a['y']+a['h']:.1f} vs {b['y']+b['h']:.1f}")
+    if len(align_drifts) >= 3:
+        add("warning", "grid", "alignment-drift",
+            f"Detected {len(align_drifts)} near-miss sibling alignments (0.5-2.0px off): {'; '.join(align_drifts[:4])}.",
+            "Snap sibling edges to identical coordinates so rows and columns read razor-straight.")
+
     # 3. Render PNG & run dual pixel-level structural density audit
     target_png = png_path or re.sub(r"\.svg$", ".png", svg_path, flags=re.I)
     pixel_metrics: Dict[str, Any] = {}
     try:
-        proc = subprocess.run(
-            ["node", RENDER_SCRIPT, svg_path, target_png, "--scale", str(scale), "--metrics"],
-            capture_output=True, text=True, check=True,
-        )
+        cmd = ["node", RENDER_SCRIPT, svg_path, target_png, "--scale", str(scale), "--metrics"]
+        if thumb_path:
+            cmd.extend(["--thumb", thumb_path])
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
         render_out = json.loads(proc.stdout)
         pixel_metrics = render_out.get("metrics", {})
     except Exception as e:
@@ -559,6 +641,12 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0)
             "solid_rects": total_rects,
             "rounded_rects": rounded_rects,
             "text_nodes": len(text_items) + rotated_texts,
+            "bold_text_pct": round(bold_ratio * 100, 1),
+            "colored_text_pct": round(colored_text_ratio * 100, 1),
+            "chromatic_fill_hues": sorted(chromatic_fill_hues),
+            "neutral_leaf_pct": round(neutral_leaf_ratio * 100, 1),
+            "med_leaf_sw": round(med_leaf_sw, 2),
+            "align_drifts": len(align_drifts),
             "min_font_size": None if min_fs == 999.0 else round(min_fs, 1),
             "med_font_size": round(med_fs, 1) if med_fs else None,
             "fs_over_w_pct": round(fs_over_w * 100, 2) if fs_over_w else None,
@@ -571,19 +659,20 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0)
     }
 
 def main():
-    ap = argparse.ArgumentParser(description="Deterministic SVG + PNG auditor (V2) for batten-draw.")
+    ap = argparse.ArgumentParser(description="Deterministic SVG + PNG auditor (V3 — Sleek Batten Style) for batten-draw.")
     ap.add_argument("svg", help="Input SVG file path")
     ap.add_argument("--png", default=None, help="Output PNG path (defaults to <svg>.png)")
+    ap.add_argument("--thumb", default=None, help="Optional 1x print-scale thumbnail PNG output path")
     ap.add_argument("--scale", type=float, default=2.0, help="PNG render zoom scale (default 2.0)")
     ap.add_argument("--json", action="store_true", help="Emit JSON report")
     args = ap.parse_args()
 
-    res = audit_svg(args.svg, png_path=args.png, scale=args.scale)
+    res = audit_svg(args.svg, png_path=args.png, scale=args.scale, thumb_path=args.thumb)
     if args.json:
         print(json.dumps(res, indent=2))
     else:
         status = "PASS" if res["pass"] else "FAIL"
-        print(f"=== BATTEN-DRAW STAGE-1 AUDIT (V2): {status} ({res['errors']} errors, {res['warnings']} warnings) ===")
+        print(f"=== BATTEN-DRAW STAGE-1 AUDIT (V3): {status} ({res['errors']} errors, {res['warnings']} warnings) ===")
         print(f"SVG: {res['file']}")
         print(f"PNG: {res['png']}")
         pm = res.get("pixel_metrics", {})
@@ -593,9 +682,14 @@ def main():
                   f"structOcc={pm['struct_tile_occupancy']*100:.1f}% | structDz={pm['struct_dead_zone_inner']*100:.1f}% | "
                   f"margins(L/R/T/B)={m['left']}/{m['right']}/{m['top']}/{m['bottom']}%")
         ast = res.get("ast_stats", {})
+        hues_str = ",".join(ast.get("chromatic_fill_hues") or []) or "none"
         print(f"AST:   {ast.get('viewbox_w')}x{ast.get('viewbox_h')}px | rects={ast.get('solid_rects')} | "
               f"texts={ast.get('text_nodes')} (medFs={ast.get('med_font_size')}, minFs={ast.get('min_font_size')}, fs/W={ast.get('fs_over_w_pct')}%) | "
               f"boxFill={ast.get('med_box_fill_pct')}% | bloated={ast.get('bloated_boxes')}")
+        print(f"Style: bold={ast.get('bold_text_pct')}% | colorTxt={ast.get('colored_text_pct')}% | "
+              f"hues={len(ast.get('chromatic_fill_hues') or [])} ({hues_str}) | "
+              f"neutralLeaves={ast.get('neutral_leaf_pct')}% | medSw={ast.get('med_leaf_sw')}px | "
+              f"alignDrifts={ast.get('align_drifts')}")
         for f in res["findings"]:
             print(f"  [{f['severity'].upper()}] {f['check']}/{f['code']}: {f['message']}")
             if f.get("repair"):

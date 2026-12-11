@@ -36,7 +36,7 @@ Most AI-generated technical figures suffer from poster-like bloat: sprawling whi
 
 | Skill | Status | Purpose | Output Formats |
 | :--- | :---: | :--- | :--- |
-| [**`batten-draw`**](skills/batten-draw/SKILL.md) | **Ready (`v1.0`)** | High-density hardware/architecture datapaths, SoCs, NoCs, ASIC/compiler toolflows, ML &amp; systems figures | Inkscape SVG 1.1 + High-DPI PNG |
+| [**`batten-draw`**](skills/batten-draw/SKILL.md) | **Ready (`v1.1` / V3)** | Sleek white-first hardware/architecture datapaths, SoCs, NoCs, ASIC/compiler toolflows, ML &amp; systems figures | Inkscape SVG 1.1 + High-DPI PNG (+ optional PDF) |
 | **`batten-plot`** | *Planned* | Publication-grade academic bar charts, stacked breakdowns, line/Pareto/roofline plots, and multi-panel experiment figures using `cbatten.gpl` | Vector SVG / PDF + High-DPI PNG |
 | **`batten-table`** | *Planned* | Compact booktabs-style academic comparison tables &amp; architectural spec matrices | LaTeX / SVG + PNG |
 | **`batten-slides`** | *Planned* | Dense 16:9 lecture &amp; conference talk figures with incremental overlay layers | Layered SVG + PNG |
@@ -57,8 +57,8 @@ All showcase figures below were produced with `batten-draw` using pure Python (`
   <img src="docs/showcase/tpu_v8i_boardfly.png" alt="Google TPU 8i Boardfly Network Topology in Batten Style" width="760" />
 </p>
 
-### Mixture of Experts (MoE) Routing &amp; Expert Parallelism
-> Open-canvas 3-panel paper figure (`677×266 px`, Times New Roman, Visual Judge **28/30**): Transformer MoE Layer with zoom callout, concrete 2-token sparse Top-2 routing trace, and `EP=2` All-to-All dispatch/combine.
+### Mixture of Experts (MoE) Routing &amp; Expert Parallelism *(V3 Sleek White-First Style)*
+> Open-canvas 3-panel paper figure (`672×256 px`, Times New Roman, **V3 Comparative Visual Judge 28/30**): white-first hairline blocks (`sw=0.85 px`, `bold=8.8%`), strictly 2 focal hues (Red `t₁`, Blue `t₂`), organic UE-CGRA curved zoom callout (`●───➤`), Inkscape feathered darts, single-crossing Top-2 routing, embedded micro-token slots, and `EP=2` All-to-All crossbars.
 > Sources: [moe_explained.py](docs/showcase/moe_explained.py) &bull; [moe_explained.svg](docs/showcase/moe_explained.svg)
 
 <p align="center">
@@ -143,12 +143,12 @@ npm install
 
 Every `batten-draw` diagram goes through a closed verification loop before completion:
 
-1. **Stage 1 — Deterministic Pastel-Proof Auditor (`scripts/audit_svg.py` + `scripts/render_svg.mjs`)**:
+1. **Stage 1 — Deterministic Pastel-Proof &amp; Style-Restraint Auditor (`scripts/audit_svg.py` + `scripts/render_svg.mjs`)**:
    - Measures **dark structural ink** (`lum < 185` — preventing pale pastel fills from faking high visual density!), structural grid occupancy, interior dead-zone fraction, median font-to-width print scale (`fs/W`), hollow bloated leaf boxes, `cbatten.gpl` palette pairing, and SVG 1.1 compatibility.
-   - Fails fast on clipped text, excessive dead corridors, tiny unreadable fonts, or SVG 2 features that break renderers (`resvg` / Inkscape).
-2. **Stage 2 — Independent Visual Judge Subagent (`references/judge_rubric.md`)**:
-   - A fresh-context critic inspects the rendered high-DPI PNG blindly against a strict anti-inflation **30-point rubric** (Spatial Density &amp; Box Tightness, Typography &amp; Print Scale, Color Restraint, Visual Polish &amp; Wire Routing, Structural &amp; Semantic Clarity, and Authentic Batten-Style Fidelity).
-   - Any dimension below `4/5` or total below `25/30` triggers targeted geometry refinements until the rendered figure passes cleanly.
+   - **V3 Sleekness Linters**: flags over-bolding (`bold > 42%`), rainbow pastel bloat (`≥ 4` chromatic fill hues), low white/neutral baseline, heavy internal borders, and `0.5–2.0 px` sibling alignment drift — plus supports `--thumb` (1× print-scale thumbnail), `--crop x0,y0,x1,y1 --scale 6` zoomed micro-inspection, and `--pdf` vector export.
+2. **Stage 2 — Independent Comparative Visual Judge Subagent (`references/judge_rubric.md`)**:
+   - A fresh-context critic inspects both the high-DPI PNG and 1× print-scale thumbnail (plus zoomed crops on dense junctions) against a strict anti-inflation **30-point rubric** (Structural Density &amp; Calm Rhythm, Typographic Lightness &amp; Print Scale, White-First Restraint &amp; `cbatten.gpl` Discipline, Alignment/Routing &amp; Sleek Connectors, Hairline Craft &amp; Visual Encoding, and Technical Faithfulness &amp; Cold-Read Clarity).
+   - Enforces a Round-1 forced-defect discipline and wire-by-wire endpoint tracing so subtle geometry or restraint flaws are caught and fixed before delivery.
 
 ### Blind Benchmark Highlights (6 Figures: Course + Published Papers)
 

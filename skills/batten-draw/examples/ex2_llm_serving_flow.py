@@ -1,9 +1,10 @@
 """
-Example 2 (General ML / Systems Architecture — Helvetica/Arial, Double-Column Paper Scale):
+Example 2 (V3 Sleek General ML / Systems Architecture — Helvetica/Arial, Double-Column Paper Scale):
 LLM Speculative Inference & Quantized Serving Flow.
-Demonstrates Batten principles beyond hardware: slim vertical shared weights rail,
-tight auto-hugging boxes, dashed verification step, 3D stacked replicas, restrained Red
-bottleneck highlight, and borderless corner glossary.
+Demonstrates V3 white-first Batten restraint beyond hardware: crisp white hairline baseline,
+strictly 2 focal hues (Blue for shared weights/control, Red exclusively for speculative verifier
+bottleneck & rollback), regular-weight typography, Inkscape feathered darts, 3D stacked replicas,
+and borderless corner glossary.
 """
 import os, sys
 SCRIPT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "scripts"))
@@ -11,13 +12,13 @@ sys.path.insert(0, SCRIPT_DIR)
 from batten_svg import BattenDiagram
 
 d = BattenDiagram(
-    width=580, height=280, font_mode="helvetica",
+    width=580, height=280, font_mode="helvetica", arrow_style="dart",
     title="LLM Speculative Inference & Quantized Serving Flow",
-    desc="Compact Batten-style ML systems architecture combining offline quantization and online speculative decoding."
+    desc="Sleek V3 white-first Batten-style ML systems architecture combining offline quantization and online speculative decoding."
 )
 
-# Left vertical shared weights/KV-cache rail
-rail = d.box(10, 62, 30, 206, "Model Weights & KV Pool", style="control", rx=5, rotate_label=-90, bold=True, fs=10.5)
+# Left vertical shared weights/KV-cache rail (focal Blue tier)
+rail = d.box(10, 62, 30, 206, "Model Weights & KV Pool", style="paper_blue", rx=0, rotate_label=-90, bold=True, fs=10.5)
 
 # Top-left pocket glossary (borderless, crisp!)
 d.glossary(10, 8, [
@@ -28,11 +29,11 @@ d.glossary(10, 8, [
 
 # Offline Preparation Container (top row, compact)
 d.container(140, 8, 430, 74, title="Offline Preparation", dashed=True,
-            fill="none", stroke="gray_divider", sw=1.0, title_pos="top-left", fs=10.0)
-src_m  = d.box(150, 28, 86, 44, "Pretrained\nLLM (FP16)", style="neutral", fs=10.5, bold=True)
-quant  = d.tool_box(264, 28, 96, 44, "AWQ / GPTQ\nQuantizer", verify=False, fs=10.5, bold=True)
-eval_q = d.tool_box(388, 28, 96, 44, "Perplexity &\nEval Suite", verify=True, fs=10.5)
-ckpt   = d.box(508, 28, 52, 44, "INT4\nCkpt", style="sram", fs=10.5, bold=True)
+            fill="none", stroke="gray_divider", sw=0.90, title_pos="top-left", fs=10.0)
+src_m  = d.box(150, 28, 86, 44, "Pretrained\nLLM (FP16)", style="paper", fs=10.5)
+quant  = d.tool_box(264, 28, 96, 44, "AWQ / GPTQ\nQuantizer", verify=False, style="paper_gray", fs=10.5, sw=0.85)
+eval_q = d.tool_box(388, 28, 96, 44, "Perplexity &\nEval Suite", verify=True, style="paper", fs=10.5, sw=0.85)
+ckpt   = d.box(508, 28, 52, 44, "INT4\nCkpt", style="paper_blue", fs=10.5)
 
 d.wire([src_m.right(), quant.left()], label="FP16", label_dy=-6, label_fs=9.5)
 d.wire([quant.right(), eval_q.left()], label="INT4", label_dy=-6, label_fs=9.5)
@@ -40,17 +41,17 @@ d.wire([eval_q.right(), ckpt.left()])
 
 # Online Serving Engine Container
 d.container(76, 98, 494, 170, title="Online Serving Engine (Continuous Batching)", dashed=True,
-            fill="none", stroke="blue_d", sw=1.15, title_pos="top-left", fs=10.5)
+            fill="none", stroke="black", sw=1.05, title_pos="top-left", fs=10.5)
 
-req_in = d.box(86, 124, 80, 44, "Tokenized\nPrompts", style="interface", fs=10.5, bold=True)
-sched  = d.box(192, 124, 84, 44, "Batch\nScheduler", style="control", fs=10.5, bold=True)
-draft  = d.tool_box(306, 124, 92, 44, "Draft Model\n(K Tokens)", verify=False, fs=10.5, bold=True)
-verify = d.box(432, 124, 126, 44, "Target Verifier\n(Speculative Check)", style="highlight", fs=10.5, bold=True)
+req_in = d.box(86, 124, 80, 44, "Tokenized\nPrompts", style="paper", fs=10.5)
+sched  = d.box(192, 124, 84, 44, "Batch\nScheduler", style="paper_gray", fs=10.5)
+draft  = d.tool_box(306, 124, 92, 44, "Draft Model\n(K Tokens)", verify=False, style="paper", fs=10.5, sw=0.85)
+verify = d.box(432, 124, 128, 44, "Target Verifier\n(Speculative Check)", style="paper_red", fs=10.5, sw=1.10)
 
-# Bottom row: tightly aligned beneath Scheduler, Draft, Verifier
-kv_mgr = d.sram(192, 208, 84, 46, "Paged KV\nBlock Table", clk=False, stack=2, fs=10.5, bold=True)
-heads  = d.stacked_box(306, 208, 88, 46, "FlashAttn\nWorkers", copies=3, offset=3.5, style="sram", fs=10.5, bold=True)
-stream = d.box(438, 208, 118, 46, "Detokenizer &\nSSE Stream", style="neutral", fs=10.5, bold=True)
+# Bottom row: tightly aligned beneath Scheduler (x=192..276), Draft (x=306..398), Verifier (x=432..560)
+kv_mgr = d.sram(192, 208, 84, 46, "Paged KV\nBlock Table", clk=False, stack=2, style="paper_blue", sw=0.85, fs=10.5, bold=False)
+heads  = d.stacked_box(306, 208, 92, 46, "FlashAttn\nWorkers", copies=3, offset=3.5, style="paper", sw=0.85, fs=10.5)
+stream = d.box(432, 208, 128, 46, "Detokenizer &\nSSE Stream", style="paper", fs=10.5)
 
 # Rail feeds
 d.wire([(rail.right_x, req_in.cy), req_in.left()], label="vocab", label_dy=-6, label_fs=9.5)

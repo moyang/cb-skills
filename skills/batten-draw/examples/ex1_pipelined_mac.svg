@@ -9,11 +9,11 @@
     <inkscape:grid type="xygrid" spacingx="10" spacingy="10" empspacing="5" snapvisiblegridlinesonly="true"/>
   </sodipodi:namedview>
   <defs>
-    <marker id="arrow_1b75bc_sm" viewBox="0 0 5.8 4.2" markerWidth="5.8" markerHeight="4.2" refX="5.8" refY="2.1" orient="auto" markerUnits="userSpaceOnUse">
-    <path d="M 0,0 L 5.8,2.1 L 0,4.2 z" fill="#1b75bc"/>
+    <marker id="arrow_1b75bc_sm" viewBox="0 0 6.8 4.1" markerWidth="6.8" markerHeight="4.1" refX="6.6" refY="2.05" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M 0,0 L 6.8,2.05 L 0,4.1 L 1.63,2.05 Z" fill="#1b75bc"/>
   </marker>
-    <marker id="arrow_000000_md" viewBox="0 0 7 5.2" markerWidth="7" markerHeight="5.2" refX="7" refY="2.6" orient="auto" markerUnits="userSpaceOnUse">
-    <path d="M 0,0 L 7,2.6 L 0,5.2 z" fill="#000000"/>
+    <marker id="arrow_000000_sm" viewBox="0 0 6.8 4.1" markerWidth="6.8" markerHeight="4.1" refX="6.6" refY="2.05" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M 0,0 L 6.8,2.05 L 0,4.1 L 1.63,2.05 Z" fill="#000000"/>
   </marker>
   </defs>
   <rect id="canvas-bg" x="4" y="-6" width="402" height="208" fill="#ffffff" stroke="none"/>
@@ -24,18 +24,18 @@
   </g>
   <g id="layer-wires" inkscape:groupmode="layer" inkscape:label="Wires &amp; Buses">
     <path d="M 150.5,13 L 250,13" fill="none" stroke="#1b75bc" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_1b75bc_sm)"/>
-    <path d="M 16,81 L 68,81" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="miter" marker-end="url(#arrow_000000_md)"/>
-    <path d="M 16,139 L 68,139" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="miter" marker-end="url(#arrow_000000_md)"/>
-    <path d="M 84,81 L 98,81 L 98,98.67 L 116,98.67" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="miter" marker-end="url(#arrow_000000_md)"/>
-    <path d="M 84,139 L 98,139 L 98,113.33 L 116,113.33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="miter" marker-end="url(#arrow_000000_md)"/>
-    <path d="M 168,106 L 186,106" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="miter" marker-end="url(#arrow_000000_md)"/>
-    <path d="M 202,106 L 256,106 L 256,86.52 L 274,86.52" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="miter" marker-end="url(#arrow_000000_md)"/>
-    <path d="M 214,121.33 L 236,121.33" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="miter" marker-end="url(#arrow_000000_md)"/>
-    <path d="M 250,128 L 262,128 L 262,123.48 L 274,123.48" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="miter" marker-end="url(#arrow_000000_md)"/>
-    <path d="M 306,105 L 334,104" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="miter" marker-end="url(#arrow_000000_md)"/>
-    <path d="M 350,104 L 394,104" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="miter" marker-end="url(#arrow_000000_md)"/>
+    <path d="M 16,81 L 68,81" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 16,139 L 68,139" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 84,81 L 98,81 L 98,98.67 L 116,98.67" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 84,139 L 98,139 L 98,113.33 L 116,113.33" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 168,106 L 186,106" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 202,106 L 256,106 L 256,86.52 L 274,86.52" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 214,121.33 L 236,121.33" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 250,128 L 262,128 L 262,123.48 L 274,123.48" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 306,105 L 334,104" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 350,104 L 394,104" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
     <circle cx="366" cy="104" r="2" fill="#000000"/>
-    <path d="M 366,104 L 366,170 L 220,170 L 220,134.67 L 236,134.67" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="miter" marker-end="url(#arrow_000000_md)"/>
+    <path d="M 366,104 L 366,170 L 220,170 L 220,134.67 L 236,134.67" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
     <path d="M 76,180 L 76,156" fill="none" stroke="#1b75bc" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_1b75bc_sm)"/>
     <path d="M 76,104 L 76,98" fill="none" stroke="#1b75bc" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_1b75bc_sm)"/>
     <path d="M 54,166 L 54,104 L 76,104" fill="none" stroke="#1b75bc" stroke-width="0.9" stroke-linejoin="miter"/>
@@ -47,11 +47,11 @@
   </g>
   <g id="layer-blocks" inkscape:groupmode="layer" inkscape:label="Modules &amp; Primitives">
     <g id="box_1" data-kind="node">
-    <rect x="57.5" y="3.5" width="93" height="19" fill="#e8f6ff" stroke="#004455" stroke-width="1"/>
+    <rect x="57.5" y="3.5" width="93" height="19" fill="#e8f6ff" stroke="#004455" stroke-width="0.85"/>
   </g>
     <text x="104" y="16.57" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle" font-weight="bold">Stage M Control</text>
     <g id="box_2" data-kind="node">
-    <rect x="250" y="3.5" width="92" height="19" fill="#e8f6ff" stroke="#004455" stroke-width="1"/>
+    <rect x="250" y="3.5" width="92" height="19" fill="#e8f6ff" stroke="#004455" stroke-width="0.85"/>
   </g>
     <text x="296" y="16.57" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle" font-weight="bold">Stage A Control</text>
     <g id="reg_3" data-kind="register">
@@ -63,7 +63,7 @@
     <path d="M 71,156 L 76,149.5 L 81,156" fill="none" stroke="#2b5400" stroke-width="1"/>
   </g>
     <g id="box_5" data-kind="node">
-    <rect x="116" y="84" width="52" height="44" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <rect x="116" y="84" width="52" height="44" fill="#ffffff" stroke="#000000" stroke-width="0.85"/>
   </g>
     <text x="142" y="103.24" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11.5" fill="#000000" text-anchor="middle" font-weight="bold">mul</text>
   <text x="142" y="116.58" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11.5" fill="#000000" text-anchor="middle" font-weight="bold">16×16</text>
