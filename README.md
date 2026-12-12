@@ -36,7 +36,7 @@ Most AI-generated technical figures suffer from poster-like bloat: sprawling whi
 
 | Skill | Status | Purpose | Output / Tooling |
 | :--- | :---: | :--- | :--- |
-| [**`cb-draw`**](skills/cb-draw/SKILL.md) | **Ready (`v1.2` / V3.2)** | Sleek hardware/architecture datapaths, SoCs, NoCs, ASIC/compiler toolflows, ML &amp; systems figures with semantic `cbatten.gpl` block color grouping, black-default arrows &amp; optical micro-padding | Inkscape SVG 1.1 + High-DPI PNG (+ optional PDF) |
+| [**`cb-draw`**](skills/cb-draw/SKILL.md) | **Ready (`v1.3` / V3.3)** | Sleek hardware/architecture datapaths, SoCs, NoCs, ASIC/compiler toolflows, ML &amp; systems figures with calibrated 4-step `cbatten.gpl` richness (`Tier A` containers, `Mid-Tier M` blocks + `Tier D` borders, `Tier B` focals), black-default arrows &amp; optical micro-padding | Inkscape SVG 1.1 + High-DPI PNG (+ optional PDF) |
 | [**`cb-plot`**](skills/cb-plot/SKILL.md) | **Ready (`v1.0`)** | Publication-grade grouped speedup bars (`gmean`, clipped-bar `~` breaks), stacked breakdowns with grayscale-safe SVG hatches, multi-panel Pareto/iso-power/roofline/scaling sweeps, heatmaps | Pure Python SVG 1.1 + High-DPI PNG (+ `.mplstyle` &amp; optional PDF) |
 | [**`cb-style`**](skills/cb-style/SKILL.md) | **Ready (`v1.0`)** | Batten / Cornell BRG coding style enforcement &amp; auditing for **Python / PyMTL3** (RTL, CL, FL, pytest) and **Rust / PyO3** (Classic &amp; `rustfmt`-friendly modes) | Stdlib-only Python AST/lexical checkers (`--git-diff`) + `rustfmt.toml` |
 | **`cb-table`** | *Planned* | Compact booktabs-style academic comparison tables &amp; architectural spec matrices | LaTeX / SVG + PNG |
@@ -50,31 +50,31 @@ See [docs/roadmap.md](docs/roadmap.md) for the detailed architecture of upcoming
 
 All showcase figures below were produced with `cb-draw` using pure Python (`batten_svg.py`), passed Stage-1 structural-ink &amp; box-tightness checks with `0 errors / 0 warnings`, and scored `28–30 / 30` from an independent Visual Judge. Every script under [docs/showcase/](docs/showcase/) is self-contained and reproducible.
 
-### Google TPU 8i "Boardfly" Network Topology *(V3.2 Semantic Grouping + Black-Default Arrows)*
-> Open-canvas 5-panel paper figure (`684×282 px`, Times New Roman, Visual Judge **29/30**): 4-chip `K₄` Building Block, 8-BB `K₈` Copper Group, 36-Group crisp-white OCS Pod with neutral dashed non-focal links, 7-hop black-default inter-group trace with focal red OCS hop, and 3D Torus vs. Boardfly table.
+### Google TPU 8i "Boardfly" Network Topology *(V3.3 Calibrated 4-Step Richness + Black-Default Arrows)*
+> Open-canvas 5-panel paper figure (`684×282 px`, Times New Roman, Visual Judge **29/30**): 4-chip `K₄` Building Block (`Yellow A` container), 8-BB `K₈` Copper Group (`Blue A` container), 36-Group crisp-white OCS Pod, `Mid-Tier M` peer modules with authentic `Tier D` borders, `Tier B` focal zooms (`BB₀`, `G₀`, `HBM`), and 3D Torus vs. Boardfly table.
 > Sources: [tpu_v8i_boardfly.py](docs/showcase/tpu_v8i_boardfly.py) &bull; [tpu_v8i_boardfly.svg](docs/showcase/tpu_v8i_boardfly.svg)
 
 <p align="center">
   <img src="docs/showcase/tpu_v8i_boardfly.png" alt="Google TPU 8i Boardfly Network Topology in Batten Style" width="760" />
 </p>
 
-### Mixture of Experts (MoE) Routing &amp; Expert Parallelism *(V3.2 Semantic Color Grouping + Black-Default Arrows)*
-> Open-canvas 3-panel paper figure (`672×258 px`, Times New Roman, **Visual Judge 30/30**): clean pure white / ultra-light backgrounds, semantic `cbatten.gpl` block grouping across panels (**Green** = `t₁`/Dev 0, **Blue** = `t₂`/Dev 1, **Yellow** = MoE Experts across `(a)`/`(b)`/`(c)`, **Orange** = Router &amp; All-to-All collectives, calm neutral gray = dense Transformer ops &amp; idle `E₃`), authentic pure `#000000` black dataflow arrows &amp; edge labels (`colorTxt=0.0%`), organic curved zoom callout (`●───➤`), Inkscape feathered darts, and embedded micro-token strips with optically centered subscripts.
+### Mixture of Experts (MoE) Routing &amp; Expert Parallelism *(V3.3 Calibrated 4-Step Richness + Black-Default Arrows)*
+> Open-canvas 3-panel paper figure (`672×258 px`, Times New Roman, Visual Judge **29/30**): crisp `#ffffff` / `#f0f0f0` backgrounds, rich `Mid-Tier M` `cbatten.gpl` block grouping with matching `Tier D` borders (**Green** = `t₁`/Dev 0, **Blue** = `t₂`/Dev 1, **Yellow** = MoE Experts across `(a)`/`(b)`/`(c)`, **Orange** = Router &amp; All-to-All collectives, calm neutral gray = dense Transformer ops &amp; idle `E₃`), `Tier B` micro-token strips, pure `#000000` black dataflow arrows (`colorTxt=0.0%`), and organic curved zoom callout (`●───➤`).
 > Sources: [moe_explained.py](docs/showcase/moe_explained.py) &bull; [moe_explained.svg](docs/showcase/moe_explained.svg)
 
 <p align="center">
   <img src="docs/showcase/moe_explained.png" alt="Mixture of Experts Architecture, Sparse Top-2 Routing, and Expert Parallelism" width="760" />
 </p>
 
-### Partitioned Boolean Quadratic Programming (PBQP) *(V3.2 Semantic Grouping + Sharp Geometry)*
-> Open-canvas 3-panel algorithm figure (`689×269 px`, Times New Roman, Visual Judge **29/30**): PBQP objective &amp; concrete 3-node cost matrices, sharp `rx=0` Yellow A reduction rules (`R0`, `R1`, `R2`, `RN`) with pure black darts, and worked LIFO stack back-propagation.
+### Partitioned Boolean Quadratic Programming (PBQP) *(V3.3 Calibrated 4-Step Richness + Sharp Geometry)*
+> Open-canvas 3-panel algorithm figure (`689×269 px`, Times New Roman, Visual Judge **28/30**): PBQP objective &amp; concrete 3-node cost matrices, sharp `rx=0` `Yellow M` reduction rules (`R0`, `R1`, `R2`, `RN`) with `Yellow D` borders, pure black darts, and worked LIFO stack back-propagation.
 > Sources: [pbqp_explained.py](docs/showcase/pbqp_explained.py) &bull; [pbqp_explained.svg](docs/showcase/pbqp_explained.svg)
 
 <p align="center">
   <img src="docs/showcase/pbqp_explained.png" alt="Partitioned Boolean Quadratic Programming Explained" width="760" />
 </p>
 
-### Built-In Reference Examples (`skills/cb-draw/examples/` — All V3.2 Visual Judge 29/30)
+### Built-In Reference Examples (`skills/cb-draw/examples/` — All V3.3 Visual Judge 28–29/30)
 
 | Pipelined RTL MAC (`times`) | LLM Serving Toolflow (`helvetica`) | Paper Microarchitecture (`times`) |
 | :---: | :---: | :---: |

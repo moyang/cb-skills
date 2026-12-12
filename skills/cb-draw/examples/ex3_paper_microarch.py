@@ -20,8 +20,8 @@ d = BattenDiagram(
 # Outer chip boundary (pure white background; left channel x=16..28 carries dedicated L1 I$ -> Dispatch bus!)
 d.container(8, 8, 368, 294, dashed=False, fill="white", stroke="black", sw=1.20)
 
-# Top control bar (Priority 2 Blue A, crisp black hairline, regular weight)
-ctrl = d.box(34, 16, 334, 22, "Loop Dispatch & Dependency Controller", style="paper_blue", sw=0.90, fs=10.8, bold=False)
+# Top control bar (Priority 2 Blue M + Blue D border, regular weight — authentic XLOOPS style!)
+ctrl = d.box(34, 16, 334, 22, "Loop Dispatch & Dependency Controller", style="blue", sw=0.95, fs=10.8, bold=False)
 
 # Two identical tightly packed vertical lanes (ultra-light band_blue background!)
 lane_xs = [34, 208]
@@ -72,15 +72,15 @@ for idx, lx in enumerate(lane_xs):
 d.wire([cibs[0].right(), cibs[1].left()], arrow_end=True, arrow_start=True, color="red_c", sw=1.25, arrow_size="xs")
 
 # Slim D$ crossbar aligned beneath the two lanes (x=34..368)
-xbar = d.box(34, 272, 334, 22, "D$ Request / Response Crossbar", style="paper_blue", sw=0.90, fs=10.6, bold=False)
+xbar = d.box(34, 272, 334, 22, "D$ Request / Response Crossbar", style="blue", sw=0.95, fs=10.6, bold=False)
 for lsq in lsqs:
     d.wire([(lsq.cx - 8, lsq.bottom_y), (lsq.cx - 8, xbar.y)], arrow_end=True, sw=0.85, arrow_size="xs")
     d.wire([(lsq.cx + 8, xbar.y), (lsq.cx + 8, lsq.bottom_y)], arrow_end=True, sw=0.85, arrow_size="xs")
 
 # Memory subsystem container (generous 18px inter-frame gap y=302..320 for 32b / slash & inst!)
 d.container(8, 320, 368, 36, dashed=False, fill="white", stroke="black", sw=1.15)
-l1i = d.box(16, 327, 172, 22, "L1 I$ 16 KB", style="paper_green", sw=0.90, fs=10.6, bold=False)
-l1d = d.box(196, 327, 172, 22, "L1 D$ 16 KB", style="paper_green", sw=0.90, fs=10.6, bold=False)
+l1i = d.box(16, 327, 172, 22, "L1 I$ 16 KB", style="green", sw=0.95, fs=10.6, bold=False)
+l1d = d.box(196, 327, 172, 22, "L1 D$ 16 KB", style="green", sw=0.95, fs=10.6, bold=False)
 
 # Dedicated L1 I$ -> Loop Dispatch instruction fetch bus cleanly up the left outer channel (x=21)!
 d.wire([(21, l1i.y), (21, ctrl.cy), (ctrl.x, ctrl.cy)], sw=0.90, arrow_size="xs",

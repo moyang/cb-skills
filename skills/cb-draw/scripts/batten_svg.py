@@ -18,35 +18,35 @@ from typing import List, Optional, Sequence, Tuple, Dict, Any
 # Authentic cbatten.gpl Palette + Empirical Paper Neutrals
 # ---------------------------------------------------------------------------
 PALETTE: Dict[str, str] = {
-    # Blue
-    "blue_a": "#e8f6ff", "blue_b": "#9be3f5", "blue_c": "#1bb7df", "blue_d": "#004455",
+    # Blue (A=container tint, M=calibrated 50% A<->B block fill, B=focal/badge, C=wire/accent, D=dark border)
+    "blue_a": "#e8f6ff", "blue_m": "#c2ecfa", "blue_b": "#9be3f5", "blue_c": "#1bb7df", "blue_d": "#004455",
     # Red
-    "red_a": "#fed9d9", "red_b": "#f6a79d", "red_c": "#c51717", "red_d": "#800000",
+    "red_a": "#fed9d9", "red_m": "#fac0bb", "red_b": "#f6a79d", "red_c": "#c51717", "red_d": "#800000",
     # Green
-    "green_a": "#ecffd7", "green_b": "#ccf59f", "green_c": "#5ca212", "green_d": "#2b5400",
+    "green_a": "#ecffd7", "green_m": "#dbf8bc", "green_b": "#ccf59f", "green_c": "#5ca212", "green_d": "#2b5400",
     # Orange
-    "orange_a": "#ffedd7", "orange_b": "#f5cd9e", "orange_c": "#df851b", "orange_d": "#9e5500",
+    "orange_a": "#ffedd7", "orange_m": "#fadbb8", "orange_b": "#f5cd9e", "orange_c": "#df851b", "orange_d": "#9e5500",
     # Yellow
-    "yellow_a": "#fffbd7", "yellow_b": "#fce94f", "yellow_c": "#dcc500", "yellow_d": "#544300",
+    "yellow_a": "#fffbd7", "yellow_m": "#fef3a0", "yellow_b": "#fce94f", "yellow_c": "#dcc500", "yellow_d": "#544300",
     # Control wire blue (observed across ECE 4750 datapaths; harmonious with Blue C/D)
     "ctrl_blue": "#4588d6",   # Authentic Cornell ECE 4750 / PyMTL control-wire steel blue (1,029x in corpus)
     "ctrl_blue_deep": "#1b75bc",
     # Neutrals (including paper-grade grayscale shading tiers like big.VLITTLE Fig. 1)
     "white": "#ffffff",
     "black": "#000000",
-    "gray_bg": "#f2f2f2",
-    "gray_light": "#e6e6e6",
+    "gray_bg": "#efefef",
+    "gray_light": "#e4e4e4",
     "gray_tint": "#d9d9d9",
     "gray_mid": "#b3b3b3",
     "gray_divider": "#8c8c8c",
     "gray_dark": "#404040",
-    # Ultra-light borderless pipeline stage bands
-    "band_blue": "#f4faff",
-    "band_green": "#f6ffed",
-    "band_yellow": "#fffef2",
-    "band_orange": "#fff8f0",
-    "band_red": "#fff5f5",
-    "band_gray": "#f2f2f2",
+    # Authentic cbatten.gpl Tier-A container / pipeline stage backdrops (clearly lighter than Tier-M blocks, never washed-out white!)
+    "band_blue": "#e8f6ff",
+    "band_green": "#ecffd7",
+    "band_yellow": "#fffbd7",
+    "band_orange": "#ffedd7",
+    "band_red": "#fed9d9",
+    "band_gray": "#f0f0f0",
 }
 
 STYLES: Dict[str, Dict[str, str]] = {
@@ -56,53 +56,58 @@ STYLES: Dict[str, Dict[str, str]] = {
     "gray_tint":     {"fill": PALETTE["gray_tint"],  "stroke": PALETTE["black"],    "text": PALETTE["black"]},
     "gray_mid":      {"fill": PALETTE["gray_mid"],   "stroke": PALETTE["black"],    "text": PALETTE["black"]},
     "reg":           {"fill": PALETTE["green_b"],    "stroke": PALETTE["green_d"],  "text": PALETTE["black"]},
-    "sram":          {"fill": PALETTE["green_a"],    "stroke": PALETTE["green_d"],  "text": PALETTE["black"]},
-    "green":         {"fill": PALETTE["green_a"],    "stroke": PALETTE["green_d"],  "text": PALETTE["black"]},
+    "sram":          {"fill": PALETTE["green_m"],    "stroke": PALETTE["green_d"],  "text": PALETTE["black"]},
+    "green":         {"fill": PALETTE["green_m"],    "stroke": PALETTE["green_d"],  "text": PALETTE["black"]},
+    "green_a":       {"fill": PALETTE["green_a"],    "stroke": PALETTE["green_d"],  "text": PALETTE["black"]},
     "green_b":       {"fill": PALETTE["green_b"],    "stroke": PALETTE["green_d"],  "text": PALETTE["black"]},
-    "control":       {"fill": PALETTE["blue_a"],     "stroke": PALETTE["blue_d"],   "text": PALETTE["black"]},
-    "blue":          {"fill": PALETTE["blue_a"],     "stroke": PALETTE["blue_d"],   "text": PALETTE["black"]},
+    "control":       {"fill": PALETTE["blue_m"],     "stroke": PALETTE["blue_d"],   "text": PALETTE["black"]},
+    "blue":          {"fill": PALETTE["blue_m"],     "stroke": PALETTE["blue_d"],   "text": PALETTE["black"]},
+    "blue_a":        {"fill": PALETTE["blue_a"],     "stroke": PALETTE["blue_d"],   "text": PALETTE["black"]},
     "blue_b":        {"fill": PALETTE["blue_b"],     "stroke": PALETTE["blue_d"],   "text": PALETTE["black"]},
-    "tool":          {"fill": PALETTE["yellow_a"],   "stroke": PALETTE["yellow_d"], "text": PALETTE["black"]},
-    "yellow":        {"fill": PALETTE["yellow_a"],   "stroke": PALETTE["yellow_d"], "text": PALETTE["black"]},
+    "tool":          {"fill": PALETTE["yellow_m"],   "stroke": PALETTE["yellow_d"], "text": PALETTE["black"]},
+    "yellow":        {"fill": PALETTE["yellow_m"],   "stroke": PALETTE["yellow_d"], "text": PALETTE["black"]},
+    "yellow_a":      {"fill": PALETTE["yellow_a"],   "stroke": PALETTE["yellow_d"], "text": PALETTE["black"]},
     "yellow_b":      {"fill": PALETTE["yellow_b"],   "stroke": PALETTE["yellow_d"], "text": PALETTE["black"]},
-    "interface":     {"fill": PALETTE["orange_a"],   "stroke": PALETTE["orange_d"], "text": PALETTE["black"]},
-    "orange":        {"fill": PALETTE["orange_a"],   "stroke": PALETTE["orange_d"], "text": PALETTE["black"]},
+    "interface":     {"fill": PALETTE["orange_m"],   "stroke": PALETTE["orange_d"], "text": PALETTE["black"]},
+    "orange":        {"fill": PALETTE["orange_m"],   "stroke": PALETTE["orange_d"], "text": PALETTE["black"]},
+    "orange_a":      {"fill": PALETTE["orange_a"],   "stroke": PALETTE["orange_d"], "text": PALETTE["black"]},
     "orange_b":      {"fill": PALETTE["orange_b"],   "stroke": PALETTE["orange_d"], "text": PALETTE["black"]},
-    "highlight":     {"fill": PALETTE["red_a"],      "stroke": PALETTE["red_d"],    "text": PALETTE["black"]},
-    "red":           {"fill": PALETTE["red_a"],      "stroke": PALETTE["red_d"],    "text": PALETTE["black"]},
+    "highlight":     {"fill": PALETTE["red_m"],      "stroke": PALETTE["red_d"],    "text": PALETTE["black"]},
+    "red":           {"fill": PALETTE["red_m"],      "stroke": PALETTE["red_d"],    "text": PALETTE["black"]},
+    "red_a":         {"fill": PALETTE["red_a"],      "stroke": PALETTE["red_d"],    "text": PALETTE["black"]},
     "red_b":         {"fill": PALETTE["red_b"],      "stroke": PALETTE["red_d"],    "text": PALETTE["black"]},
     "accent_red":    {"fill": PALETTE["red_c"],      "stroke": PALETTE["red_d"],    "text": PALETTE["white"]},
     "accent_blue":   {"fill": PALETTE["blue_c"],     "stroke": PALETTE["blue_d"],   "text": PALETTE["white"]},
     "accent_green":  {"fill": PALETTE["green_c"],    "stroke": PALETTE["green_d"],  "text": PALETTE["white"]},
     "accent_orange": {"fill": PALETTE["orange_c"],   "stroke": PALETTE["orange_d"], "text": PALETTE["white"]},
-    # V3 Paper-Hairline styles (authentic UE-CGRA / XLOOPS / big.VLITTLE / T08 sleek look:
-    # soft Tier-A/neutral fills paired with razor-crisp black hairline borders instead of heavy dark colored borders!)
+    # Paper-Hairline styles (rich calibrated Tier-M fills paired with crisp uniform #000000 black borders
+    # — ideal for tables, matrices, cost arrays, and crisp black-bordered grids!)
     "paper":           {"fill": PALETTE["white"],      "stroke": PALETTE["black"],    "text": PALETTE["black"]},
     "paper_gray":      {"fill": PALETTE["gray_bg"],    "stroke": PALETTE["black"],    "text": PALETTE["black"]},
     "paper_gray_dark": {"fill": PALETTE["gray_light"], "stroke": PALETTE["black"],    "text": PALETTE["black"]},
-    "paper_blue":      {"fill": PALETTE["blue_a"],     "stroke": PALETTE["black"],    "text": PALETTE["black"]},
-    "paper_green":     {"fill": PALETTE["green_a"],    "stroke": PALETTE["black"],    "text": PALETTE["black"]},
-    "paper_yellow":    {"fill": PALETTE["yellow_a"],   "stroke": PALETTE["black"],    "text": PALETTE["black"]},
-    "paper_orange":    {"fill": PALETTE["orange_a"],   "stroke": PALETTE["black"],    "text": PALETTE["black"]},
-    "paper_red":       {"fill": PALETTE["red_a"],      "stroke": PALETTE["black"],    "text": PALETTE["black"]},
+    "paper_blue":      {"fill": PALETTE["blue_m"],     "stroke": PALETTE["black"],    "text": PALETTE["black"]},
+    "paper_green":     {"fill": PALETTE["green_m"],    "stroke": PALETTE["black"],    "text": PALETTE["black"]},
+    "paper_yellow":    {"fill": PALETTE["yellow_m"],   "stroke": PALETTE["black"],    "text": PALETTE["black"]},
+    "paper_orange":    {"fill": PALETTE["orange_m"],   "stroke": PALETTE["black"],    "text": PALETTE["black"]},
+    "paper_red":       {"fill": PALETTE["red_m"],      "stroke": PALETTE["black"],    "text": PALETTE["black"]},
 }
 
 # Authentic Batten Chromatic Priority Ladder (climb strictly from calm -> warm -> alert;
 # NEVER reach for Red on ordinary categorical peers — reserve Red strictly for deltas/hazards/bottlenecks!)
 #   0 (Baseline): White / Neutral Gray ("paper", "paper_gray")
-#   1 (Primary):  Green  ("paper_green",  wire="green_c",   label="green_d")
-#   2 (Peer):     Blue   ("paper_blue",   wire="ctrl_blue", label="ctrl_blue")
-#   3 (Tertiary): Yellow ("paper_yellow", wire="yellow_d",  label="yellow_d")
-#   4 (Boundary): Orange ("paper_orange", wire="orange_c",  label="orange_d")
-#   5 (Alert):    Red    ("paper_red",    wire="red_c",     label="red_d")   <- delta / hazard / bottleneck ONLY
+#   1 (Primary):  Green  ("green"/"paper_green",   fill_m="#dbf8bc", fill_b="#ccf59f", stroke="green_d")
+#   2 (Peer):     Blue   ("blue"/"paper_blue",     fill_m="#c2ecfa", fill_b="#9be3f5", stroke="blue_d")
+#   3 (Tertiary): Yellow ("yellow"/"paper_yellow", fill_m="#fef3a0", fill_b="#fce94f", stroke="yellow_d")
+#   4 (Boundary): Orange ("orange"/"paper_orange", fill_m="#fadbb8", fill_b="#f5cd9e", stroke="orange_d")
+#   5 (Alert):    Red    ("red"/"highlight",       fill_m="#fac0bb", fill_b="#f6a79d", stroke="red_d") <- delta / hazard ONLY
 COLOR_PRIORITY: Tuple[str, ...] = ("green", "blue", "yellow", "orange", "red")
 
 ACCENT_LADDER: List[Dict[str, str]] = [
-    {"name": "green",  "style": "paper_green",  "fill": "green_a",  "fill_b": "green_b",  "wire": "green_c",   "label": "green_d"},
-    {"name": "blue",   "style": "paper_blue",   "fill": "blue_a",   "fill_b": "blue_b",   "wire": "ctrl_blue", "label": "ctrl_blue"},
-    {"name": "yellow", "style": "paper_yellow", "fill": "yellow_a", "fill_b": "yellow_b", "wire": "yellow_d",  "label": "yellow_d"},
-    {"name": "orange", "style": "paper_orange", "fill": "orange_a", "fill_b": "orange_b", "wire": "orange_c",  "label": "orange_d"},
-    {"name": "red",    "style": "paper_red",    "fill": "red_a",    "fill_b": "red_b",    "wire": "red_c",     "label": "red_d"},
+    {"name": "green",  "style": "green",  "paper_style": "paper_green",  "fill_a": "green_a",  "fill": "green_m",  "fill_b": "green_b",  "stroke": "green_d",  "wire": "green_c",   "label": "green_d"},
+    {"name": "blue",   "style": "blue",   "paper_style": "paper_blue",   "fill_a": "blue_a",   "fill": "blue_m",   "fill_b": "blue_b",   "stroke": "blue_d",   "wire": "ctrl_blue", "label": "ctrl_blue"},
+    {"name": "yellow", "style": "yellow", "paper_style": "paper_yellow", "fill_a": "yellow_a", "fill": "yellow_m", "fill_b": "yellow_b", "stroke": "yellow_d", "wire": "yellow_d",  "label": "yellow_d"},
+    {"name": "orange", "style": "orange", "paper_style": "paper_orange", "fill_a": "orange_a", "fill": "orange_m", "fill_b": "orange_b", "stroke": "orange_d", "wire": "orange_c",  "label": "orange_d"},
+    {"name": "red",    "style": "red",    "paper_style": "paper_red",    "fill_a": "red_a",    "fill": "red_m",    "fill_b": "red_b",    "stroke": "red_d",    "wire": "red_c",     "label": "red_d"},
 ]
 
 def accent_tier(rank: int) -> Dict[str, str]:

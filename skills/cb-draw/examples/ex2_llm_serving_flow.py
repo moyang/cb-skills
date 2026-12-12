@@ -18,7 +18,7 @@ d = BattenDiagram(
 )
 
 # Priority 1 Green: Stateful Model Weights & KV Cache Storage (rail, Pretrained LLM, INT4 Ckpt, Paged KV)
-rail = d.box(10, 62, 30, 224, "Model Weights & KV Pool", style="paper_green", rx=0, rotate_label=-90, bold=True, fs=10.5)
+rail = d.box(10, 62, 30, 224, "Model Weights & KV Pool", style="green", rx=0, rotate_label=-90, bold=True, fs=10.5)
 
 # Top-left pocket glossary (borderless, crisp!)
 d.glossary(10, 8, [
@@ -30,10 +30,10 @@ d.glossary(10, 8, [
 # Offline Preparation Container (pure white background, crisp sharp rx=0 boxes!)
 d.container(144, 8, 460, 72, title="Offline Preparation", dashed=True,
             fill="white", stroke="gray_divider", sw=0.85, title_pos="top-left", fs=10.0)
-src_m  = d.box(154, 28, 86, 42, "Pretrained\nLLM (FP16)", style="paper_green", rx=0, fs=10.5)
-quant  = d.box(274, 28, 96, 42, "AWQ / GPTQ\nQuantizer", style="paper_yellow", rx=0, fs=10.5)
-eval_q = d.box(406, 28, 96, 42, "Perplexity &\nEval Suite", style="paper_yellow", dashed=True, rx=0, fs=10.5)
-ckpt   = d.box(534, 28, 60, 42, "INT4\nCkpt", style="paper_green", rx=0, fs=10.5)
+src_m  = d.box(154, 28, 86, 42, "Pretrained\nLLM (FP16)", style="green", rx=0, fs=10.5)
+quant  = d.box(274, 28, 96, 42, "AWQ / GPTQ\nQuantizer", style="yellow", rx=0, fs=10.5)
+eval_q = d.box(406, 28, 96, 42, "Perplexity &\nEval Suite", style="yellow", dashed=True, rx=0, fs=10.5)
+ckpt   = d.box(534, 28, 60, 42, "INT4\nCkpt", style="green", rx=0, fs=10.5)
 
 d.wire([src_m.right(), quant.left()], label="FP16", label_dy=-6, label_fs=9.5)
 d.wire([quant.right(), eval_q.left()], label="INT4", label_dy=-6, label_fs=9.5)
@@ -44,13 +44,13 @@ d.container(84, 102, 520, 184, title="Online Serving Engine (Continuous Batching
             fill="white", stroke="black", sw=1.00, title_pos="top-left", fs=10.5)
 
 req_in = d.box(94,  128, 78, 42, "Tokenized\nPrompts", style="paper_gray", rx=0, fs=10.5)
-sched  = d.box(198, 128, 82, 42, "Batch\nScheduler", style="paper_yellow", rx=0, fs=10.5)
-draft  = d.box(324, 128, 92, 42, "Draft Model\n(K Tokens)", style="paper_blue", rx=0, fs=10.5)
-verify = d.box(460, 128, 134, 42, "Target Verifier\n(Speculative Check)", style="paper_red", rx=0, fs=10.5, sw=1.05)
+sched  = d.box(198, 128, 82, 42, "Batch\nScheduler", style="yellow", rx=0, fs=10.5)
+draft  = d.box(324, 128, 92, 42, "Draft Model\n(K Tokens)", style="blue", rx=0, fs=10.5)
+verify = d.box(460, 128, 134, 42, "Target Verifier\n(Speculative Check)", style="red", rx=0, fs=10.5, sw=1.05)
 
 # Bottom row: generous 56px mid-corridor (y=170..226) AND generous 44px horizontal gap for 'blocks'!
-kv_mgr = d.sram(198, 226, 82, 44, "Paged KV\nBlock Table", clk=False, stack=2, style="paper_green", sw=0.85, fs=10.5, bold=False)
-heads  = d.stacked_box(324, 226, 92, 44, "FlashAttn\nWorkers", copies=3, offset=3.5, style="paper_blue", sw=0.85, fs=10.5)
+kv_mgr = d.sram(198, 226, 82, 44, "Paged KV\nBlock Table", clk=False, stack=2, style="green", sw=0.90, fs=10.5, bold=False)
+heads  = d.stacked_box(324, 226, 92, 44, "FlashAttn\nWorkers", copies=3, offset=3.5, style="blue", sw=0.90, fs=10.5)
 stream = d.box(460, 226, 134, 44, "Detokenizer &\nSSE Stream", style="paper_gray", rx=0, fs=10.5)
 
 # Rail feeds (54px clear run so 'vocab' & 'KV pages' sit cleanly centered!)

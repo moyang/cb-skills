@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg"
      xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
      xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-     viewBox="2 -5 380 188" width="380" height="188" role="img">
+     viewBox="2 -7 380 190" width="380" height="190" role="img">
   <title>2-Stage Pipelined Multiply-Accumulate (MAC) Datapath</title>
   <desc>Compact V3.2 paper-grade 2-stage pipelined MAC datapath with black data buses and authentic #4588d6 control signals.</desc>
   <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" inkscape:document-units="px" showgrid="true">
@@ -15,19 +15,22 @@
     <marker id="arrow_000000_sm" viewBox="0 0 6.8 4.1" markerWidth="6.8" markerHeight="4.1" refX="6.6" refY="2.05" orient="auto" markerUnits="userSpaceOnUse">
     <path d="M 0,0 L 6.8,2.05 L 0,4.1 L 1.63,2.05 Z" fill="#000000"/>
   </marker>
+    <marker id="arrow_4588d6_xs" viewBox="0 0 5.6 3.5" markerWidth="5.6" markerHeight="3.5" refX="5.4" refY="1.75" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M 0,0 L 5.6,1.75 L 0,3.5 L 1.34,1.75 Z" fill="#4588d6"/>
+  </marker>
   </defs>
-  <rect id="canvas-bg" x="2" y="-5" width="380" height="188" fill="#ffffff" stroke="none"/>
+  <rect id="canvas-bg" x="2" y="-7" width="380" height="190" fill="#ffffff" stroke="none"/>
   <g id="layer-bg" inkscape:groupmode="layer" inkscape:label="Background &amp; Stage Dividers">
-    <rect x="8" y="25" width="152" height="141" fill="#f4faff" stroke="none"/>
-    <rect x="160" y="25" width="216" height="141" fill="#f6ffed" stroke="none"/>
+    <rect x="8" y="25" width="152" height="141" fill="#e8f6ff" stroke="none"/>
+    <rect x="160" y="25" width="216" height="141" fill="#ecffd7" stroke="none"/>
     <line x1="160" y1="25" x2="160" y2="58" stroke="#8c8c8c" stroke-width="0.85" stroke-dasharray="4,3"/>
   </g>
   <g id="layer-wires" inkscape:groupmode="layer" inkscape:label="Wires &amp; Buses">
     <path d="M 127.5,12 L 225,12" fill="none" stroke="#4588d6" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_4588d6_sm)"/>
     <path d="M 12,77 L 54,77" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
-    <path d="M 12,129 L 54,129" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 12,132 L 54,132" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
     <path d="M 70,77 L 82,77 L 82,92 L 94,92" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
-    <path d="M 70,129 L 82,129 L 82,106 L 94,106" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
+    <path d="M 70,132 L 82,132 L 82,106 L 94,106" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
     <path d="M 140,99 L 152,99" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
     <path d="M 168,99 L 196,99 L 196,81.64 L 246,81.64" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
     <path d="M 192,110.36 L 208,110.36" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
@@ -36,22 +39,22 @@
     <path d="M 318,99 L 372,99" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
     <circle cx="327" cy="99" r="2" fill="#000000"/>
     <path d="M 327,99 L 327,147 L 194,147 L 194,122.36 L 208,122.36" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_sm)"/>
-    <path d="M 62,163 L 62,144" fill="none" stroke="#4588d6" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_4588d6_sm)"/>
-    <path d="M 62,98 L 62,92" fill="none" stroke="#4588d6" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_4588d6_sm)"/>
-    <path d="M 40,154 L 40,98 L 62,98" fill="none" stroke="#4588d6" stroke-width="0.9" stroke-linejoin="miter"/>
-    <path d="M 62,154 L 40,154" fill="none" stroke="#4588d6" stroke-width="0.9" stroke-linejoin="miter"/>
-    <circle cx="62" cy="154" r="2" fill="#4588d6"/>
+    <path d="M 62,163 L 62,147" fill="none" stroke="#4588d6" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_4588d6_xs)"/>
+    <path d="M 62,101 L 62,92" fill="none" stroke="#4588d6" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_4588d6_xs)"/>
+    <path d="M 44,156 L 44,101 L 62,101" fill="none" stroke="#4588d6" stroke-width="0.9" stroke-linejoin="miter"/>
+    <path d="M 62,156 L 44,156" fill="none" stroke="#4588d6" stroke-width="0.9" stroke-linejoin="miter"/>
+    <circle cx="62" cy="156" r="2" fill="#4588d6"/>
     <path d="M 160,163 L 160,122" fill="none" stroke="#4588d6" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_4588d6_sm)"/>
     <path d="M 215,163 L 215,130.86" fill="none" stroke="#4588d6" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_4588d6_sm)"/>
     <path d="M 310,163 L 310,122" fill="none" stroke="#4588d6" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_4588d6_sm)"/>
   </g>
   <g id="layer-blocks" inkscape:groupmode="layer" inkscape:label="Modules &amp; Primitives">
     <g id="box_1" data-kind="node">
-    <rect x="40.5" y="3" width="87" height="18" fill="#e8f6ff" stroke="#000000" stroke-width="0.85"/>
+    <rect x="40.5" y="3" width="87" height="18" fill="#c2ecfa" stroke="#004455" stroke-width="0.9"/>
   </g>
     <text x="84" y="15.57" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle">Stage M Control</text>
     <g id="box_2" data-kind="node">
-    <rect x="225" y="3" width="86" height="18" fill="#e8f6ff" stroke="#000000" stroke-width="0.85"/>
+    <rect x="225" y="3" width="86" height="18" fill="#c2ecfa" stroke="#004455" stroke-width="0.9"/>
   </g>
     <text x="268" y="15.57" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle">Stage A Control</text>
     <g id="reg_3" data-kind="register">
@@ -59,11 +62,11 @@
     <path d="M 57,92 L 62,85.5 L 67,92" fill="none" stroke="#2b5400" stroke-width="1"/>
   </g>
     <g id="reg_4" data-kind="register">
-    <rect x="54" y="114" width="16" height="30" fill="#ccf59f" stroke="#2b5400" stroke-width="1"/>
-    <path d="M 57,144 L 62,137.5 L 67,144" fill="none" stroke="#2b5400" stroke-width="1"/>
+    <rect x="54" y="117" width="16" height="30" fill="#ccf59f" stroke="#2b5400" stroke-width="1"/>
+    <path d="M 57,147 L 62,140.5 L 67,147" fill="none" stroke="#2b5400" stroke-width="1"/>
   </g>
     <g id="box_5" data-kind="node">
-    <rect x="94" y="78" width="46" height="42" fill="#fffbd7" stroke="#000000" stroke-width="0.85"/>
+    <rect x="94" y="78" width="46" height="42" fill="#fef3a0" stroke="#544300" stroke-width="0.9"/>
   </g>
     <text x="117" y="96.36" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11" fill="#000000" text-anchor="middle">mul</text>
   <text x="117" y="109.12" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11" fill="#000000" text-anchor="middle">16×16</text>
@@ -86,17 +89,17 @@
   <g id="layer-annotations" inkscape:groupmode="layer" inkscape:label="Labels &amp; Annotations">
     <text x="84" y="40.74" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11" fill="#000000" text-anchor="middle" font-weight="bold">Stage M (Multiply)</text>
     <text x="268" y="40.74" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11" fill="#000000" text-anchor="middle" font-weight="bold">Stage A (Accumulate)</text>
-    <text x="176.25" y="9.23" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#4588d6" text-anchor="middle">val_MA</text>
+    <text x="176.25" y="7.73" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#4588d6" text-anchor="middle">val_MA</text>
     <text x="62" y="56.3" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle">a_reg</text>
-    <text x="62" y="108.3" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle">b_reg</text>
+    <text x="62" y="111.3" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle">b_reg</text>
     <text x="160" y="70.3" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle">prod_MA</text>
     <text x="310" y="70.3" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle">acc_reg</text>
-    <line x1="29.5" y1="81.5" x2="36.5" y2="72.5" stroke="#000000" stroke-width="0.95"/>
-    <text x="33" y="70.9" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle">16b</text>
+    <line x1="22.5" y1="81.5" x2="29.5" y2="72.5" stroke="#000000" stroke-width="0.95"/>
+    <text x="26" y="70.9" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle">16b</text>
     <text x="12" y="90.4" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="start">in_a</text>
-    <line x1="29.5" y1="133.5" x2="36.5" y2="124.5" stroke="#000000" stroke-width="0.95"/>
-    <text x="33" y="122.9" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle">16b</text>
-    <text x="12" y="142.4" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="start">in_b</text>
+    <line x1="22.5" y1="136.5" x2="29.5" y2="127.5" stroke="#000000" stroke-width="0.95"/>
+    <text x="26" y="125.9" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="middle">16b</text>
+    <text x="12" y="145.4" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="start">in_b</text>
     <line x1="178.5" y1="103.5" x2="185.5" y2="94.5" stroke="#000000" stroke-width="0.95"/>
     <text x="182" y="92.73" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle">32b</text>
     <text x="188" y="113.76" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10" fill="#000000" text-anchor="end">0</text>
