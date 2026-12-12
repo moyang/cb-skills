@@ -152,8 +152,8 @@ d.wire([(246, 6), (246, 238)], arrow_end=False, color="gray_mid", sw=0.70, dashe
 # ---------------------------------------------------------------------------
 rx0, rw = 256.0, 222.0
 
-# --- R0 (deg = 0, exact, y=6..50, h=44 — sharp rx=0 Batten geometry!) ---
-card_bg(rx0, 6, rw, 44, style="yellow", rx=0, dashed=False, sw=0.85)
+# --- R0 (deg = 0, exact, y=6..50, h=44 — lightest Yellow A background container!) ---
+card_bg(rx0, 6, rw, 44, style="yellow_a", rx=0, dashed=False, sw=0.85)
 d.text(rx0 + 6, 15, "R0", fs=10.4, bold=True, anchor="start", color="black")
 d.text(rx0 + 23, 15, "(deg = 0, exact)", fs=10.0, bold=False, anchor="start", color="gray_dark")
 d.wire([(rx0 + 34, 34), (rx0 + 54, 34)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
@@ -162,8 +162,8 @@ d.box(rx0 + 54, 24, 24, 20, "", style="green_b", sw=0.85)
 d.math_text(rx0 + 66, 34, "k*_{u}", fs=10.2, bold=False, color="black", layer="blocks")
 d.math_text(rx0 + 86, 34, "k*_{u} = argmin_{i} c_{u}[i]", fs=10.2, bold=False, anchor="start", color="black")
 
-# --- R1 (deg = 1, exact, y=56..112, h=56 — clean 4px gap between node u and reduction arrow!) ---
-card_bg(rx0, 56, rw, 56, style="yellow", rx=0, dashed=False, sw=0.85)
+# --- R1 (deg = 1, exact, y=56..112, h=56 — lightest Yellow A background container!) ---
+card_bg(rx0, 56, rw, 56, style="yellow_a", rx=0, dashed=False, sw=0.85)
 d.text(rx0 + 6, 65, "R1", fs=10.4, bold=True, anchor="start", color="black")
 d.text(rx0 + 23, 65, "(deg = 1, exact)", fs=10.0, bold=False, anchor="start", color="gray_dark")
 d.wire([(rx0 + 16, 86), (rx0 + 44, 86)], arrow_end=False, color="black", sw=1.0)
@@ -175,8 +175,8 @@ d.text(rx0 + 46, 102.5, "push u", fs=9.2, italic=True, color="gray_dark")
 d.math_text(rx0 + 98, 81, "c'_{v}[j] += min_{i}(", fs=10.1, bold=False, anchor="start", color="black")
 d.math_text(rx0 + 104, 95, "c_{u}[i] + C_{uv}[i,j])", fs=10.1, bold=False, anchor="start", color="black")
 
-# --- R2 (deg = 2, exact, y=118..186, h=68 — consistent italic math variables!) ---
-card_bg(rx0, 118, rw, 68, style="yellow", rx=0, dashed=False, sw=0.85)
+# --- R2 (deg = 2, exact, y=118..186, h=68 — lightest Yellow A background container!) ---
+card_bg(rx0, 118, rw, 68, style="yellow_a", rx=0, dashed=False, sw=0.85)
 d.text(rx0 + 6, 127, "R2", fs=10.4, bold=True, anchor="start", color="black")
 d.text(rx0 + 23, 127, "(deg = 2, exact)", fs=10.0, bold=False, anchor="start", color="gray_dark")
 d.wire([(rx0 + 13, 164), (rx0 + 28, 146), (rx0 + 43, 164)], arrow_end=False, color="black", sw=1.0)
@@ -192,8 +192,8 @@ d.math_text(rx0 + 93, 148, "C'_{vw}[j,k] += min_{i}(", fs=10.0, bold=False, anch
 d.math_text(rx0 + 95, 162, "c_{u}[i]+C_{uv}[i,j]+C_{uw}[i,k])", fs=9.4, bold=False, anchor="start", color="black")
 d.text(rx0 + 93, 177.5, "Exact on series-parallel", fs=9.2, italic=True, color="gray_dark", anchor="start")
 
-# --- RN (deg >= 3, heuristic, dashed!) ---
-card_bg(rx0, 192, rw, 48, style="yellow", rx=0, dashed=True, sw=0.85)
+# --- RN (deg >= 3, heuristic, dashed lightest Yellow A background container!) ---
+card_bg(rx0, 192, rw, 48, style="yellow_a", rx=0, dashed=True, sw=0.85)
 d.text(rx0 + 6, 201, "RN", fs=10.4, bold=True, anchor="start", color="black")
 d.text(rx0 + 25, 201, "(deg ≥ 3, heuristic)", fs=10.0, bold=False, anchor="start", color="gray_dark")
 cx_s, cy_s = rx0 + 34, 223
@@ -258,8 +258,8 @@ d.wire([(s1_x + s1_w, 88), (stk_x, 88)], arrow_end=True, color="black", sw=0.90,
 d.wire([(stk_cx, 102), (stk_cx, 148)], arrow_end=True, color="black", sw=0.95, arrow_size="xs",
        label="Pop", label_pos=(stk_cx, 124), label_fs=9.6, label_color="black", mask_label=True)
 
-# Step 3: R0 + Stack Back-Propagation (Priority 1 Green solution box!)
-card_bg(498, 148, 182, 92, style="green", rx=0, sw=0.95)
+# Step 3: R0 + Stack Back-Propagation (lightest Green A background box, nested Opt block in Green B!)
+card_bg(498, 148, 182, 92, style="green_a", rx=0, sw=0.95)
 d.text(589, 158, "3. R0 & Back-Prop", fs=10.4, bold=True, color="black")
 d.math_text(504, 173, "R0(v'_{2}): [4,7,7] → v_{2}=r0", fs=9.8, bold=False, anchor="start", color="black")
 d.math_text(504, 188, "Pop v_{1}: [∞,3,8] → v_{1}=r1", fs=9.8, bold=False, anchor="start", color="black")

@@ -106,8 +106,8 @@ for dy in (-7, 7):
     d.wire([(c3[0] + 74, c3[1] + 24 + dy), (bb_x + bb_w, c3[1] + 24 + dy)], arrow_end=False, color="black", sw=0.85)
 d.text(bb_x + bb_w - 4, 86, "5 Opt", fs=9.2, bold=False, color="black", anchor="end")
 
-# Chip C0..C3 (Priority 1 Green M + Green D borders, Green B HBM, crisp black text at 1x!)
-d.box(c0[0], c0[1], c0[2], c0[3], "", style="green", sw=0.95)
+# Chip C0 (container holding SRAM/CAE/HBM -> lightest Green A) & sibling chips C1..C3 (normal Green B leaf blocks)!
+d.box(c0[0], c0[1], c0[2], c0[3], "", style="green_a", sw=0.95)
 d.text(c0[0] + 37, c0[1] + 8.0, "TPU 8i (C0)", fs=9.6, bold=True, color="black", layer="blocks")
 d.box(c0[0] + 3,  c0[1] + 14.5, 34, 14.5, "SRAM", style="paper", sw=0.75, fs=8.8, bold=False)
 d.box(c0[0] + 39, c0[1] + 14.5, 32, 14.5, "CAE",  style="blue", sw=0.75, fs=8.8, bold=False)
@@ -156,7 +156,7 @@ raw_chord(bb_centers[0], bb_centers[4], color="red_c", sw=1.55)
 
 for k, (bx, by) in enumerate(bb_centers):
     if k == 0:
-        d.box(bx - bb_w2 / 2.0, by - bb_h2 / 2.0, bb_w2, bb_h2, "", style="yellow_b", sw=1.15)
+        d.box(bx - bb_w2 / 2.0, by - bb_h2 / 2.0, bb_w2, bb_h2, "", style="paper_yellow", sw=1.45)
     elif k == 4:
         d.box(bx - bb_w2 / 2.0, by - bb_h2 / 2.0, bb_w2, bb_h2, "", style="red", sw=1.15)
     else:
@@ -210,7 +210,7 @@ d.math_text(ocs_cx, ocs_cy + 13.5, "All-to-All K_{36}", fs=9.8, bold=False, colo
 
 for gx, gy_c, glbl, is_g0, is_gk in grp_nodes:
     if is_g0:
-        d.box(gx - gw / 2.0, gy_c - gh / 2.0, gw, gh, "", style="blue_b", sw=1.15)
+        d.box(gx - gw / 2.0, gy_c - gh / 2.0, gw, gh, "", style="paper_blue", sw=1.45)
     elif is_gk:
         d.box(gx - gw / 2.0, gy_c - gh / 2.0, gw, gh, "", style="red", sw=1.15)
     else:
@@ -293,7 +293,7 @@ for idx, (num, kind, is_focal) in enumerate(hop_labels):
     col = "red_c" if is_focal else "black"
     sw_h = 1.45 if is_focal else 0.90
     d.wire([(x1, my), (x2, my)], arrow_end=True, color=col, sw=sw_h, arrow_size="xs")
-    hop_badge(mx, my - 9.0, num, stroke_col=col, fill_hex=PALETTE["red_m"] if is_focal else "#ffffff", bold=is_focal)
+    hop_badge(mx, my - 9.0, num, stroke_col=col, fill_hex=PALETTE["red_a"] if is_focal else "#ffffff", bold=is_focal)
     d.text(mx, ny + nh + 10.0, kind, fs=9.4, bold=is_focal, color="red_d" if is_focal else "black")
 
 d.math_text(src_x0 + src_w / 2.0, 252, "Source G_{0} (3 hops)", fs=9.8, bold=False, color="black")
@@ -315,7 +315,7 @@ for r_idx, (m, v_t, v_i, is_hdr) in enumerate(rows):
     ry = ty + r_idx * rh
     f0 = "gray_light" if is_hdr else "gray_bg"
     f1 = "gray_light" if is_hdr else "white"
-    f2 = "green_b" if is_hdr else ("red_m" if r_idx == 3 else "green_m")
+    f2 = "green_b" if is_hdr else ("red_b" if r_idx == 3 else "green_a")
     d.box(tx,               ry, c0_w, rh, m,   style="paper", fill=f0, sw=0.75, fs=9.8, bold=is_hdr)
     d.box(tx + c0_w,        ry, c1_w, rh, v_t, style="paper", fill=f1, sw=0.75, fs=9.8, bold=is_hdr)
     d.box(tx + c0_w + c1_w, ry, c2_w, rh, v_i, style="paper", fill=f2, sw=0.75, fs=9.8, bold=(is_hdr or r_idx == 3))

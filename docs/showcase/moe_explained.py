@@ -64,7 +64,7 @@ def expert_block(x, y, w, h, idx, active_slots, idle=False):
         d.text(node.cx, node.y + 24.5, "idle", fs=9.5, italic=True, color="gray_dark", layer="blocks")
         return node
 
-    node = d.box(x, y, w, h, "", style=EXP["style"], sw=0.85, rx=0)
+    node = d.box(x, y, w, h, "", style=EXP["bg_style"], sw=0.85, rx=0)
     d.math_text(node.cx, node.y + 10.5, f"FFN E_{{{idx}}}", fs=10.5, color="black", layer="blocks")
     sw_cell, sh_cell = 18.0, 12.5
     gx = node.cx - sw_cell
@@ -249,17 +249,17 @@ disp = d.box(d0_x, 54, tot_w, 22, "All-to-All (Dispatch)", style=COMM["style"], 
 d.connect(dev0.s, (d0_cx, disp.y), color="black", sw=0.90, arrow_size="xs")
 d.connect(dev1.s, (d1_cx, disp.y), color="black", sw=0.90, arrow_size="xs")
 
-# Sharded Local Experts — Yellow A with generous 12.5px micro-token strips & balanced inner padding
+# Sharded Local Experts — Yellow A enclosing boxes holding Green B / Blue B micro-token strips!
 c_ey, c_eh, c_ew = 97.0, 40.0, 40.0
-ce0 = d.box(d0_x + 2,       c_ey, c_ew, c_eh, "", style=EXP["style"], sw=0.85)
+ce0 = d.box(d0_x + 2,       c_ey, c_ew, c_eh, "", style=EXP["bg_style"], sw=0.85)
 d.math_text(ce0.cx, c_ey + 11.0, "E_{0}", fs=10.5, color="black", layer="blocks")
 d.micro_tokens(ce0.cx - 10, c_ey + 23.0, n=1, cell_w=20, cell_h=12.5, highlights={0: T1["fill_b"]}, labels=["t_{1}"], fs=8.5, sw=0.65)
 
-ce1 = d.box(d0_x + dw - 42, c_ey, c_ew, c_eh, "", style=EXP["style"], sw=0.85)
+ce1 = d.box(d0_x + dw - 42, c_ey, c_ew, c_eh, "", style=EXP["bg_style"], sw=0.85)
 d.math_text(ce1.cx, c_ey + 11.0, "E_{1}", fs=10.5, color="black", layer="blocks")
 d.micro_tokens(ce1.cx - 10, c_ey + 23.0, n=1, cell_w=20, cell_h=12.5, highlights={0: T2["fill_b"]}, labels=["t_{2}"], fs=8.5, sw=0.65)
 
-ce2 = d.box(d1_x + 2,       c_ey, c_ew, c_eh, "", style=EXP["style"], sw=0.85)
+ce2 = d.box(d1_x + 2,       c_ey, c_ew, c_eh, "", style=EXP["bg_style"], sw=0.85)
 d.math_text(ce2.cx, c_ey + 11.0, "E_{2}", fs=10.5, color="black", layer="blocks")
 d.micro_tokens(ce2.cx - 16, c_ey + 23.0, n=2, cell_w=16, cell_h=12.5, highlights={0: T1["fill_b"], 1: T2["fill_b"]}, labels=["t_{1}", "t_{2}"], fs=8.2, sw=0.65)
 

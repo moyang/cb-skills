@@ -50,11 +50,11 @@
   </g>
   <g id="layer-blocks" inkscape:groupmode="layer" inkscape:label="Modules &amp; Primitives">
     <g id="box_1" data-kind="node">
-    <rect x="40.5" y="3" width="87" height="18" fill="#c2ecfa" stroke="#004455" stroke-width="0.9"/>
+    <rect x="40.5" y="3" width="87" height="18" fill="#9be3f5" stroke="#004455" stroke-width="0.9"/>
   </g>
     <text x="84" y="15.57" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle">Stage M Control</text>
     <g id="box_2" data-kind="node">
-    <rect x="225" y="3" width="86" height="18" fill="#c2ecfa" stroke="#004455" stroke-width="0.9"/>
+    <rect x="225" y="3" width="86" height="18" fill="#9be3f5" stroke="#004455" stroke-width="0.9"/>
   </g>
     <text x="268" y="15.57" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.5" fill="#000000" text-anchor="middle">Stage A Control</text>
     <g id="reg_3" data-kind="register">
@@ -66,7 +66,7 @@
     <path d="M 57,147 L 62,140.5 L 67,147" fill="none" stroke="#2b5400" stroke-width="1"/>
   </g>
     <g id="box_5" data-kind="node">
-    <rect x="94" y="78" width="46" height="42" fill="#fef3a0" stroke="#544300" stroke-width="0.9"/>
+    <rect x="94" y="78" width="46" height="42" fill="#fce94f" stroke="#544300" stroke-width="0.9"/>
   </g>
     <text x="117" y="96.36" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11" fill="#000000" text-anchor="middle">mul</text>
   <text x="117" y="109.12" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="11" fill="#000000" text-anchor="middle">16×16</text>
