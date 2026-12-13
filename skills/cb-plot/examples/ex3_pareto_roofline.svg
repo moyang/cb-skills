@@ -125,7 +125,7 @@
     <line x1="657.5" y1="185" x2="657.5" y2="188.2" stroke="#000000" stroke-width="0.7"/>
   </g>
     <g data-kind="axes" data-plot-bbox="44,28,325.95,185" data-has-ylabel="1" data-has-xlabel="1" data-has-xticks="1" data-has-yticks="1" id="ax_1_frame">
-    <rect x="44" y="28" width="281.95" height="157" fill="none" stroke="#000000" stroke-width="0.85" data-kind="spine"/>
+    <path d="M 44,28 L 44,185 L 325.95,185" fill="none" stroke="#000000" stroke-width="0.85" stroke-linecap="square" data-kind="spine"/>
     <line x1="40.8" y1="179.19" x2="44" y2="179.19" stroke="#000000" stroke-width="0.7"/>
     <line x1="40.8" y1="150.11" x2="44" y2="150.11" stroke="#000000" stroke-width="0.7"/>
     <line x1="40.8" y1="121.04" x2="44" y2="121.04" stroke="#000000" stroke-width="0.7"/>

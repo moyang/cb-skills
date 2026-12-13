@@ -32,7 +32,7 @@ def build(out_svg: str) -> str:
 
     # --- Panel (a): Physical Throughput (TOPS) vs. Energy Efficiency (TOPS/W) ---
     # Dimensionally exact: Power (W) = Throughput (TOPS) / Energy Eff. (TOPS/W)
-    ax1.boxed = True
+    ax1.boxed = False
     ax1.grid = "xy"
     ax1.iso_lines([1.0, 2.0, 4.0], mode="power", label_fmt="{:.0f} W",
                   color="gray_mid", text_color="gray_dark")

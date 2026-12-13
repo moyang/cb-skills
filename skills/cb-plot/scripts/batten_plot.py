@@ -1118,7 +1118,7 @@ class Axes:
     ) -> "Axes":
         """Draw an annotated design-space heatmap with authentic cbatten.gpl ramps."""
         self._chart_kinds.add("heatmap")
-        self.boxed = True
+        self.boxed = False
         self.grid = "none"
         nrows = len(matrix)
         ncols = len(matrix[0]) if nrows else 0

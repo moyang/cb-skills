@@ -265,7 +265,12 @@ def audit_svg_plot(svg_path: str) -> Dict[str, Any]:
             if fam == "off_palette":
                 off_palette[base_fill] = off_palette.get(base_fill, 0) + 1
 
-        # Axes completeness check
+        # Axes completeness & open L-axis spine check (no upper/right boundary lines!)
+        if tag == "rect" and kind == "spine":
+            add("error", "axes", "boxed-top-right-spines",
+                "Plot panel draws upper and right boundary lines (boxed=True).",
+                "Set boxed=False to use clean open L-axes with no top or right boundary lines.")
+
         if tag == "g" and kind == "axes":
             axes_count += 1
             if elem.attrib.get("data-has-ylabel") == "0" and elem.attrib.get("data-has-yticks") == "1":

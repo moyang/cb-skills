@@ -49,10 +49,10 @@ Every plot must remain 100% legible when printed in monochrome or read by colorb
 - **Bars**: Always draw a crisp **`0.6–0.7 px` `#000000` outline** around every bar and stacked segment. When `≥ 4` multi-hue categories appear (especially stacked breakdowns), combine color with native SVG `<pattern>` hatches (`""`, `"///"`, `"..."`, `"\\\\\\"`, `"xxx"`).
 - **Lines & Scatter**: Assign every series a **distinct marker geometry** (`●`, `■`, `▲`, `◆`, `▼`, `×`, `★`) with crisp `#000000` marker outlines (`0.6 px`) and optional dash differentiation (`solid`, `dashed`, `dotted`).
 
-## 6. High Data-Ink Ratio: Clean L-Axes & Subtle Background Grids
-- **L-axes by default (`boxed=False`)**: Keep only crisp left and bottom spines (`0.85 px` `#000000`) on bar charts and scaling sweeps; use a full frame (`boxed=True`) for scatter/Pareto, roofline, and heatmap panels.
+## 6. High Data-Ink Ratio: Clean Open L-Axes & Subtle Background Grids
+- **Open L-axes everywhere (`boxed=False`)**: Keep **only** crisp left and bottom spines (`0.85 px` `#000000`) — **never** draw upper or right boundary lines on bar charts, line sweeps, scatter/Pareto frontiers, or rooflines (matching Prof. Batten's *UE-CGRA* Fig. 7 and *PyMTL* Fig. 14).
 - **Short outward hair-ticks (`3.2 px`, `0.7 px` stroke)** plus minor log ticks on `log10` axes.
-- **Subtle horizontal-only gridlines (`#cccccc`, `0.55 px`, dashed)** strictly **behind** data (`layer-grid`), never overpowering bars or curves.
+- **Subtle dashed gridlines (`#cccccc`, `0.55 px`, dashed)** strictly **behind** data (`layer-grid`), never overpowering bars or curves.
 
 ## 7. Compact Frameless Top Legend & Zero Data Occlusion
 - Prefer a **single-row (or compact 2-row) frameless horizontal legend centered directly above the plot** (`loc="top", framed=False`).

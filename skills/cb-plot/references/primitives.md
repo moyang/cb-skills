@@ -29,12 +29,12 @@ fig = BattenPlot(width=640, height=220, font_mode="helvetica")
 # Single panel
 ax = fig.subplots(1, 1, margin_left=40, margin_right=8, margin_top=24, margin_bottom=44)
 
-# Two side-by-side panels with shared top legend space
+# Two side-by-side panels with shared top legend space (open L-axes, no top/right boundary lines)
 ax1, ax2 = fig.subplots(
     1, 2,
     margin_left=42, margin_right=10, margin_top=26, margin_bottom=42,
     wspace=48, width_ratios=[1.05, 1.0],
-    boxed=True, grid="xy",
+    boxed=False, grid="xy",
 )
 ```
 
@@ -111,7 +111,7 @@ fig = BattenPlot(width=680, height=225, font_mode="times")
 ax1, ax2 = fig.subplots(
     1, 2,
     margin_left=42, margin_right=10, margin_top=26, margin_bottom=46,
-    wspace=48, boxed=True, grid="xy",
+    wspace=48, boxed=False, grid="xy",
 )
 
 # Panel (a): Performance vs Energy Efficiency with Iso-Power lines & Pareto hull

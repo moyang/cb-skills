@@ -36,9 +36,9 @@ You are an **independent, strict academic-paper figure reviewer** evaluating a s
 - **0–2 (FAIL)**: Legend overlaps plotted data, giant bulky side legend wasting horizontal space, or awkward bloated square aspect ratio.
 
 ### 5. Data-Ink Ratio & Micro-Craft (`0–5`)
-- **5**: Clean L-axes (or crisp box for scatter/Pareto/heatmap); subtle dashed horizontal gridlines strictly behind data; sharp `gmean` vertical divider; crisp clipped-bar wave breaks; subtle dashed iso-power/roofline/Pareto contours with clean inline labels; zero chartjunk (no 3D effects, drop shadows, or redundant top banner titles).
+- **5**: Clean open L-axes (`boxed=False`, strictly **no** upper or right boundary lines); subtle dashed gridlines strictly behind data; sharp `gmean` vertical divider; crisp clipped-bar wave breaks; subtle dashed iso-power/roofline/Pareto contours with clean inline labels; zero chartjunk (no 3D effects, drop shadows, or redundant top banner titles).
 - **3**: Slightly busy gridlines or minor visual clutter around direct labels.
-- **0–2 (FAIL)**: Heavy gridlines fighting data, chartjunk/banners, or broken/ugly marker/pattern rendering.
+- **0–2 (FAIL)**: Unwanted upper/right boundary spines (`boxed=True`), heavy gridlines fighting data, chartjunk/banners, or broken/ugly marker/pattern rendering.
 
 ### 6. Insight Clarity & 5-Second Cold-Read (`0–5`)
 - **5**: Within 5 seconds, a reader immediately grasps the core quantitative takeaway (e.g., `gmean` speedup, dominant stall component, Pareto knee, or scaling ceiling) without hunting through a caption.

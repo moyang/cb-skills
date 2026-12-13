@@ -40,11 +40,11 @@ Read [references/principles.md](./references/principles.md) and commit to four d
 2. **Chart Archetype & Truthfulness**:
    - **Grouped bars**: always start linear Y-axis at `0.0`; add `baseline=1.0` for speedups, `gmean_index=-1` for geometric mean divider, and `clip_cap=True` for extreme outliers.
    - **Stacked breakdowns**: use `normalize=True` (0–100%) or normalized time, crisp `0.6 px` `#000000` borders, and grayscale-safe SVG `<pattern>` hatches (`use_hatches=True`).
-   - **Line / Scatter / Pareto / Roofline**: use distinct grayscale-safe markers (`● ■ ▲ ◆ ▼`), `boxed=True` for scatter/Pareto/roofline/heatmaps, and subtle dashed iso-power / Pareto hulls.
+   - **Line / Scatter / Pareto / Roofline**: use distinct grayscale-safe markers (`● ■ ▲ ◆ ▼`), open L-axes (`boxed=False`, no upper or right boundary lines), and subtle dashed iso-power / Pareto hulls.
 3. **Strict `cbatten.gpl` Color Priority Ladder**:
    - Climb strictly **`0. White/Gray (Baseline) → 1. Green → 2. Blue → 3. Yellow → 4. Orange → 5. Red (Alert / Bottleneck / Focal Delta Only)`**, or use a monotonic **`"green_ramp"`** (`white → Green A → B → C → D`) for progressive architecture configs.
 4. **Zero-Chartjunk Framing**:
-   - Compact frameless top horizontal legend (`fig.legend(loc="top", framed=False)`), L-axes (`boxed=False`) on bars/sweeps, subtle dashed horizontal gridlines strictly behind data, and **no** giant top banner titles (LaTeX captions own figure titles).
+   - Compact frameless top horizontal legend (`fig.legend(loc="top", framed=False)`), open L-axes (`boxed=False`, strictly no upper or right boundary lines), subtle dashed gridlines strictly behind data, and **no** giant top banner titles (LaTeX captions own figure titles).
 
 ### Step 2 — Generate Reproducible SVG with `batten_plot.py`
 
