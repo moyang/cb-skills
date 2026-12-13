@@ -1,14 +1,14 @@
 """
-PBQP (Partitioned Boolean Quadratic Programming) Explained — V3.2 Prof. Batten Academic Paper Style.
+PBQP (Partitioned Boolean Quadratic Programming) Explained — V4 Authentic Prof. Batten Paper Style.
 
 Double-column IEEE/ACM paper figure (~686x268 px, Times New Roman, Inkscape feathered darts):
-  - Clean pure white canvas + purposeful semantic cbatten.gpl block color grouping:
-      * Priority 1 Green  (paper_green / green_b): Optimal selections & Step 3 R0/Back-Prop solution
-      * Priority 2 Blue   (paper_blue):            Cost vectors, folded nodes (v', v'1, v'2), move edge
-      * Priority 3 Yellow (paper_yellow):          Reduction rules R0..RN & LIFO Stack frames
-      * Priority 5 Red    (paper_red / red_c):     Strictly ∞ interference conflicts & eliminated node u
-  - Authentic black-default dataflow arrows & regular-weight pure #000000 black typography (bold <= 20%)
-  - Native d.math_text optical subscript/superscript centering & zero alignment drift
+  - Pure #ffffff white canvas & rule-card containers (ZERO yellow background walls behind white graph nodes!)
+  - Authentic Tier A fills + sturdy Tier D dark borders (ZERO canary #fce94f or neon cyan #9be3f5!):
+      * Priority 1 Green  (Green A Step 3 container -> Green B nested Opt bar & optimal table cells)
+      * Priority 2 Blue   (Blue A + Blue D folded nodes v'/v'1/v'2 & cost vectors; #4588d6 move edge)
+      * Priority 3 Yellow (Pure white R0..RN frames with Yellow D borders + Warm Parchment #f7f3cc LIFO Stack)
+      * Priority 5 Red    (Red A + Red D ∞ interference conflicts & eliminated node u ONLY)
+  - Authentic black-default dataflow arrows & regular-weight pure #000000 black typography
 """
 import os
 import sys
@@ -76,18 +76,18 @@ def draw_cost_vec(x0, y, var_markup, vals, opt_idx):
     )
 
 
-def mini_node(cx, cy, r, lbl_markup, style="paper", fs=10.2, bold=False):
+def mini_node(cx, cy, r, lbl_markup, style="paper", fs=10.2, bold=False, sw=1.05):
     st = STYLES.get(style, STYLES["paper"])
     fc, sc = st["fill"], st["stroke"]
     d.add_raw(
-        f'<circle cx="{fmt(cx)}" cy="{fmt(cy)}" r="{fmt(r)}" fill="{fc}" stroke="{sc}" stroke-width="0.90"/>',
+        f'<circle cx="{fmt(cx)}" cy="{fmt(cy)}" r="{fmt(r)}" fill="{fc}" stroke="{sc}" stroke-width="{fmt(sw)}"/>',
         layer="blocks",
         bbox=(cx - r, cy - r, cx + r, cy + r),
     )
     d.math_text(cx, cy, lbl_markup, fs=fs, bold=bold, color="black", layer="blocks")
 
 
-def card_bg(x, y, w, h, style="paper_yellow", rx=0.0, dashed=False, sw=0.85):
+def card_bg(x, y, w, h, style="paper", rx=0.0, dashed=False, sw=1.05):
     d.box(x, y, w, h, "", style=style, rx=rx, dashed=dashed, sw=sw, layer="containers")
 
 
@@ -134,12 +134,12 @@ draw_cost_matrix(
     {(1, 1): "opt"},
 )
 
-# Compact inline color key on white canvas (y=226..236)
-d.box(24, 226, 10, 10, "", style="red", sw=0.80)
+# Compact inline color key on white canvas (y=226..236) — exact Tier A+D / Green B+D swatches!
+d.box(24, 226, 10, 10, "", style="red", sw=1.00)
 d.text(37, 231, "∞ / elim.", fs=9.4, anchor="start", color="black")
-d.box(94, 226, 10, 10, "", style="blue", sw=0.80)
+d.box(94, 226, 10, 10, "", style="blue", sw=1.00)
 d.text(107, 231, "cost / fold", fs=9.4, anchor="start", color="black")
-d.box(172, 226, 10, 10, "", style="green_b", sw=0.80)
+d.box(172, 226, 10, 10, "", style="green_b", sw=1.00)
 d.text(185, 231, "optimal", fs=9.4, anchor="start", color="black")
 
 
@@ -148,22 +148,22 @@ d.wire([(246, 6), (246, 238)], arrow_end=False, color="gray_mid", sw=0.70, dashe
 
 
 # ---------------------------------------------------------------------------
-# PANEL (b): Graph Reduction Rules  [x = 256..478, Yellow A software/algorithm rules]
+# PANEL (b): Graph Reduction Rules  [x = 256..478 — Pure #ffffff White Cards + Yellow D Frames!]
 # ---------------------------------------------------------------------------
 rx0, rw = 256.0, 222.0
 
-# --- R0 (deg = 0, exact, y=6..50, h=44 — lightest Yellow A background container!) ---
-card_bg(rx0, 6, rw, 44, style="yellow_a", rx=0, dashed=False, sw=0.85)
+# --- R0 (deg = 0, exact, y=6..50, h=44 — pure #ffffff card with crisp Yellow D frame!) ---
+card_bg(rx0, 6, rw, 44, style="frame_yellow", rx=0, dashed=False, sw=1.05)
 d.text(rx0 + 6, 15, "R0", fs=10.4, bold=True, anchor="start", color="black")
 d.text(rx0 + 23, 15, "(deg = 0, exact)", fs=10.0, bold=False, anchor="start", color="gray_dark")
 d.wire([(rx0 + 34, 34), (rx0 + 54, 34)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 mini_node(rx0 + 21, 34, 9.0, "u", style="paper", fs=10.0)
-d.box(rx0 + 54, 24, 24, 20, "", style="green_b", sw=0.85)
+d.box(rx0 + 54, 24, 24, 20, "", style="green_b", sw=1.05)
 d.math_text(rx0 + 66, 34, "k*_{u}", fs=10.2, bold=False, color="black", layer="blocks")
 d.math_text(rx0 + 86, 34, "k*_{u} = argmin_{i} c_{u}[i]", fs=10.2, bold=False, anchor="start", color="black")
 
-# --- R1 (deg = 1, exact, y=56..112, h=56 — lightest Yellow A background container!) ---
-card_bg(rx0, 56, rw, 56, style="yellow_a", rx=0, dashed=False, sw=0.85)
+# --- R1 (deg = 1, exact, y=56..112, h=56 — pure #ffffff card with crisp Yellow D frame!) ---
+card_bg(rx0, 56, rw, 56, style="frame_yellow", rx=0, dashed=False, sw=1.05)
 d.text(rx0 + 6, 65, "R1", fs=10.4, bold=True, anchor="start", color="black")
 d.text(rx0 + 23, 65, "(deg = 1, exact)", fs=10.0, bold=False, anchor="start", color="gray_dark")
 d.wire([(rx0 + 16, 86), (rx0 + 44, 86)], arrow_end=False, color="black", sw=1.0)
@@ -175,8 +175,8 @@ d.text(rx0 + 46, 102.5, "push u", fs=9.2, italic=True, color="gray_dark")
 d.math_text(rx0 + 98, 81, "c'_{v}[j] += min_{i}(", fs=10.1, bold=False, anchor="start", color="black")
 d.math_text(rx0 + 104, 95, "c_{u}[i] + C_{uv}[i,j])", fs=10.1, bold=False, anchor="start", color="black")
 
-# --- R2 (deg = 2, exact, y=118..186, h=68 — lightest Yellow A background container!) ---
-card_bg(rx0, 118, rw, 68, style="yellow_a", rx=0, dashed=False, sw=0.85)
+# --- R2 (deg = 2, exact, y=118..186, h=68 — pure #ffffff card with crisp Yellow D frame!) ---
+card_bg(rx0, 118, rw, 68, style="frame_yellow", rx=0, dashed=False, sw=1.05)
 d.text(rx0 + 6, 127, "R2", fs=10.4, bold=True, anchor="start", color="black")
 d.text(rx0 + 23, 127, "(deg = 2, exact)", fs=10.0, bold=False, anchor="start", color="gray_dark")
 d.wire([(rx0 + 13, 164), (rx0 + 28, 146), (rx0 + 43, 164)], arrow_end=False, color="black", sw=1.0)
@@ -192,8 +192,8 @@ d.math_text(rx0 + 93, 148, "C'_{vw}[j,k] += min_{i}(", fs=10.0, bold=False, anch
 d.math_text(rx0 + 95, 162, "c_{u}[i]+C_{uv}[i,j]+C_{uw}[i,k])", fs=9.4, bold=False, anchor="start", color="black")
 d.text(rx0 + 93, 177.5, "Exact on series-parallel", fs=9.2, italic=True, color="gray_dark", anchor="start")
 
-# --- RN (deg >= 3, heuristic, dashed lightest Yellow A background container!) ---
-card_bg(rx0, 192, rw, 48, style="yellow_a", rx=0, dashed=True, sw=0.85)
+# --- RN (deg >= 3, heuristic, dashed pure #ffffff card with Yellow D frame!) ---
+card_bg(rx0, 192, rw, 48, style="frame_yellow", rx=0, dashed=True, sw=1.05)
 d.text(rx0 + 6, 201, "RN", fs=10.4, bold=True, anchor="start", color="black")
 d.text(rx0 + 25, 201, "(deg ≥ 3, heuristic)", fs=10.0, bold=False, anchor="start", color="gray_dark")
 cx_s, cy_s = rx0 + 34, 223
@@ -238,17 +238,17 @@ d.text(s1_cx, 131.5, "= [4, 7, 7]", fs=9.8, bold=False, color="black")
 
 d.wire([(s1_cx, 140), (s1_cx, 148)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 
-# Zero-crossing downward-growing LIFO Stack on right (x=634..680, w=46, Yellow M grouped with R0..RN!)
+# Zero-crossing downward-growing LIFO Stack on right (x=634..680, w=46, Warm Parchment Yellow A + Yellow D!)
 stk_x, stk_w = 634.0, 46.0
 stk_cx = stk_x + stk_w / 2.0
 d.text(stk_cx, 24, "LIFO", fs=10.0, bold=True, color="black")
 d.text(stk_cx, 36, "Stack", fs=10.0, bold=True, color="black")
 
-d.box(stk_x, 46, stk_w, 28, "", style="yellow", sw=0.85)
+d.box(stk_x, 46, stk_w, 28, "", style="yellow_warm", sw=1.05)
 d.math_text(stk_cx, 54.5, "v_{3} (R1)", fs=9.6, bold=False, color="black", layer="blocks")
 d.text(stk_cx, 66.0, "1st in", fs=8.8, italic=True, color="gray_dark", layer="blocks")
 
-d.box(stk_x, 74, stk_w, 28, "", style="yellow", sw=1.15)
+d.box(stk_x, 74, stk_w, 28, "", style="yellow_warm", sw=1.30)
 d.math_text(stk_cx, 82.5, "v_{1} (R1)", fs=9.6, bold=False, color="black", layer="blocks")
 d.text(stk_cx, 94.0, "top", fs=8.8, italic=True, color="black", layer="blocks")
 
@@ -256,15 +256,15 @@ d.text(stk_cx, 94.0, "top", fs=8.8, italic=True, color="black", layer="blocks")
 d.wire([(s1_x + s1_w, 58), (stk_x, 58)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 d.wire([(s1_x + s1_w, 88), (stk_x, 88)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 d.wire([(stk_cx, 102), (stk_cx, 148)], arrow_end=True, color="black", sw=0.95, arrow_size="xs",
-       label="Pop", label_pos=(stk_cx, 124), label_fs=9.6, label_color="black", mask_label=True)
+       label="Pop", label_pos=(stk_cx - 5, 124), label_anchor="end", label_fs=9.6, label_color="black")
 
-# Step 3: R0 + Stack Back-Propagation (lightest Green A background box, nested Opt block in Green B!)
-card_bg(498, 148, 182, 92, style="green_a", rx=0, sw=0.95)
+# Step 3: R0 + Stack Back-Propagation (Authentic 2-step Green hierarchy: Green A container -> Green B nested Opt bar!)
+card_bg(498, 148, 182, 92, style="green_a", rx=0, sw=1.15)
 d.text(589, 158, "3. R0 & Back-Prop", fs=10.4, bold=True, color="black")
 d.math_text(504, 173, "R0(v'_{2}): [4,7,7] → v_{2}=r0", fs=9.8, bold=False, anchor="start", color="black")
 d.math_text(504, 188, "Pop v_{1}: [∞,3,8] → v_{1}=r1", fs=9.8, bold=False, anchor="start", color="black")
 d.math_text(504, 203, "Pop v_{3}: [5,1,7] → v_{3}=r1", fs=9.8, bold=False, anchor="start", color="black")
-d.box(504, 216, 170, 19, "Opt: 1 + 2 + 1 + 0 + 0 = 4", style="green_b", sw=0.85, fs=10.2, bold=True)
+d.box(504, 216, 170, 19, "Opt: 1 + 2 + 1 + 0 + 0 = 4", style="green_b", sw=1.05, fs=10.2, bold=True)
 
 # Regular-weight Times New Roman subpanel captions (aligned y=247)
 d.subpanel_caption(122, 247, "(a) PBQP Graph & Cost Matrices", fs=10.8, bold=False)

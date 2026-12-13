@@ -1,18 +1,15 @@
-﻿"""
-Mixture of Experts (MoE) — V3.1 Semantic Color Grouping in Prof. Batten Academic Paper Style.
+"""
+Mixture of Experts (MoE) — V4 Authentic Prof. Batten Academic Paper Style.
 
 Double-column IEEE/MICRO/ISCA figure (~676x252 px, Times New Roman, Inkscape feathered darts):
-  - Clean pure #ffffff white / ultra-light #f7f7f7 backgrounds & outer containers
-  - Purposeful cbatten.gpl semantic block color grouping hinting at cross-panel connections
-    strictly following the Batten Color Priority Ladder (Green -> Blue -> Yellow -> Orange; zero Red):
-      * Priority 1 — Green  (paper_green / green_b): Token t1 / Dev 0 flow (t1, y1, Dev 0, y1 output, t1 slots)
-      * Priority 2 — Blue   (paper_blue  / blue_b):  Token t2 / Dev 1 flow (t2, y2, Dev 1, y2 output, t2 slots)
-      * Priority 3 — Yellow (paper_yellow):          MoE Expert Compute across all 3 panels
-                                                     (Sparse MoE FFN in (a) <-> FFN E0-E2 in (b) <-> E0-E2 in (c))
-      * Priority 4 — Orange (paper_orange):          Routing & Collective Comm across (b) & (c)
-                                                     (Router in (b) <-> All-to-All Dispatch & Combine in (c))
-      * Neutral Gray        (paper_gray / dark):     Dense Transformer ops (RMSNorm, Multi-Head Attn) & idle E3
-  - Crisp hairline borders (sw=0.85px, rx=0, uniform #000000 borders) & ~90% regular-weight black text
+  - Pure #ffffff white canvas & outer containers (ZERO darker-than-blocks background bands!)
+  - Authentic Tier A fills + sturdy 1.10-1.20px matching Tier D dark borders (89.8% of Batten SVGs):
+      * Priority 1 — Green  (Green A + Green D; nested token slot = muted sage #bee3a9): Token t1 / Dev 0 flow
+      * Priority 2 — Blue   (Blue A  + Blue D;  nested token slot = muted steel #b7cee9): Token t2 / Dev 1 flow
+      * Priority 3 — Yellow (Warm Parchment #f7f3cc + Yellow D): MoE Expert Compute across all 3 panels (ZERO #fce94f!)
+      * Priority 4 — Orange (Orange A + Orange D): Router & All-to-All Dispatch/Combine across (b) & (c)
+      * Neutral Gray        (gray_cache #f2f2f2 + #5c5c5c): Dense Transformer ops (RMSNorm, Multi-Head Attn) & idle E3
+  - 100% pure #000000 black feathered dart dataflow arrows & ~90% regular-weight black text
   - Organic UE-CGRA curved zoom callout (●───➤) from focal Sparse MoE FFN into (b)
 """
 import os
@@ -50,21 +47,21 @@ def sum_circle(cx, cy, r=8.0, label="Σ", fs=10.5, fill="white", stroke="black",
     d.text(cx, cy, label, fs=fs, bold=False, color="black", layer="blocks")
 
 
-def token_chip(x, y, w, h, markup, style, sw=0.85, fs=10.5):
+def token_chip(x, y, w, h, markup, style, sw=1.10, fs=10.5):
     node = d.box(x, y, w, h, "", style=style, sw=sw, rx=0)
     d.math_text(node.cx, node.cy, markup, fs=fs, color="black", layer="blocks")
     return node
 
 
 def expert_block(x, y, w, h, idx, active_slots, idle=False):
-    """Semantically grouped Yellow-A FFN Expert block with crisp Green-B / Blue-B micro-token slots."""
+    """Warm parchment Yellow A + Yellow D FFN Expert block with authentic muted Step-2 (#bee3a9 / #b7cee9) micro-token slots."""
     if idle:
-        node = d.box(x, y, w, h, "", style="paper_gray", dashed=True, sw=0.80, rx=0)
+        node = d.box(x, y, w, h, "", style="gray_cache", dashed=True, sw=0.90, rx=0)
         d.math_text(node.cx, node.y + 11.5, f"FFN E_{{{idx}}}", fs=10.5, color="gray_dark", layer="blocks")
         d.text(node.cx, node.y + 24.5, "idle", fs=9.5, italic=True, color="gray_dark", layer="blocks")
         return node
 
-    node = d.box(x, y, w, h, "", style=EXP["bg_style"], sw=0.85, rx=0)
+    node = d.box(x, y, w, h, "", style=EXP["style"], sw=1.10, rx=0)
     d.math_text(node.cx, node.y + 10.5, f"FFN E_{{{idx}}}", fs=10.5, color="black", layer="blocks")
     sw_cell, sh_cell = 18.0, 12.5
     gx = node.cx - sw_cell
@@ -73,15 +70,15 @@ def expert_block(x, y, w, h, idx, active_slots, idle=False):
     lbls = []
     for s_i, tok in enumerate(active_slots):
         if tok == "t1":
-            hl[s_i] = T1["fill_b"]  # Green B (#ccf59f) pops cleanly on Yellow A expert
+            hl[s_i] = T1["fill_nest"]  # Authentic muted sage (#bee3a9) pops cleanly on Warm Yellow A!
             lbls.append("t_{1}")
         elif tok == "t2":
-            hl[s_i] = T2["fill_b"]  # Blue B (#9be3f5) pops cleanly on Yellow A expert
+            hl[s_i] = T2["fill_nest"]  # Authentic muted steel-blue (#b7cee9) — NEVER neon cyan!
             lbls.append("t_{2}")
         else:
             hl[s_i] = "white"
             lbls.append("–")
-    d.micro_tokens(gx, gy, n=2, cell_w=sw_cell, cell_h=sh_cell, highlights=hl, labels=lbls, fs=8.5, sw=0.65)
+    d.micro_tokens(gx, gy, n=2, cell_w=sw_cell, cell_h=sh_cell, highlights=hl, labels=lbls, fs=8.5, sw=0.70)
     return node
 
 
@@ -102,11 +99,11 @@ d.math_text(138, 25, "× L", fs=10.2, anchor="end", color="black", layer="annota
 d.wire([(a_cx, 224), (a_cx, 196)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 d.math_text(a_cx + 9, 220.0, "x", fs=10.8, color="black")
 
-# Sub-block 1: neutral dense backbone (RMSNorm in #f5f5f5, Multi-Head Attn in calm #e6e6e6)
-norm1 = d.box(a_bx, 176, a_bw, 20, "RMSNorm", style="paper_gray", sw=0.85, fs=10.5)
+# Sub-block 1: neutral dense backbone (authentic background-phs #f2f2f2 + #5c5c5c neutral gray!)
+norm1 = d.box(a_bx, 176, a_bw, 20, "RMSNorm", style="gray_cache", sw=0.95, fs=10.5)
 d.connect(norm1.n, (a_cx, 166), arrow_end=True, sw=0.90, arrow_size="xs")
 
-mha = d.box(a_bx, 142, a_bw, 24, "Multi-Head Attn", style="paper_gray", fill="gray_light", sw=0.85, fs=10.5)
+mha = d.box(a_bx, 142, a_bw, 24, "Multi-Head Attn", style="gray_cache", sw=0.95, fs=10.5)
 d.connect(mha.n, (a_cx, 133.5), arrow_end=True, sw=0.90, arrow_size="xs")
 sum_circle(a_cx, 126, r=7.5, label="+", fs=11.0)
 
@@ -117,10 +114,10 @@ d.wire([(a_cx, 206), (skip_x, 206), (skip_x, 126), (a_cx - 7.5, 126)],
 
 # Sub-block 2: generous 15.5px stem between lower (+) (top y=118.5) and upper RMSNorm (y=103)
 d.wire([(a_cx, 118.5), (a_cx, 103)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
-norm2 = d.box(a_bx, 83, a_bw, 20, "RMSNorm", style="paper_gray", sw=0.85, fs=10.5)
+norm2 = d.box(a_bx, 83, a_bw, 20, "RMSNorm", style="gray_cache", sw=0.95, fs=10.5)
 d.connect(norm2.n, (a_cx, 74), arrow_end=True, sw=0.90, arrow_size="xs")
 
-moe_blk = d.box(a_bx, 44, a_bw, 30, "Sparse MoE\nFFN", style=EXP["style"], sw=1.30, fs=10.8, bold=True)
+moe_blk = d.box(a_bx, 44, a_bw, 30, "Sparse MoE\nFFN", style=EXP["style"], sw=1.40, fs=10.8, bold=True)
 d.connect(moe_blk.n, (a_cx, 35.5), arrow_end=True, sw=0.90, arrow_size="xs")
 sum_circle(a_cx, 28, r=7.5, label="+", fs=11.0)
 
@@ -155,13 +152,13 @@ d.callout_arrow(
 # Clean centered publication math equation at top of (b) (100% native Times New Roman glyphs!)
 d.math_text(pb.cx, 28, "y = Σ_{i=1..K} g_{i}(x) · E_{i}(x)   (Top-2 of N = 4)", fs=10.4, color="black")
 
-# Input token chips t1 (Priority 1 Green) & t2 (Priority 2 Blue) — exact center x=201
+# Input token chips t1 (Green A + Green D) & t2 (Blue A + Blue D) — exact center x=201
 d.text(201.0, 77, "Tokens", fs=9.5, italic=True, color="gray_dark")
-t1 = token_chip(190, 86, 22, 22, "t_{1}", style=T1["style"], sw=0.85, fs=10.5)   # cy = 97
-t2 = token_chip(190, 130, 22, 22, "t_{2}", style=T2["style"], sw=0.85, fs=10.5)  # cy = 141
+t1 = token_chip(190, 86, 22, 22, "t_{1}", style=T1["style"], sw=1.10, fs=10.5)   # cy = 97
+t2 = token_chip(190, 130, 22, 22, "t_{2}", style=T2["style"], sw=1.10, fs=10.5)  # cy = 141
 
-# Router block — Priority 4 Orange A with balanced top/bottom text centering
-router = d.box(226, 86, 54, 70, "", style=COMM["style"], sw=0.85, rx=0)
+# Router block — Priority 4 Orange A + sturdy Orange D border
+router = d.box(226, 86, 54, 70, "", style=COMM["style"], sw=1.10, rx=0)
 d.text(router.cx, 98.5, "Router", fs=10.8, bold=True, color="black", layer="blocks")
 d.text(router.cx, 114.5, "Top-2", fs=10.0, color="black", layer="blocks")
 d.math_text(router.cx, 129.5, "softmax", fs=9.5, color="gray_dark", layer="blocks")
@@ -220,9 +217,9 @@ d.wire([(e1.right_x, e1.cy), (s2_cx, e1.cy), (s2_cx, s2_cy - sr)],
 d.wire([(e2.right_x, s2_cy), (s2_cx - sr, s2_cy)],
        arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 
-# Output chips y1 (Green) & y2 (Blue) — balanced 8px stems & 8px right margin
-y1 = token_chip(430, s1_cy - 11, 22, 22, "y_{1}", style=T1["style"], sw=0.85, fs=10.5)
-y2 = token_chip(430, s2_cy - 11, 22, 22, "y_{2}", style=T2["style"], sw=0.85, fs=10.5)
+# Output chips y1 (Green A + Green D) & y2 (Blue A + Blue D) — balanced 8px stems & 8px right margin
+y1 = token_chip(430, s1_cy - 11, 22, 22, "y_{1}", style=T1["style"], sw=1.10, fs=10.5)
+y2 = token_chip(430, s2_cy - 11, 22, 22, "y_{2}", style=T2["style"], sw=1.10, fs=10.5)
 d.wire([(s1_cx + sr, s1_cy), (y1.x, s1_cy)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 d.wire([(s2_cx + sr, s2_cy), (y2.x, s2_cy)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 
@@ -234,36 +231,36 @@ d0_x, d1_x, dw = 480.0, 580.0, 88.0
 d0_cx, d1_cx = d0_x + dw / 2.0, d1_x + dw / 2.0
 tot_w = (d1_x + dw) - d0_x  # 188 px
 
-# Ultra-light borderless device column bands (#f7f7f7) so tinted blocks pop cleanly
-d.stage_band(d0_x, 14, dw, 206, "", band="gray")
-d.stage_band(d1_x, 14, dw, 206, "", band="gray")
+# Pure #ffffff white device scope enclosures with crisp thin dashed borders (NO gray background wall!)
+d.container(d0_x, 14, dw, 206, "", style="neutral", dashed=True, fill="white", stroke="gray_divider", sw=0.75, rx=0)
+d.container(d1_x, 14, dw, 206, "", style="neutral", dashed=True, fill="white", stroke="gray_divider", sw=0.75, rx=0)
 
-# Device headers — Green A for Dev 0 (t1), Blue A for Dev 1 (t2) linking directly to tokens in (b)!
-dev0 = d.box(d0_x, 14, dw, 22, "", style=T1["style"], sw=0.85, rx=0)
+# Device headers — Green A + Green D for Dev 0 (t1), Blue A + Blue D for Dev 1 (t2)!
+dev0 = d.box(d0_x, 14, dw, 22, "", style=T1["style"], sw=1.10, rx=0)
 d.math_text(dev0.cx, dev0.cy, "Dev 0 (t_{1})", fs=10.5, bold=True, color="black", layer="blocks")
-dev1 = d.box(d1_x, 14, dw, 22, "", style=T2["style"], sw=0.85, rx=0)
+dev1 = d.box(d1_x, 14, dw, 22, "", style=T2["style"], sw=1.10, rx=0)
 d.math_text(dev1.cx, dev1.cy, "Dev 1 (t_{2})", fs=10.5, bold=True, color="black", layer="blocks")
 
-# Slim sharp-cornered All-to-All (Dispatch) crossbar — pure #000000 black dataflow arrows!
-disp = d.box(d0_x, 54, tot_w, 22, "All-to-All (Dispatch)", style=COMM["style"], sw=0.90, fs=10.5)
+# Slim sharp-cornered All-to-All (Dispatch) crossbar — Orange A + sturdy Orange D border!
+disp = d.box(d0_x, 54, tot_w, 22, "All-to-All (Dispatch)", style=COMM["style"], sw=1.10, fs=10.5)
 d.connect(dev0.s, (d0_cx, disp.y), color="black", sw=0.90, arrow_size="xs")
 d.connect(dev1.s, (d1_cx, disp.y), color="black", sw=0.90, arrow_size="xs")
 
-# Sharded Local Experts — Yellow A enclosing boxes holding Green B / Blue B micro-token strips!
+# Sharded Local Experts — Warm Parchment Yellow A + Yellow D holding muted Step-2 (#bee3a9 / #b7cee9) micro-tokens!
 c_ey, c_eh, c_ew = 97.0, 40.0, 40.0
-ce0 = d.box(d0_x + 2,       c_ey, c_ew, c_eh, "", style=EXP["bg_style"], sw=0.85)
+ce0 = d.box(d0_x + 2,       c_ey, c_ew, c_eh, "", style=EXP["style"], sw=1.10)
 d.math_text(ce0.cx, c_ey + 11.0, "E_{0}", fs=10.5, color="black", layer="blocks")
-d.micro_tokens(ce0.cx - 10, c_ey + 23.0, n=1, cell_w=20, cell_h=12.5, highlights={0: T1["fill_b"]}, labels=["t_{1}"], fs=8.5, sw=0.65)
+d.micro_tokens(ce0.cx - 10, c_ey + 23.0, n=1, cell_w=20, cell_h=12.5, highlights={0: T1["fill_nest"]}, labels=["t_{1}"], fs=8.5, sw=0.70)
 
-ce1 = d.box(d0_x + dw - 42, c_ey, c_ew, c_eh, "", style=EXP["bg_style"], sw=0.85)
+ce1 = d.box(d0_x + dw - 42, c_ey, c_ew, c_eh, "", style=EXP["style"], sw=1.10)
 d.math_text(ce1.cx, c_ey + 11.0, "E_{1}", fs=10.5, color="black", layer="blocks")
-d.micro_tokens(ce1.cx - 10, c_ey + 23.0, n=1, cell_w=20, cell_h=12.5, highlights={0: T2["fill_b"]}, labels=["t_{2}"], fs=8.5, sw=0.65)
+d.micro_tokens(ce1.cx - 10, c_ey + 23.0, n=1, cell_w=20, cell_h=12.5, highlights={0: T2["fill_nest"]}, labels=["t_{2}"], fs=8.5, sw=0.70)
 
-ce2 = d.box(d1_x + 2,       c_ey, c_ew, c_eh, "", style=EXP["bg_style"], sw=0.85)
+ce2 = d.box(d1_x + 2,       c_ey, c_ew, c_eh, "", style=EXP["style"], sw=1.10)
 d.math_text(ce2.cx, c_ey + 11.0, "E_{2}", fs=10.5, color="black", layer="blocks")
-d.micro_tokens(ce2.cx - 16, c_ey + 23.0, n=2, cell_w=16, cell_h=12.5, highlights={0: T1["fill_b"], 1: T2["fill_b"]}, labels=["t_{1}", "t_{2}"], fs=8.2, sw=0.65)
+d.micro_tokens(ce2.cx - 16, c_ey + 23.0, n=2, cell_w=16, cell_h=12.5, highlights={0: T1["fill_nest"], 1: T2["fill_nest"]}, labels=["t_{1}", "t_{2}"], fs=8.2, sw=0.70)
 
-ce3 = d.box(d1_x + dw - 42, c_ey, c_ew, c_eh, "", style="paper_gray", dashed=True, sw=0.80)
+ce3 = d.box(d1_x + dw - 42, c_ey, c_ew, c_eh, "", style="gray_cache", dashed=True, sw=0.90)
 d.math_text(ce3.cx, c_ey + 11.5, "E_{3}", fs=10.5, color="gray_dark", layer="blocks")
 d.text(ce3.cx, c_ey + 27.5, "idle", fs=9.0, italic=True, color="gray_dark", layer="blocks")
 
@@ -275,17 +272,17 @@ d.wire([(ce1.cx, disp.bottom_y), (ce1.cx, ce1.y)], arrow_end=True, color="black"
 d.wire([(e2_t1_x, disp.bottom_y), (e2_t1_x, ce2.y)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 d.wire([(e2_t2_x, disp.bottom_y), (e2_t2_x, ce2.y)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 
-# Slim All-to-All (Combine) crossbar — Orange A (linked to Router & Dispatch!)
-comb = d.box(d0_x, 158, tot_w, 22, "All-to-All (Combine)", style=COMM["style"], sw=0.90, fs=10.5)
+# Slim All-to-All (Combine) crossbar — Orange A + sturdy Orange D border!
+comb = d.box(d0_x, 158, tot_w, 22, "All-to-All (Combine)", style=COMM["style"], sw=1.10, fs=10.5)
 d.wire([(ce0.cx, ce0.bottom_y), (ce0.cx, comb.y)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 d.wire([(ce1.cx, ce1.bottom_y), (ce1.cx, comb.y)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 d.wire([(e2_t1_x, ce2.bottom_y), (e2_t1_x, comb.y)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 d.wire([(e2_t2_x, ce2.bottom_y), (e2_t2_x, comb.y)], arrow_end=True, color="black", sw=0.90, arrow_size="xs")
 
-# Home Weighted Outputs y1 (Green A) & y2 (Blue A)
-out0 = d.box(d0_x, 196, dw, 24, "", style=T1["style"], sw=0.85, rx=0)
+# Home Weighted Outputs y1 (Green A + Green D) & y2 (Blue A + Blue D)
+out0 = d.box(d0_x, 196, dw, 24, "", style=T1["style"], sw=1.10, rx=0)
 d.math_text(out0.cx, out0.cy, "y_{1} = Σ g_{i} · E_{i}(t_{1})", fs=9.8, color="black", layer="blocks")
-out1 = d.box(d1_x, 196, dw, 24, "", style=T2["style"], sw=0.85, rx=0)
+out1 = d.box(d1_x, 196, dw, 24, "", style=T2["style"], sw=1.10, rx=0)
 d.math_text(out1.cx, out1.cy, "y_{2} = Σ g_{i} · E_{i}(t_{2})", fs=9.8, color="black", layer="blocks")
 
 d.connect((d0_cx, comb.bottom_y), out0.n, color="black", sw=0.90, arrow_size="xs")

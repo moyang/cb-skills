@@ -36,7 +36,7 @@ Most AI-generated technical figures suffer from poster-like bloat: sprawling whi
 
 | Skill | Status | Purpose | Output / Tooling |
 | :--- | :---: | :--- | :--- |
-| [**`cb-draw`**](skills/cb-draw/SKILL.md) | **Ready (`v1.4` / V3.4)** | Sleek hardware/architecture datapaths, SoCs, NoCs, ASIC/compiler toolflows, ML &amp; systems figures using strict verbatim `cbatten.gpl` two-tier discipline (`Tier A` lightest backgrounds/containers → `Tier B` second-lightest normal blocks + `Tier D` borders), black-default arrows &amp; optical micro-padding | Inkscape SVG 1.1 + High-DPI PNG (+ optional PDF) |
+| [**`cb-draw`**](skills/cb-draw/SKILL.md) | **Ready (`v1.5` / V4)** | Sleek hardware/architecture datapaths, SoCs, NoCs, ASIC/compiler toolflows, ML &amp; systems figures using Prof. Batten's authentic empirical color architecture (pure `#ffffff` containers, `Tier A` fills + sturdy `Tier D` dark borders, `Green B` narrow clocked regs, muted Step-2 nesting, zero neon Tier B), black-default arrows &amp; optical micro-padding | Inkscape SVG 1.1 + High-DPI PNG (+ optional PDF) |
 | [**`cb-plot`**](skills/cb-plot/SKILL.md) | **Ready (`v1.0`)** | Publication-grade grouped speedup bars (`gmean`, clipped-bar `~` breaks), stacked breakdowns with grayscale-safe SVG hatches, multi-panel Pareto/iso-power/roofline/scaling sweeps, heatmaps | Pure Python SVG 1.1 + High-DPI PNG (+ `.mplstyle` &amp; optional PDF) |
 | [**`cb-style`**](skills/cb-style/SKILL.md) | **Ready (`v1.0`)** | Batten / Cornell BRG coding style enforcement &amp; auditing for **Python / PyMTL3** (RTL, CL, FL, pytest) and **Rust / PyO3** (Classic &amp; `rustfmt`-friendly modes) | Stdlib-only Python AST/lexical checkers (`--git-diff`) + `rustfmt.toml` |
 | **`cb-table`** | *Planned* | Compact booktabs-style academic comparison tables &amp; architectural spec matrices | LaTeX / SVG + PNG |
@@ -50,31 +50,31 @@ See [docs/roadmap.md](docs/roadmap.md) for the detailed architecture of upcoming
 
 All showcase figures below were produced with `cb-draw` using pure Python (`batten_svg.py`), passed Stage-1 structural-ink &amp; box-tightness checks with `0 errors / 0 warnings`, and scored `28–30 / 30` from an independent Visual Judge. Every script under [docs/showcase/](docs/showcase/) is self-contained and reproducible.
 
-### Google TPU 8i "Boardfly" Network Topology *(Verbatim `cbatten.gpl` Tier-A Backgrounds → Tier-B Blocks)*
-> Open-canvas 5-panel paper figure (`684×282 px`, Times New Roman, Visual Judge **28/30 PASS**): lightest `Tier A` containers (`Yellow A` `BB₀` tray, `Green A` exploded `C0`, `Blue A` `Group G₀`), second-lightest `Tier B` peer blocks (`Green B` chips, `Yellow B` BBs, `Blue B` groups/optics, `Red B` worst-case endpoints), pure white `OCS`, and bold zoom anchors.
+### Google TPU 8i "Boardfly" Network Topology *(V4 Authentic `Tier A + Tier D` + Muted Step-2 Nesting)*
+> Open-canvas 5-panel paper figure (`684×282 px`, Times New Roman, Visual Judge **29/30 PASS**): pure `#ffffff` outer frames (`Yellow D` `BB₀`, `Blue D` `Group G₀` &amp; `Src`/`Dst` groups), `Tier A + sturdy Tier D` semantic blocks (`Green A` chips, `Warm Yellow A` BBs, `Blue A` groups/optics, `Red A`/`Red C` worst-case 7-hop critical path &amp; `−56%` delta), and authentic `background-phs.svg` muted Step-2 nesting (`#bee3a9` `SRAM`/`HBM`, `#b7cee9` `CAE`) inside `C0`.
 > Sources: [tpu_v8i_boardfly.py](docs/showcase/tpu_v8i_boardfly.py) &bull; [tpu_v8i_boardfly.svg](docs/showcase/tpu_v8i_boardfly.svg)
 
 <p align="center">
   <img src="docs/showcase/tpu_v8i_boardfly.png" alt="Google TPU 8i Boardfly Network Topology in Batten Style" width="760" />
 </p>
 
-### Mixture of Experts (MoE) Routing &amp; Expert Parallelism *(Verbatim `cbatten.gpl` Tier-A Backgrounds → Tier-B Blocks)*
-> Open-canvas 3-panel paper figure (`672×258 px`, Times New Roman, Visual Judge **28/30 PASS**): lightest `Yellow A` enclosing expert containers (`FFN E₀..E₂` / `E₀..E₂`), second-lightest `Tier B` normal blocks (**Green B** = `t₁`/Dev 0, **Blue B** = `t₂`/Dev 1, **Yellow B** = `Sparse MoE FFN`, **Orange B** = Router &amp; All-to-All collectives), pure `#000000` black dataflow arrows, and organic curved zoom callout (`●───➤`).
+### Mixture of Experts (MoE) Routing &amp; Expert Parallelism *(V4 Authentic `Tier A + Tier D` + Muted Step-2 Tokens)*
+> Open-canvas 3-panel paper figure (`672×258 px`, Times New Roman, Visual Judge **28/30 PASS**): pure `#ffffff` outer scopes across all 3 panels, `Tier A + sturdy Tier D` cross-panel color linkage (**Green A** = `t₁`/Dev 0, **Blue A** = `t₂`/Dev 1, **Warm Parchment Yellow A** = `Sparse MoE FFN` &amp; experts, **Orange A** = Router &amp; All-to-All collectives), muted Step-2 (`#bee3a9` / `#b7cee9`) micro-token slots, pure `#000000` black dataflow arrows, and organic curved zoom callout (`●───➤`).
 > Sources: [moe_explained.py](docs/showcase/moe_explained.py) &bull; [moe_explained.svg](docs/showcase/moe_explained.svg)
 
 <p align="center">
   <img src="docs/showcase/moe_explained.png" alt="Mixture of Experts Architecture, Sparse Top-2 Routing, and Expert Parallelism" width="760" />
 </p>
 
-### Partitioned Boolean Quadratic Programming (PBQP) *(Verbatim `cbatten.gpl` Tier-A Backgrounds → Tier-B Blocks)*
-> Open-canvas 3-panel algorithm figure (`689×269 px`, Times New Roman, Visual Judge **28/30 PASS**): lightest `Yellow A` `R0..RN` rule containers and `Green A` Step-3 Back-Prop container framing second-lightest `Tier B` normal leaf blocks (`Green B` `Opt`/`k*`, `Blue B` folded nodes/cells, `Red B` `∞`/eliminated `u`, `Yellow B` LIFO stack).
+### Partitioned Boolean Quadratic Programming (PBQP) *(V4 Authentic White Rule Frames + `Tier A + Tier D`)*
+> Open-canvas 3-panel algorithm figure (`689×269 px`, Times New Roman, Visual Judge **28/30 PASS**): pure `#ffffff` `R0..RN` rule cards with crisp `Yellow D` frames, warm parchment `#f7f3cc` LIFO stack, `Blue A` folded nodes/cost vectors, `Red A` `∞`/eliminated `u`, and authentic 2-step `Green A → Green B` nesting in `3. R0 &amp; Back-Prop`.
 > Sources: [pbqp_explained.py](docs/showcase/pbqp_explained.py) &bull; [pbqp_explained.svg](docs/showcase/pbqp_explained.svg)
 
 <p align="center">
   <img src="docs/showcase/pbqp_explained.png" alt="Partitioned Boolean Quadratic Programming Explained" width="760" />
 </p>
 
-### Built-In Reference Examples (`skills/cb-draw/examples/` — All V3.4 Visual Judge 27–28/30 PASS)
+### Built-In Reference Examples (`skills/cb-draw/examples/` — All V4 Visual Judge 27–29/30 PASS)
 
 | Pipelined RTL MAC (`times`) | LLM Serving Toolflow (`helvetica`) | Paper Microarchitecture (`times`) |
 | :---: | :---: | :---: |
@@ -167,7 +167,7 @@ Every `cb-draw` diagram goes through a closed verification loop before completio
 
 1. **Stage 1 — Deterministic Pastel-Proof &amp; Style-Restraint Auditor (`scripts/audit_svg.py` + `scripts/render_svg.mjs`)**:
    - Measures **dark structural ink** (`lum < 185` — preventing pale pastel fills from faking high visual density!), structural grid occupancy, interior dead-zone fraction, median font-to-width print scale (`fs/W`), hollow bloated leaf boxes, `cbatten.gpl` palette pairing, and SVG 1.1 compatibility.
-   - **V3.1 Style &amp; Grouping Linters**: flags over-bolding (`bold > 42%`), sterile all-white multi-component blocks lacking semantic grouping (`under-grouped-white-blocks`), random 5-hue rainbow bloat, color-priority violations (casual Red skipping Green), heavy internal borders, and `0.5–2.0 px` sibling alignment drift — plus supports `--thumb` (1× print-scale thumbnail), `--crop x0,y0,x1,y1 --scale 6` zoomed micro-inspection, and `--pdf` vector export.
+   - **V4 Empirical Style &amp; Color-Hierarchy Linters**: bans non-authentic saturated Tier-B block fills (`#fce94f`, `#9be3f5`, `#f5cd9e`, `#f6a79d`, reserved for `cb-plot`), flags inverted tinted containers darker than loose white child boxes (`inverted-container-contrast`), tracks `tierDBorder` matching on chromatic blocks, catches over-bolding (`bold > 42%`), random 5-hue rainbow bloat, color-priority violations, and `0.5–2.0 px` sibling alignment drift — plus supports `--thumb` (1× print-scale thumbnail), `--crop x0,y0,x1,y1 --scale 6` zoomed micro-inspection, and `--pdf` vector export.
 2. **Stage 2 — Independent Comparative Visual Judge Subagent (`references/judge_rubric.md`)**:
    - A fresh-context critic inspects both the high-DPI PNG and 1× print-scale thumbnail (plus zoomed crops on dense junctions) against a strict anti-inflation **30-point rubric** (Structural Density &amp; Calm Rhythm, Typographic Lightness &amp; Print Scale, White-First Restraint &amp; `cbatten.gpl` Discipline, Alignment/Routing &amp; Sleek Connectors, Hairline Craft &amp; Visual Encoding, and Technical Faithfulness &amp; Cold-Read Clarity).
    - Enforces a Round-1 forced-defect discipline and wire-by-wire endpoint tracing so subtle geometry or restraint flaws are caught and fixed before delivery.

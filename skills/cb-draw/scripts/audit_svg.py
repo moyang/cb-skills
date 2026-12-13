@@ -44,7 +44,7 @@ ALLOWED_FONT_TOKENS = (
     "inconsolata", "monospace", "dejavu",
 )
 
-def load_palette() -> Tuple[Dict[str, str], Dict[str, str]]:
+def load_palette() -> Tuple[Dict[str, str], Dict[str, str], set]:
     with open(PALETTE_JSON, "r", encoding="utf-8") as f:
         data = json.load(f)
     hex_to_family: Dict[str, str] = {}
@@ -54,6 +54,10 @@ def load_palette() -> Tuple[Dict[str, str], Dict[str, str]]:
             hx = hx.lower()
             hex_to_family[hx] = fam
             hex_to_name[hx] = f"{fam}_{tier}"
+    for name, info in data.get("muted_corpus_siblings", {}).items():
+        hx = info["hex"].lower()
+        hex_to_family[hx] = info["family"]
+        hex_to_name[hx] = name
     hex_to_family[data["control_wire_blue"].lower()] = "blue"
     hex_to_name[data["control_wire_blue"].lower()] = "ctrl_blue"
     hex_to_family["#4588d6"] = "blue"
@@ -62,13 +66,14 @@ def load_palette() -> Tuple[Dict[str, str], Dict[str, str]]:
     hex_to_name["#1b75bc"] = "ctrl_blue_deep"
     for fam, hx in data.get("stage_bands", {}).items():
         hx = hx.lower()
-        hex_to_family[hx] = "neutral" if fam == "gray" else fam
+        hex_to_family[hx] = "neutral" if fam in ("gray", "white") else fam
         hex_to_name[hx] = f"band_{fam}"
     for name, hx in data.get("neutrals", {}).items():
         hx = hx.lower()
         hex_to_family[hx] = "neutral"
         hex_to_name[hx] = name
-    return hex_to_family, hex_to_name
+    banned_tier_b = {hx.lower() for hx in data.get("diagram_banned_tier_b", ["#9be3f5", "#fce94f", "#f5cd9e", "#f6a79d"])}
+    return hex_to_family, hex_to_name, banned_tier_b
 
 def parse_color(val: Optional[str]) -> Optional[str]:
     if not val:
@@ -159,7 +164,7 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
     def add(severity: str, check: str, code: str, message: str, repair: str = ""):
         findings.append({"severity": severity, "check": check, "code": code, "message": message, "repair": repair})
 
-    hex_to_family, _ = load_palette()
+    hex_to_family, _, banned_tier_b = load_palette()
 
     try:
         with open(svg_path, "r", encoding="utf-8") as f:
@@ -186,6 +191,7 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
     text_items: List[Dict[str, Any]] = []
     all_fss: List[float] = []
     off_palette_hexes: Dict[str, int] = {}
+    banned_tier_b_hits: Dict[str, int] = {}
     non_authentic_fonts: set = set()
     total_rects = 0
     rounded_rects = 0
@@ -244,6 +250,8 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
                 f_fam, _ = classify_color(fc, hex_to_family)
                 if f_fam == "off_palette":
                     off_palette_hexes[fc] = off_palette_hexes.get(fc, 0) + 1
+                if tag in ("rect", "polygon", "circle", "ellipse") and not is_bg_rect and fc in banned_tier_b:
+                    banned_tier_b_hits[fc] = banned_tier_b_hits.get(fc, 0) + 1
             if sc:
                 s_fam, _ = classify_color(sc, hex_to_family)
                 if s_fam == "off_palette":
@@ -288,6 +296,8 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
                         "sw": sw_val,
                         "fill_fam": fill_fam,
                         "fill_hex": fc_hex or "none",
+                        "stroke_hex": parse_color(sc) or "none",
+                        "stroke_fam": classify_color(parse_color(sc), hex_to_family)[0] if parse_color(sc) else "neutral",
                     })
 
         elif not in_defs and tag == "text":
@@ -363,8 +373,15 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
     if off_palette_hexes:
         top = ", ".join(f"{k} ({v}x)" for k, v in sorted(off_palette_hexes.items(), key=lambda kv: -kv[1])[:6])
         add("error", "palette", "off-palette-color",
-            f"Found off-palette colors outside cbatten.gpl + grayscale: {top}.",
-            "Replace with authentic cbatten.gpl swatches (Blue/Red/Green/Orange/Yellow A-D) or neutral white/black/grays.")
+            f"Found off-palette colors outside cbatten.gpl + muted corpus siblings + grayscale: {top}.",
+            "Replace with authentic cbatten.gpl Tier A/D swatches, Green B (#ccf59f) for regs, or authentic muted Step-2 siblings (#bee3a9, #b7cee9, #f7f3cc, #decd87).")
+
+    # V4 Authentic Batten Guard: Blue B (#9be3f5), Yellow B (#fce94f), Orange B (#f5cd9e), Red B (#f6a79d) appear 0/93 in authentic SVGs!
+    if banned_tier_b_hits:
+        top = ", ".join(f"{k} ({v}x)" for k, v in sorted(banned_tier_b_hits.items(), key=lambda kv: -kv[1]))
+        add("error", "palette", "banned-saturated-tier-b-fill",
+            f"Found saturated Tier-B block fills rarely/never used in authentic Prof. Batten diagrams (0/93 SVGs): {top}.",
+            "Use Tier A + sturdy Tier D borders (1.05-1.25px) for normal blocks, Green B (#ccf59f) for narrow clocked regs, or muted Step-2 siblings (#bee3a9, #b7cee9, #decd87) for nested children. Reserve Blue/Yellow/Orange/Red Tier B for cb-plot charts.")
 
     # Authentic font family check
     if non_authentic_fonts:
@@ -407,8 +424,9 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
                     f"Relative font size is slightly small on wide canvas: med_fs={med_fs:.1f}px on W={vw:.0f}px ({fs_over_w*100:.2f}%, {pt_7:.1f}pt at 7in; target >=1.40%).",
                     "Tighten inter-column gaps or enlarge labels to 11-13px.")
 
-    # Identify leaf boxes vs outer containers
+    # Identify leaf boxes vs outer containers + V4 Container-vs-Child Contrast Audit!
     containers = set()
+    parent_to_children: Dict[int, List[int]] = {}
     for i, r1 in enumerate(solid_rects):
         for j, r2 in enumerate(solid_rects):
             if i != j and r1["area"] > r2["area"] * 1.35:
@@ -416,7 +434,31 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
                         r1["x"] + r1["w"] >= r2["x"] + r2["w"] - 1 and
                         r1["y"] + r1["h"] >= r2["y"] + r2["h"] - 1):
                     containers.add(i)
-                    break
+                    parent_to_children.setdefault(i, []).append(j)
+
+    inverted_containers: List[str] = []
+    same_shade_nests: List[str] = []
+    for p_idx, ch_idxs in parent_to_children.items():
+        pr = solid_rects[p_idx]
+        p_hex = pr["fill_hex"]
+        if p_hex in ("none", "#ffffff"):
+            continue  # White / transparent containers are always lighter than or equal to children!
+        big_white_children = [solid_rects[c] for c in ch_idxs if solid_rects[c]["fill_hex"] == "#ffffff" and solid_rects[c]["w"] >= 44 and solid_rects[c]["h"] >= 18]
+        total_child_area = sum(solid_rects[c]["area"] for c in ch_idxs)
+        if big_white_children and (total_child_area / max(1.0, pr["area"])) < 0.72:
+            inverted_containers.append(f"container {pr['w']:.0f}x{pr['h']:.0f}px ({p_hex}) around {len(big_white_children)} white card(s)")
+        same_col_children = [solid_rects[c] for c in ch_idxs if solid_rects[c]["fill_hex"] == p_hex and pr["fill_fam"] != "neutral"]
+        if same_col_children:
+            same_shade_nests.append(f"{p_hex} container & {len(same_col_children)} child(ren)")
+
+    if inverted_containers:
+        add("error", "palette", "inverted-container-contrast",
+            f"Tinted background container looks darker than loose white child blocks: {'; '.join(inverted_containers[:3])}.",
+            "Keep outer structural container pure #ffffff white (with optional Tier D frame border) and color the inner blocks in Tier A + Tier D, OR step nested children darker using muted Step-2 fills (#bee3a9, #b7cee9, #decd87).")
+    if same_shade_nests:
+        add("warning", "palette", "same-shade-nesting",
+            f"Nested child block shares exact same chromatic fill as its tinted parent container: {'; '.join(same_shade_nests[:3])}.",
+            "Give parent white (or Tier A) and step nested children to muted Step-2 (#bee3a9, #b7cee9, #decd87) or a contrasting Tier A hue.")
 
     leaf_rects = [r for i, r in enumerate(solid_rects) if i not in containers]
     solid_leaf_rects = [r for r in leaf_rects if not r["dashed"]]
@@ -600,18 +642,17 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
             add("warning", "palette", "color-priority-order",
                 f"Uses {', '.join(sorted(chromatic_fill_hues))} across {alert_leaves} red/orange leaf boxes while skipping Priority-1 Green.",
                 "Follow Batten color priority (Light/White bg -> 1. Green -> 2. Blue -> 3. Yellow -> 4. Orange -> 5. Red); reserve Red strictly for single hazards/bottlenecks/deltas.")
-    # Guard against sterile all-white multi-component architecture figures (unless intentionally pure monochrome)
-    if len(solid_leaf_rects) >= 10 and len(chromatic_fill_hues) >= 1 and white_leaf_ratio > 0.78:
-        add("warning", "palette", "under-grouped-white-blocks",
-            f"{white_leaf_ratio*100:.0f}% of leaf boxes ({pure_white_leaves}/{len(solid_leaf_rects)}) are pure white; related functional blocks lack visual grouping.",
-            "Keep outer backgrounds white/lightest tint, and assign soft cbatten.gpl Tier-A/B fills (paper_green, paper_blue, paper_yellow, paper_orange, paper_gray) to group related blocks across panels.")
+    # Track authentic Tier-D border matching ratio on standalone chromatic leaf boxes (corpus benchmark: 89.8%!)
+    chrom_leaves = [r for r in solid_leaf_rects if r["fill_fam"] not in ("neutral", "off_palette") and r["w"] >= 28 and r["h"] >= 18]
+    tier_d_matched = sum(1 for r in chrom_leaves if r["stroke_fam"] == r["fill_fam"])
+    tier_d_border_pct = (tier_d_matched / len(chrom_leaves) * 100.0) if chrom_leaves else 100.0
 
     leaf_sws = [r["sw"] for r in solid_leaf_rects if r["w"] >= 16 and r["h"] >= 12]
-    med_leaf_sw = statistics.median(leaf_sws) if leaf_sws else 0.9
-    if leaf_sws and med_leaf_sw > 1.25:
+    med_leaf_sw = statistics.median(leaf_sws) if leaf_sws else 1.0
+    if leaf_sws and med_leaf_sw > 1.35:
         add("warning", "style", "heavy-internal-strokes",
-            f"Median internal leaf-box stroke width is {med_leaf_sw:.2f}px (authentic Batten paper hairlines are 0.75-1.0px).",
-            "Lower internal box strokes to sw=0.8-0.95px and keep 1.25-1.5px exclusively for outer architectural enclosures.")
+            f"Median internal leaf-box stroke width is {med_leaf_sw:.2f}px (authentic Batten chromatic boxes median 1.0-1.2px).",
+            "Keep internal box strokes around sw=0.85-1.15px (1.05-1.20px on Tier A + Tier D standalone blocks; 1.25-1.5px on outer frames).")
 
     # Alignment-drift near-miss detector (adapted from FigGenie: flags 0.5-2.0px almost-aligned adjacent siblings!)
     align_drifts: List[str] = []
@@ -739,6 +780,7 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
             "colored_text_pct": round(colored_text_ratio * 100, 1),
             "chromatic_fill_hues": sorted(chromatic_fill_hues),
             "neutral_leaf_pct": round(neutral_leaf_ratio * 100, 1),
+            "tier_d_border_pct": round(tier_d_border_pct, 1),
             "med_leaf_sw": round(med_leaf_sw, 2),
             "align_drifts": len(align_drifts),
             "min_font_size": None if min_fs == 999.0 else round(min_fs, 1),
@@ -766,7 +808,7 @@ def main():
         print(json.dumps(res, indent=2))
     else:
         status = "PASS" if res["pass"] else "FAIL"
-        print(f"=== CB-DRAW STAGE-1 AUDIT (V3): {status} ({res['errors']} errors, {res['warnings']} warnings) ===")
+        print(f"=== CB-DRAW STAGE-1 AUDIT (V4): {status} ({res['errors']} errors, {res['warnings']} warnings) ===")
         print(f"SVG: {res['file']}")
         print(f"PNG: {res['png']}")
         pm = res.get("pixel_metrics", {})
@@ -782,7 +824,7 @@ def main():
               f"boxFill={ast.get('med_box_fill_pct')}% | bloated={ast.get('bloated_boxes')}")
         print(f"Style: bold={ast.get('bold_text_pct')}% | colorTxt={ast.get('colored_text_pct')}% | "
               f"hues={len(ast.get('chromatic_fill_hues') or [])} ({hues_str}) | "
-              f"neutralLeaves={ast.get('neutral_leaf_pct')}% | medSw={ast.get('med_leaf_sw')}px | "
+              f"neutralLeaves={ast.get('neutral_leaf_pct')}% | tierDBorder={ast.get('tier_d_border_pct')}% | medSw={ast.get('med_leaf_sw')}px | "
               f"alignDrifts={ast.get('align_drifts')}")
         for f in res["findings"]:
             print(f"  [{f['severity'].upper()}] {f['check']}/{f['code']}: {f['message']}")

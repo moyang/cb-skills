@@ -1,9 +1,10 @@
 """
-Example 1 (V3.2 Hardware Datapath — Times New Roman, Single-Column Paper Scale):
+Example 1 (V4 Authentic Batten RTL Datapath — Times New Roman, Single-Column Paper Scale):
 2-Stage Pipelined Multiply-Accumulate (MAC) Unit.
-Authentic Cornell ECE 4750 RTL style: ultra-light stage bands, Green B pipeline
-registers, Yellow A datapath multiplier, Blue A control plane, pure #000000 black
-data buses, authentic #4588d6 soft steel-blue control wires, zero wire/label collisions.
+Authentic Cornell ECE 4750 RTL style: pure #ffffff white canvas (no heavy stage tint walls),
+Green B (#ccf59f) narrow clocked pipeline registers, Blue A (#e8f6ff + Blue D) control plane,
+warm parchment Yellow A (#f7f3cc + Yellow D) multiplier (ZERO neon #fce94f!), pure white
+combinational + ALU & mux, pure #000000 black data buses, and #4588d6 soft steel-blue control wires.
 """
 import os, sys
 SCRIPT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "scripts"))
@@ -16,30 +17,30 @@ d = BattenDiagram(
     desc="Compact V3.2 paper-grade 2-stage pipelined MAC datapath with black data buses and authentic #4588d6 control signals."
 )
 
-# Whisper-light stage background bands (tight single-column print footprint)
-d.stage_band(8, 25, 152, 141, title="Stage M (Multiply)", band="blue", title_pos="top", fs=11.0)
-d.stage_band(160, 25, 216, 141, title="Stage A (Accumulate)", band="green", title_pos="top", fs=11.0)
+# Pure #ffffff white canvas with clean stage headers (authentic ECE 4750 RTL datapath style!)
+d.text(84, 37, "Stage M (Multiply)", fs=11.0, bold=True, color="black")
+d.text(268, 37, "Stage A (Accumulate)", fs=11.0, bold=True, color="black")
 
-# Top control plane (Priority 2 Blue M + Blue D borders, authentic #4588d6 control wire!)
-ctrl_m = d.auto_box(84, 12, "Stage M Control", pad_x=7, pad_y=3.5, center_x=True, center_y=True, style="blue", sw=0.90, fs=10.5, bold=False)
-ctrl_a = d.auto_box(268, 12, "Stage A Control", pad_x=7, pad_y=3.5, center_x=True, center_y=True, style="blue", sw=0.90, fs=10.5, bold=False)
+# Top control plane (Priority 2 Blue A + sturdy Blue D borders, authentic #4588d6 control wire!)
+ctrl_m = d.auto_box(84, 12, "Stage M Control", pad_x=7, pad_y=3.5, center_x=True, center_y=True, style="blue", sw=1.10, fs=10.5, bold=False)
+ctrl_a = d.auto_box(268, 12, "Stage A Control", pad_x=7, pad_y=3.5, center_x=True, center_y=True, style="blue", sw=1.10, fs=10.5, bold=False)
 d.ctrl_wire([ctrl_m.right(), ctrl_a.left()], label="val_MA", label_pos="mid", label_dy=-7.5, label_fs=9.5)
 
-# Stage M components (Green B pipeline registers + Yellow M multiplier compute block)
-reg_a = d.register(54, 62, w=16, h=30, label="a_reg", label_pos="top", fs=10.0)
-reg_b = d.register(54, 117, w=16, h=30, label="b_reg", label_pos="top", fs=10.0)
-mul   = d.box(94, 78, 46, 42, "mul\n16×16", style="yellow", sw=0.90, bold=False, fs=11.0)
+# Stage M components (Green B clocked pipeline registers + warm parchment Yellow A multiplier — NEVER neon #fce94f!)
+reg_a = d.register(54, 59, w=16, h=30, label="a_reg", label_pos="top", sw=1.05, fs=10.0)
+reg_b = d.register(54, 117, w=16, h=30, label="b_reg", label_pos="top", sw=1.05, fs=10.0)
+mul   = d.box(94, 78, 46, 42, "mul\n16×16", style="yellow_warm", sw=1.10, bold=False, fs=11.0)
 
-# Pipeline register column — stage divider cleanly stops above prod_MA (never collides with reg or en_MA!)
-reg_p = d.register(152, 76, w=16, h=46, label="prod_MA", label_pos="top", fs=10.0)
-d.stage_divider(160, 25, 58, dashed=True)
+# Pipeline register column — dashed vertical stage divider stops cleanly above prod_MA label!
+reg_p = d.register(152, 76, w=16, h=46, label="prod_MA", label_pos="top", sw=1.05, fs=10.0)
+d.stage_divider(160, 26, 61, dashed=True)
 
-# Stage A components — exact vertical alignment between mux out and ALU lower input (zero kink!)
+# Stage A components — pure white combinational ALU & mux + Green B acc_reg
 alu_add = d.alu(246, 68, w=30, h=62, label="+", fs=13.5, bold=False)
 alu_bot_y = alu_add.port("in_bot")[1]  # exact y of ALU lower input port
 mux_h = 36.0
 mux_acc = d.mux(208, alu_bot_y - mux_h / 2.0, w=14, h=mux_h, inputs=2, facing="right")
-reg_acc = d.register(302, 76, w=16, h=46, label="acc_reg", label_pos="top", fs=10.0)
+reg_acc = d.register(302, 76, w=16, h=46, label="acc_reg", label_pos="top", sw=1.05, fs=10.0)
 
 # Pure #000000 black dataflow buses (place 16b slashes at x=26 -> >10px clear of vertical en_M wire at x=44!)
 d.wire([(12, reg_a.cy), reg_a.left()], bit_width="16b", bit_width_pos=(26, reg_a.cy), label="in_a", label_pos=(12, reg_a.cy + 10), label_anchor="start", label_fs=10.0)
@@ -72,9 +73,9 @@ d.wire([(fb_x, reg_acc.cy), (fb_x, fb_y), (194, fb_y), (194, mux_acc.port("in1")
 # Authentic #4588d6 soft steel-blue control signals — ALL 4 aligned on clean bottom rail y=163 -> labels y=172.5!
 ctrl_y = 163.0
 d.wire([(62, ctrl_y), reg_b.bottom()], color="ctrl_blue", sw=0.9, arrow_size="xs", label="en_M", label_pos="start", label_dy=9.5, label_fs=9.5, label_color="ctrl_blue")
-# Generous 9px upward shaft (y=101 -> 92) with xs dart & vertical track at x=44 (>10px clear of 16b!)
-d.wire([(62, 101), reg_a.bottom()], arrow_end=True, color="ctrl_blue", sw=0.9, arrow_size="xs")
-d.wire([(44, 156), (44, 101), (62, 101)], arrow_end=False, color="ctrl_blue", sw=0.9)
+# Generous 9px upward shaft (y=98 -> 89) leaving >= 6px clean gap above b_reg label!
+d.wire([(62, 98), reg_a.bottom()], arrow_end=True, color="ctrl_blue", sw=0.9, arrow_size="xs")
+d.wire([(44, 156), (44, 98), (62, 98)], arrow_end=False, color="ctrl_blue", sw=0.9)
 d.wire([(62, 156), (44, 156)], arrow_end=False, color="ctrl_blue", sw=0.9)
 d.dot(62, 156, color="ctrl_blue")
 

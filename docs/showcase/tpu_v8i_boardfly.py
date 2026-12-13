@@ -1,15 +1,14 @@
 """
-Google TPU 8i "Boardfly" Network Topology — V3.2 Prof. Batten Academic Paper Style.
+Google TPU 8i "Boardfly" Network Topology — V4 Authentic Prof. Batten Academic Paper Style.
 
 Double-column IEEE/MICRO paper figure (~686x278 px, Times New Roman, Inkscape feathered darts):
-  - Clean white / ultra-light outer enclosures (BB0 tray, Group G0 frame, Source/Dest G boxes)
-  - Strict Batten Color Priority semantic block grouping (sharp rx=0 hardware blocks, 0.85px #000 hairlines):
-      * Priority 1 Green  (paper_green / green_b): TPU 8i Chips (C0..C3, Src/Dst Chip, TPU 8i table col)
-      * Priority 2 Blue   (paper_blue / blue_b):   Groups G0..G35, Optical Circuit Switches (OCS), Opt TX/RX
-      * Priority 3 Yellow (paper_yellow / yellow_b): Building Blocks (BB0..BB7, BB_a..BB_b)
-      * Priority 5 Red    (paper_red / red_c):     Strictly single focal worst-case 7-hop path & -56% delta!
-  - Regular-weight #000000 black typography (bold <= 20%, colorTxt <= 8%) & authentic black-default arrows
-  - Native d.math_text optical subscript centering & exact 2px grid alignment (alignDrifts == 0)
+  - Pure #ffffff white outer enclosures (BB0 tray with Yellow D frame, Group G0 with Blue D frame, Src/Dst G frames)
+  - Authentic Tier A fills + sturdy 1.05-1.25px matching Tier D borders (ZERO canary #fce94f or neon Tier B!):
+      * Priority 1 Green  (Green A + Green D; exploded C0 uses authentic muted Step-2 #bee3a9/#ccf59f inner blocks)
+      * Priority 2 Blue   (Blue A + Blue D; G0..G35, Opt TX/RX; muted steel #b7cee9 nested CAE)
+      * Priority 3 Yellow (Warm Parchment #f7f3cc + Yellow D; BB0..BB7, BB_a..BB_b)
+      * Priority 5 Red    (Red A + Red D & Red C strictly for single focal 7-hop path & -56% delta!)
+  - Regular-weight #000000 black typography & authentic black-default arrows
 """
 import math
 import os
@@ -72,9 +71,9 @@ def hop_badge(cx, cy, num_str, stroke_col="black", fill_hex="#ffffff", bold=Fals
 # ROW 1: OPEN-CANVAS MULTI-ZOOM HIERARCHY  [y = 6..158]
 # ---------------------------------------------------------------------------
 
-# --- (a) Tier 1: Building Block BB0 (Lightest band_yellow interior, generous 4.5px header clearance!) ---
+# --- (a) Tier 1: Building Block BB0 (Pure #ffffff white interior + sturdy Yellow D frame matching BB0 in b!) ---
 bb_x, bb_y, bb_w, bb_h = 8.0, 6.0, 200.0, 152.0
-card_bg(bb_x, bb_y, bb_w, bb_h, fill="band_yellow", stroke="black", rx=0, sw=1.05)
+card_bg(bb_x, bb_y, bb_w, bb_h, fill="white", stroke="yellow_d", rx=0, sw=1.25)
 d.math_text(bb_x + 6, bb_y + 10.0, "BB_{0} (4 chips, 12 ext. ICI)", fs=10.2, bold=True, anchor="start", color="black")
 
 # 4 uniform 74x48 TPU 8i chips in symmetric 2x2 grid (y=26..74 & y=98..146 -> 5px clear below header!)
@@ -90,7 +89,7 @@ d.wire([(c0[0] + 37, c0[1] + 48), (c2[0] + 37, c2[1])], arrow_end=False, color="
 d.wire([(c1[0] + 37, c1[1] + 48), (c3[0] + 37, c3[1])], arrow_end=False, color="black", sw=0.95)
 raw_chord((c1[0], c1[1] + 48), (c2[0] + 74, c2[1]), color="black", sw=0.85)
 raw_chord((c0[0] + 74, c0[1] + 48), (c3[0], c3[1]), color="red_c", sw=1.55)
-masked_label(108, 86, "PCB (1)", PALETTE["band_yellow"], fs=9.4, color="red_d", bold=False, pad_x=2.0, pad_y=0.6)
+masked_label(108, 86, "PCB (1)", "#ffffff", fs=9.4, color="red_d", bold=False, pad_x=2.0, pad_y=0.6)
 
 # 12 ext. ICI stubs: 7 Cu (left + bottom) & 5 Opt (right) — crisp #000000 black hairlines!
 for dy in (-12, 0, 12):
@@ -106,32 +105,32 @@ for dy in (-7, 7):
     d.wire([(c3[0] + 74, c3[1] + 24 + dy), (bb_x + bb_w, c3[1] + 24 + dy)], arrow_end=False, color="black", sw=0.85)
 d.text(bb_x + bb_w - 4, 86, "5 Opt", fs=9.2, bold=False, color="black", anchor="end")
 
-# Chip C0 (container holding SRAM/CAE/HBM -> lightest Green A) & sibling chips C1..C3 (normal Green B leaf blocks)!
-d.box(c0[0], c0[1], c0[2], c0[3], "", style="green_a", sw=0.95)
+# Chip C0 (Green A container -> unified muted Step-2 SRAM/HBM #bee3a9 + CAE #b7cee9, matching background-phs!)
+d.box(c0[0], c0[1], c0[2], c0[3], "", style="green_a", sw=1.10)
 d.text(c0[0] + 37, c0[1] + 8.0, "TPU 8i (C0)", fs=9.6, bold=True, color="black", layer="blocks")
-d.box(c0[0] + 3,  c0[1] + 14.5, 34, 14.5, "SRAM", style="paper", sw=0.75, fs=8.8, bold=False)
-d.box(c0[0] + 39, c0[1] + 14.5, 32, 14.5, "CAE",  style="blue", sw=0.75, fs=8.8, bold=False)
-d.box(c0[0] + 3,  c0[1] + 31.0, 68, 14.5, "288 GB HBM", style="green_b", sw=0.75, fs=9.0, bold=False)
+d.box(c0[0] + 3,  c0[1] + 14.5, 34, 14.5, "SRAM", style="green_nest", sw=0.80, fs=8.8, bold=False)
+d.box(c0[0] + 39, c0[1] + 14.5, 32, 14.5, "CAE",  style="blue_nest", sw=0.80, fs=8.8, bold=False)
+d.box(c0[0] + 3,  c0[1] + 31.0, 68, 14.5, "288 GB HBM", style="green_nest", sw=0.80, fs=9.0, bold=False)
 
-d.box(c1[0], c1[1], c1[2], c1[3], "", style="green", sw=0.90)
+d.box(c1[0], c1[1], c1[2], c1[3], "", style="green", sw=1.10)
 d.text(c1[0] + 37, c1[1] + 10.5, "TPU 8i (C1)", fs=9.6, bold=True, color="black", layer="blocks")
 d.text(c1[0] + 37, c1[1] + 24.0, "19.2 Tb/s", fs=9.4, bold=False, color="black", layer="blocks")
 d.text(c1[0] + 37, c1[1] + 36.5, "ICI (6 links)", fs=9.2, bold=False, color="black", layer="blocks")
 
-d.box(c2[0], c2[1], c2[2], c2[3], "", style="green", sw=0.90)
+d.box(c2[0], c2[1], c2[2], c2[3], "", style="green", sw=1.10)
 d.text(c2[0] + 37, c2[1] + 10.5, "TPU 8i (C2)", fs=9.6, bold=True, color="black", layer="blocks")
 d.text(c2[0] + 37, c2[1] + 24.0, "384 MB SRAM", fs=9.0, bold=False, color="black", layer="blocks")
 d.text(c2[0] + 37, c2[1] + 36.5, "CAE (5×↓ lat.)", fs=9.0, bold=False, color="black", layer="blocks")
 
-d.box(c3[0], c3[1], c3[2], c3[3], "", style="green", sw=0.90)
+d.box(c3[0], c3[1], c3[2], c3[3], "", style="green", sw=1.10)
 d.text(c3[0] + 37, c3[1] + 15.5, "TPU 8i (C3)", fs=9.6, bold=True, color="black", layer="blocks")
 d.math_text(c3[0] + 37, c3[1] + 32.0, "K_{4} Gateway", fs=9.8, bold=False, color="black", layer="blocks")
 
 
-# --- (b) Tier 2: Group G0 (Lightest band_blue interior, Priority 3 Yellow BBs!) ---
+# --- (b) Tier 2: Group G0 (Pure #ffffff white interior + sturdy Blue D frame matching G0 in c!) ---
 g_x, g_y, g_w, g_h = 230.0, 6.0, 212.0, 152.0
-card_bg(g_x, g_y, g_w, g_h, fill="band_blue", stroke="black", rx=0, sw=1.05)
-d.math_text(g_x + 6, g_y + 11, "Group G_{0} (K_{8} Cu, 28 links)", fs=10.2, bold=True, anchor="start", color="black")
+card_bg(g_x, g_y, g_w, g_h, fill="white", stroke="blue_d", rx=0, sw=1.25)
+d.math_text(g_x + 6, g_y + 9.5, "Group G_{0} (K_{8} Cu, 28 links)", fs=10.2, bold=True, anchor="start", color="black")
 
 ocx, ocy = 336.0, 88.0
 bb_w2, bb_h2 = 34.0, 18.0
@@ -139,7 +138,7 @@ bb_w2, bb_h2 = 34.0, 18.0
 bb_centers = [
     (ocx - 75, ocy),      # BB0 (left x=244 — snaps to Opt RX!)
     (ocx - 52, ocy - 34), # BB1 (top-left)
-    (ocx,      ocy - 49), # BB2 (top)
+    (ocx,      ocy - 49), # BB2 (top — crisp clearance below header!)
     (ocx + 52, ocy - 34), # BB3 (top-right)
     (ocx + 75, ocy),      # BB4 (right)
     (ocx + 52, ocy + 34), # BB5 (bot-right)
@@ -156,14 +155,14 @@ raw_chord(bb_centers[0], bb_centers[4], color="red_c", sw=1.55)
 
 for k, (bx, by) in enumerate(bb_centers):
     if k == 0:
-        d.box(bx - bb_w2 / 2.0, by - bb_h2 / 2.0, bb_w2, bb_h2, "", style="paper_yellow", sw=1.45)
+        d.box(bx - bb_w2 / 2.0, by - bb_h2 / 2.0, bb_w2, bb_h2, "", style="yellow_warm", sw=1.45)
     elif k == 4:
-        d.box(bx - bb_w2 / 2.0, by - bb_h2 / 2.0, bb_w2, bb_h2, "", style="red", sw=1.15)
+        d.box(bx - bb_w2 / 2.0, by - bb_h2 / 2.0, bb_w2, bb_h2, "", style="red", sw=1.20)
     else:
-        d.box(bx - bb_w2 / 2.0, by - bb_h2 / 2.0, bb_w2, bb_h2, "", style="yellow", sw=0.85)
+        d.box(bx - bb_w2 / 2.0, by - bb_h2 / 2.0, bb_w2, bb_h2, "", style="yellow_warm", sw=1.05)
     d.math_text(bx, by, f"BB_{{{k}}}", fs=10.0, bold=(k in (0, 4)), color="black", layer="blocks")
 
-masked_label(ocx, ocy, "Cu Hop (1)", PALETTE["band_blue"], fs=9.8, color="red_d", bold=False, pad_x=2.6, pad_y=0.8)
+masked_label(ocx, ocy, "Cu Hop (1)", "#ffffff", fs=9.8, color="red_d", bold=False, pad_x=2.6, pad_y=0.8)
 d.text(g_x + g_w - 6, g_y + g_h - 5, "40 opt. → OCS", fs=9.2, bold=False, color="gray_dark", anchor="end", valign="bottom")
 
 # Zoom callout: (a) BB0 tray -> (b) BB0 box
@@ -210,11 +209,11 @@ d.math_text(ocs_cx, ocs_cy + 13.5, "All-to-All K_{36}", fs=9.8, bold=False, colo
 
 for gx, gy_c, glbl, is_g0, is_gk in grp_nodes:
     if is_g0:
-        d.box(gx - gw / 2.0, gy_c - gh / 2.0, gw, gh, "", style="paper_blue", sw=1.45)
+        d.box(gx - gw / 2.0, gy_c - gh / 2.0, gw, gh, "", style="blue", sw=1.45)
     elif is_gk:
-        d.box(gx - gw / 2.0, gy_c - gh / 2.0, gw, gh, "", style="red", sw=1.15)
+        d.box(gx - gw / 2.0, gy_c - gh / 2.0, gw, gh, "", style="red", sw=1.20)
     else:
-        d.box(gx - gw / 2.0, gy_c - gh / 2.0, gw, gh, "", style="blue", sw=0.85)
+        d.box(gx - gw / 2.0, gy_c - gh / 2.0, gw, gh, "", style="blue", sw=1.05)
     d.math_text(gx, gy_c, glbl, fs=10.0, bold=(is_g0 or is_gk), color="black", layer="blocks")
 
 d.text(ocs_cx + 58, ocs_cy - 44, "···", fs=13.0, bold=False, color="gray_dark", rotate=38)
@@ -241,15 +240,15 @@ d.subpanel_caption(570, 163, "(c) Pod (36 Groups = 1,152 Chips, OCS)", fs=10.6, 
 # ---------------------------------------------------------------------------
 d.wire([(8, 184), (674, 184)], arrow_end=False, color="gray_mid", sw=0.70, dashed=True)
 
-# Semantic colors match Row 1 identically: Green=Chip, Yellow=BB, Blue=Opt!
+# Semantic colors match Row 1 identically: Green A=Chip, Warm Yellow A=BB, Blue A=Opt!
 hop_nodes = [
     ("Src",    "Chip", "green"),
-    ("BB_{a}", "Gw",   "yellow"),
-    ("BB_{e}", "In",   "yellow"),
+    ("BB_{a}", "Gw",   "yellow_warm"),
+    ("BB_{e}", "In",   "yellow_warm"),
     ("Opt",    "TX",   "blue"),
     ("Opt",    "RX",   "blue"),
-    ("BB_{i}", "Out",  "yellow"),
-    ("BB_{b}", "In",   "yellow"),
+    ("BB_{i}", "Out",  "yellow_warm"),
+    ("BB_{b}", "In",   "yellow_warm"),
     ("Dst",    "Chip", "green"),
 ]
 hop_labels = [
@@ -275,13 +274,13 @@ src_x0 = xs[0] - 4.0
 src_w = (xs[3] + nw + 4.0) - src_x0
 dst_x0 = xs[4] - 4.0
 dst_w = (xs[7] + nw + 4.0) - dst_x0
-# Lightest gray group backdrops (exact same y=192..244 aligned with Table e!)
-card_bg(src_x0, 192, src_w, 52, fill="gray_bg", stroke="gray_divider", rx=0, sw=0.75)
-card_bg(dst_x0, 192, dst_w, 52, fill="gray_bg", stroke="gray_divider", rx=0, sw=0.75)
+# Pure #ffffff white group frames with dashed Blue D borders (aligned with Table e!)
+card_bg(src_x0, 192, src_w, 52, fill="white", stroke="blue_d", rx=0, dashed=True, sw=0.85)
+card_bg(dst_x0, 192, dst_w, 52, fill="white", stroke="blue_d", rx=0, dashed=True, sw=0.85)
 
 for idx, (top_m, bot_m, st) in enumerate(hop_nodes):
     nx = xs[idx]
-    d.box(nx, ny, nw, nh, "", style=st, rx=0, sw=0.85)
+    d.box(nx, ny, nw, nh, "", style=st, rx=0, sw=1.05)
     d.math_text(nx + nw / 2.0, ny + 8.5, top_m, fs=9.8, bold=False, color="black", layer="blocks")
     d.math_text(nx + nw / 2.0, ny + 20.5, bot_m, fs=9.6, bold=False, color="black", layer="blocks")
 
@@ -315,7 +314,7 @@ for r_idx, (m, v_t, v_i, is_hdr) in enumerate(rows):
     ry = ty + r_idx * rh
     f0 = "gray_light" if is_hdr else "gray_bg"
     f1 = "gray_light" if is_hdr else "white"
-    f2 = "green_b" if is_hdr else ("red_b" if r_idx == 3 else "green_a")
+    f2 = "green_b" if is_hdr else ("red_a" if r_idx == 3 else "green_a")
     d.box(tx,               ry, c0_w, rh, m,   style="paper", fill=f0, sw=0.75, fs=9.8, bold=is_hdr)
     d.box(tx + c0_w,        ry, c1_w, rh, v_t, style="paper", fill=f1, sw=0.75, fs=9.8, bold=is_hdr)
     d.box(tx + c0_w + c1_w, ry, c2_w, rh, v_i, style="paper", fill=f2, sw=0.75, fs=9.8, bold=(is_hdr or r_idx == 3))

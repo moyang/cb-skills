@@ -1,10 +1,10 @@
-# `batten_svg.py` V3 Primitives & Sleek Paper Layout Recipes
+# `batten_svg.py` V4 Primitives & Authentic Batten Layout Recipes
 
 Import `batten_svg.py` from this skill's `scripts/` directory (`sys.path.insert(0, "<skill>/scripts")`).
 
-## Canvas Width Budgets, Font Modes & V3 Sleek Defaults
+## Canvas Width Budgets, Font Modes & V4 Authentic Defaults
 
-**Golden Rule**: Draw at **true print scale** (`med_fs / W ≥ 2.1%` for 1-col, `≥ 1.40%` for 2-col), **white-first** (`≥ 50%` pure white/neutral-gray blocks, `1–2` focal hues), **regular-weight black text** (`≤ 30%` bold), **hairline strokes** (`sw=0.80–0.90 px` default), and **Inkscape feathered dart arrowheads** (`arrow_style="dart"` default).
+**Golden Rule**: Draw at **true print scale** (`med_fs / W ≥ 2.1%` for 1-col, `≥ 1.40%` for 2-col), **pure `#ffffff` canvas & outer containers**, **`Tier A` fills + sturdy `1.05–1.25 px` matching `Tier D` borders** on grouped blocks (`89.8%` of Prof. Batten's chromatic shapes!), **regular-weight black text** (`≤ 35%` bold), and **Inkscape feathered dart arrowheads** (`arrow_style="dart"` default).
 
 | Target Form Factor | Working Width (px) | Box / Header / Wire Font (px) | Default `font_mode` |
 | :--- | :---: | :---: | :--- |
@@ -20,16 +20,17 @@ from batten_svg import BattenDiagram, PALETTE, est_text_width
 d = BattenDiagram(width=680, height=260, font_mode="times", title="...", desc="...")
 ```
 
-## White-First V3 Paper Styles & Color Priority Ladder
+## V4 Authentic Batten Styles & Color Priority Ladder
 
-Use `paper` / `paper_gray` for **baseline structure** (Priority 0) and climb the **Batten Color Priority Ladder** strictly from calm to alert using `accent_tier(rank)` (all `paper_*` styles use crisp `#000000` hairlines!):
-- **Priority 0 (Baseline)**: `"paper"` (white + black), `"paper_gray"` (`#f2f2f2` + black), `"paper_gray_dark"` (`#d9d9d9` + black)
-- **Priority 1 — Green**: `accent_tier(1)` → `"paper_green"` (`Green A` + black, wire `green_c`, label `green_d`)
-- **Priority 2 — Blue**: `accent_tier(2)` → `"paper_blue"` (`Blue A` + black, wire `ctrl_blue`, label `ctrl_blue`)
-- **Priority 3 — Yellow**: `accent_tier(3)` → `"paper_yellow"` (`Yellow A` + black, wire `yellow_d`, label `yellow_d`)
-- **Priority 4 — Orange**: `accent_tier(4)` → `"paper_orange"` (`Orange A` + black, wire `orange_c`, label `orange_d`)
-- **Priority 5 — Red (Escalation ONLY)**: `accent_tier(5)` → `"paper_red"` (`Red A` + black, wire `red_c`, label `red_d`) — reserve strictly for hazards, bottlenecks, rollbacks, or proposed paper deltas!
-- Legacy RTL datapath styles (`"reg"`, `"sram"`, `"control"`, `"tool"`, `"interface"`, `"highlight"`) remain fully supported.
+Keep outer containers pure `#ffffff` (`"neutral"` or hue-framed `"frame_blue"`, `"frame_yellow"`, `"frame_green"`) and group related blocks using **`Tier A` fill + sturdy `1.05–1.25 px` matching `Tier D` dark borders** along the **Batten Color Priority Ladder**:
+- **Priority 0 (Baseline / Combinational / Containers)**: `"paper"` (`#ffffff` + `#000`), `"gray_cache"` (`#f2f2f2` + `#5c5c5c`), `"paper_gray"` (`#f2f2f2` + `#000`), `"paper_gray_dark"` (`#cccccc` + `#000`)
+- **Priority 1 — Green**: `accent_tier(1)` → `"green"` / `"sram"` (`#ecffd7` + `#2b5400`), narrow clocked regs `"reg"` (`#ccf59f` + `#2b5400`), nested Step-2 `"green_nest"` (`#bee3a9` + `#2a4c13`)
+- **Priority 2 — Blue**: `accent_tier(2)` → `"blue"` / `"control"` (`#e8f6ff` + `#004455`), nested Step-2 `"blue_nest"` (`#b7cee9` + `#143255`), RTL control wires `"ctrl_blue"` (`#4588d6`)
+- **Priority 3 — Yellow (Warm Cream, NEVER `#fce94f`!)**: `accent_tier(3)` → `"yellow_warm"` / `"tool"` (`#f7f3cc` + `#544300`) or `"yellow"` (`#fffbd7` + `#544300`), nested/stateful `"yellow_nest"` (`#decd87` + `#544300`)
+- **Priority 4 — Orange**: `accent_tier(4)` → `"orange"` / `"interface"` (`#ffedd7` + `#9e5500`), nested Step-2 `"orange_nest"` (`#f0cca4` + `#9e5500`)
+- **Priority 5 — Red (Escalation / Delta ONLY)**: `accent_tier(5)` → `"red"` / `"highlight"` (`#fed9d9` + `#800000`), delta/callout wire `"red_c"` (`#c51717`)
+- **Tables & Matrices**: Use `"paper_*"` (`paper_green`, `paper_green_b`, `paper_blue`, `paper_yellow`, `paper_red`) with crisp `#000000` grid rules.
+- **Banned on diagram blocks (`0 / 93` authentic SVGs)**: `#fce94f` (`Yellow B`), `#9be3f5` (`Blue B`), `#f5cd9e` (`Orange B`), `#f6a79d` (`Red B`) — reserved strictly for `cb-plot` charts!
 
 ## Node Anchor & Handle API (Zero Alignment Drift!)
 

@@ -1,6 +1,6 @@
 {
   "name": "cbatten",
-  "source": "cbatten.gpl (exact verbatim Prof. Christopher Batten Inkscape palette: Tier A = lightest backgrounds/containers, Tier B = second-lightest normal blocks, Tier C = accent/wire, Tier D = dark border/text) + empirical neutrals from Cornell CSL/BRG SVG corpus",
+  "source": "cbatten.gpl (authentic Prof. Christopher Batten Inkscape palette) + empirical muted Inkscape corpus siblings from Cornell BRG / ECE 4750 / ECE 6745 SVGs & papers (V4: White containers, Tier A + Tier D normal blocks, Green B narrow clocked regs, muted Step-2 nested fills; Blue/Yellow/Orange/Red Tier B reserved for cb-plot only)",
   "families": {
     "blue": {
       "A": "#e8f6ff",
@@ -33,33 +33,58 @@
       "D": "#544300"
     }
   },
+  "muted_corpus_siblings": {
+    "green_a_soft":  { "hex": "#e6f8db", "family": "green",  "role": "Large stateful arrays / OoO GPP container (ece4750, background-phs)" },
+    "green_nest":    { "hex": "#bee3a9", "family": "green",  "role": "Soft sage clocked regs & nested green leaves (ece4750, background-phs)" },
+    "green_nest_d":  { "hex": "#2a4c13", "family": "green",  "role": "Dark forest green border paired with #e6f8db / #bee3a9" },
+    "blue_a_soft":   { "hex": "#dfeeff", "family": "blue",   "role": "SIMT / Application-Optimized container (background-phs)" },
+    "blue_nest":     { "hex": "#b7cee9", "family": "blue",   "role": "Muted steel-blue nested leaves & micro-tokens (background-phs)" },
+    "blue_nest_d":   { "hex": "#143255", "family": "blue",   "role": "Deep steel-blue border paired with #dfeeff / #b7cee9" },
+    "yellow_warm":   { "hex": "#f7f3cc", "family": "yellow", "role": "Warm parchment toolflow / CP / cache tier (toolflow, cs-stack, T04)" },
+    "yellow_nest":   { "hex": "#decd87", "family": "yellow", "role": "Earthy olive-gold stateful/nested unit (ece4750 imul)" },
+    "yellow_gold":   { "hex": "#d5cd7c", "family": "yellow", "role": "Muted olive-gold nested CP ALU/RF (background-phs, uecgra SU)" },
+    "orange_nest":   { "hex": "#f0cca4", "family": "orange", "role": "Soft muted sand-peach Step-2 nested child (desaturated)" },
+    "red_nest":      { "hex": "#eeb5b5", "family": "red",    "role": "Soft muted rose Step-2 nested child (desaturated)" },
+    "cornell_red":   { "hex": "#b31b1b", "family": "red",    "role": "Cornell red accent / callout arrow" }
+  },
+  "diagram_banned_tier_b": [
+    "#9be3f5",
+    "#fce94f",
+    "#f5cd9e",
+    "#f6a79d"
+  ],
   "neutrals": {
     "white": "#ffffff",
     "black": "#000000",
-    "gray_bg": "#f5f5f5",
+    "gray_bg": "#f2f2f2",
     "gray_light": "#e6e6e6",
-    "gray_tint": "#d9d9d9",
-    "gray_mid": "#b3b3b3",
+    "gray_tint": "#cccccc",
+    "gray_mid": "#a6a6a6",
     "gray_divider": "#8c8c8c",
+    "gray_stroke": "#5c5c5c",
     "gray_dark": "#404040"
   },
   "control_wire_blue": "#4588d6",
   "stage_bands": {
+    "white": "#ffffff",
     "blue": "#e8f6ff",
     "green": "#ecffd7",
     "yellow": "#fffbd7",
     "orange": "#ffedd7",
     "red": "#fed9d9",
-    "gray": "#f5f5f5"
+    "gray": "#f2f2f2"
   },
   "semantic_styles": {
-    "neutral":   { "fill": "#ffffff", "stroke": "#000000", "text": "#000000", "role": "Combinational logic, neutral modules, source artifacts/files" },
-    "reg":       { "fill": "#ccf59f", "stroke": "#2b5400", "text": "#000000", "role": "Registers, pipeline regs, FIFOs, queues (Green B + Green D)" },
-    "sram":      { "fill": "#ccf59f", "stroke": "#2b5400", "text": "#000000", "role": "Normal stateful storage / compute leaf blocks (Green B + Green D)" },
-    "control":   { "fill": "#9be3f5", "stroke": "#004455", "text": "#000000", "role": "Normal control plane / peer blocks (Blue B + Blue D)" },
-    "tool":      { "fill": "#fce94f", "stroke": "#544300", "text": "#000000", "role": "Normal tool / compute leaf blocks (Yellow B + Yellow D)" },
-    "interface": { "fill": "#f5cd9e", "stroke": "#9e5500", "text": "#000000", "role": "Normal interface / router / collective leaf blocks (Orange B + Orange D)" },
-    "highlight": { "fill": "#f6a79d", "stroke": "#800000", "text": "#000000", "role": "Normal delta / hazard / bottleneck leaf blocks (Red B + Red D)" },
+    "neutral":       { "fill": "#ffffff", "stroke": "#000000", "text": "#000000", "role": "Canvas, outer containers, combinational logic, baseline hardware" },
+    "reg":           { "fill": "#ccf59f", "stroke": "#2b5400", "text": "#000000", "role": "Narrow clocked registers, pipeline regs, FIFOs (sole Tier-B workhorse: Green B + Green D)" },
+    "sram":          { "fill": "#ecffd7", "stroke": "#2b5400", "text": "#000000", "role": "Large SRAM arrays, regfiles, caches, primary green blocks (Green A + Green D)" },
+    "control":       { "fill": "#e8f6ff", "stroke": "#004455", "text": "#000000", "role": "Control plane, compute tiles, peer blue blocks (Blue A + Blue D)" },
+    "tool":          { "fill": "#f7f3cc", "stroke": "#544300", "text": "#000000", "role": "Toolflow stages, compute experts, CP/SRAM/IO blocks (Warm Yellow A + Yellow D)" },
+    "interface":     { "fill": "#ffedd7", "stroke": "#9e5500", "text": "#000000", "role": "Routers, crossbars, bitstruct rails, off-chip boundaries (Orange A + Orange D)" },
+    "highlight":     { "fill": "#fed9d9", "stroke": "#800000", "text": "#000000", "role": "Proposed delta, exceptions, critical spotlight ONLY (Red A + Red D)" },
+    "green_nest":    { "fill": "#bee3a9", "stroke": "#2a4c13", "text": "#000000", "role": "Step-2 nested child inside Green A parent / soft sage register" },
+    "blue_nest":     { "fill": "#b7cee9", "stroke": "#143255", "text": "#000000", "role": "Step-2 nested child inside Blue A parent / nested micro-token" },
+    "yellow_nest":   { "fill": "#decd87", "stroke": "#544300", "text": "#000000", "role": "Step-2 nested child inside Yellow A parent / multi-cycle stateful unit (imul)" },
     "accent_red":    { "fill": "#c51717", "stroke": "#800000", "text": "#ffffff", "role": "Critical milestones / strong emphasis badge" },
     "accent_blue":   { "fill": "#1bb7df", "stroke": "#004455", "text": "#ffffff", "role": "Strong blue accent badge" },
     "accent_green":  { "fill": "#5ca212", "stroke": "#2b5400", "text": "#ffffff", "role": "Strong green accent badge" },

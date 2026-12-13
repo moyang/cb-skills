@@ -22,165 +22,167 @@
   <rect id="canvas-bg" x="0" y="0" width="384" height="364" fill="#ffffff" stroke="none"/>
   <g id="layer-containers" inkscape:groupmode="layer" inkscape:label="Containers &amp; Frames">
     <g id="cont_1" data-kind="container">
-    <rect x="8" y="8" width="368" height="294" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    <rect x="8" y="8" width="368" height="294" fill="#ffffff" stroke="#000000" stroke-width="1.25"/>
   </g>
     <g id="cont_3" data-kind="container">
-    <rect x="34" y="46" width="160" height="214" fill="#e8f6ff" stroke="#004455" stroke-width="0.9"/>
+    <rect x="34" y="46" width="160" height="214" fill="#ffffff" stroke="#004455" stroke-width="1.15"/>
   </g>
     <g id="cont_12" data-kind="container">
-    <rect x="208" y="46" width="160" height="214" fill="#e8f6ff" stroke="#004455" stroke-width="0.9"/>
+    <rect x="208" y="46" width="160" height="214" fill="#ffffff" stroke="#004455" stroke-width="1.15"/>
   </g>
     <g id="cont_22" data-kind="container">
-    <rect x="8" y="320" width="368" height="36" fill="#ffffff" stroke="#000000" stroke-width="1.15"/>
+    <rect x="8" y="320" width="368" height="36" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
   </g>
   </g>
   <g id="layer-wires" inkscape:groupmode="layer" inkscape:label="Wires &amp; Buses">
-    <path d="M 163,38 L 163,52" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 163,74 L 163,84" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 159,38 L 159,52" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 159,74 L 159,84" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
     <path d="M 114,38 L 114,84" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
     <path d="M 114,108 L 114,114" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 56,144 L 56,177 L 66.67,177 L 66.67,182" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 172,144 L 172,177 L 161.33,177 L 161.33,182" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 75.33,172 L 75.33,182" fill="none" stroke="#c51717" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_c51717_xs)"/>
-    <path d="M 152.67,172 L 152.67,182" fill="none" stroke="#c51717" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_c51717_xs)"/>
-    <path d="M 71,191 L 71,196 L 96.32,196 L 96.32,205" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 157,191 L 157,196 L 131.68,196 L 131.68,205" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 114,229 L 114,238" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 337,38 L 337,52" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 337,74 L 337,84" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 114,144 L 114,154" fill="none" stroke="#c51717" stroke-width="0.95" stroke-linejoin="miter" marker-end="url(#arrow_c51717_xs)"/>
+    <path d="M 56,144 L 56,179 L 66.67,179 L 66.67,184" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 172,144 L 172,179 L 161.33,179 L 161.33,184" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 75.33,174 L 75.33,184" fill="none" stroke="#c51717" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_c51717_xs)"/>
+    <path d="M 152.67,174 L 152.67,184" fill="none" stroke="#c51717" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_c51717_xs)"/>
+    <path d="M 71,193 L 71,198 L 96.32,198 L 96.32,207" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 157,193 L 157,198 L 131.68,198 L 131.68,207" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 114,230 L 114,239" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 333,38 L 333,52" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 333,74 L 333,84" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
     <path d="M 288,38 L 288,84" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
     <path d="M 288,108 L 288,114" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 230,144 L 230,177 L 240.67,177 L 240.67,182" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 346,144 L 346,177 L 335.33,177 L 335.33,182" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 249.33,172 L 249.33,182" fill="none" stroke="#c51717" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_c51717_xs)"/>
-    <path d="M 326.67,172 L 326.67,182" fill="none" stroke="#c51717" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_c51717_xs)"/>
-    <path d="M 245,191 L 245,196 L 270.32,196 L 270.32,205" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 331,191 L 331,196 L 305.68,196 L 305.68,205" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 288,229 L 288,238" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 162,162 L 240,162" fill="none" stroke="#c51717" stroke-width="1.25" stroke-linejoin="miter" marker-end="url(#arrow_c51717_xs)" marker-start="url(#arrow_c51717_xs_start)"/>
-    <path d="M 106,253 L 106,272" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 122,272 L 122,253" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 280,253 L 280,272" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
-    <path d="M 296,272 L 296,253" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 288,144 L 288,154" fill="none" stroke="#c51717" stroke-width="0.95" stroke-linejoin="miter" marker-end="url(#arrow_c51717_xs)"/>
+    <path d="M 230,144 L 230,179 L 240.67,179 L 240.67,184" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 346,144 L 346,179 L 335.33,179 L 335.33,184" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 249.33,174 L 249.33,184" fill="none" stroke="#c51717" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_c51717_xs)"/>
+    <path d="M 326.67,174 L 326.67,184" fill="none" stroke="#c51717" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_c51717_xs)"/>
+    <path d="M 245,193 L 245,198 L 270.32,198 L 270.32,207" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 331,193 L 331,198 L 305.68,198 L 305.68,207" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 288,230 L 288,239" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 162,164 L 240,164" fill="none" stroke="#c51717" stroke-width="1.25" stroke-linejoin="miter" marker-end="url(#arrow_c51717_xs)" marker-start="url(#arrow_c51717_xs_start)"/>
+    <path d="M 106,254 L 106,272" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 122,272 L 122,254" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 280,254 L 280,272" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
+    <path d="M 296,272 L 296,254" fill="none" stroke="#000000" stroke-width="0.85" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
     <path d="M 21,327 L 21,27 L 34,27" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
     <path d="M 268,294 L 268,327" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
     <path d="M 296,327 L 296,294" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="miter" marker-end="url(#arrow_000000_xs)"/>
   </g>
   <g id="layer-blocks" inkscape:groupmode="layer" inkscape:label="Modules &amp; Primitives">
     <g id="box_2" data-kind="node">
-    <rect x="34" y="16" width="334" height="22" fill="#9be3f5" stroke="#004455" stroke-width="0.95"/>
+    <rect x="34" y="16" width="334" height="22" fill="#e8f6ff" stroke="#004455" stroke-width="1.1"/>
   </g>
     <text x="201" y="30.67" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.8" fill="#000000" text-anchor="middle">Loop Dispatch &amp; Dependency Controller</text>
-    <g id="queue_4" data-kind="queue">
-    <rect x="146" y="52" width="34" height="22" fill="#ffffff" stroke="none"/>
-    <path d="M 146,52 L 146,74 L 180,74 L 180,52" fill="none" stroke="#000000" stroke-width="0.95"/>
-    <line x1="146" y1="59.33" x2="180" y2="59.33" stroke="#000000" stroke-width="0.81"/>
-    <line x1="146" y1="66.67" x2="180" y2="66.67" stroke="#000000" stroke-width="0.81"/>
+    <g id="arr_4" data-kind="array">
+    <rect x="138" y="52" width="42" height="22" fill="#e8f6ff" stroke="#004455" stroke-width="1"/>
+    <line x1="138" y1="59.33" x2="141" y2="59.33" stroke="#004455" stroke-width="0.85"/>
+    <line x1="177" y1="59.33" x2="180" y2="59.33" stroke="#004455" stroke-width="0.85"/>
+    <line x1="138" y1="66.67" x2="141" y2="66.67" stroke="#004455" stroke-width="0.85"/>
+    <line x1="177" y1="66.67" x2="180" y2="66.67" stroke="#004455" stroke-width="0.85"/>
   </g>
-    <rect x="153.34" y="58.06" width="19.33" height="9.87" fill="#ffffff" stroke="none"/>
-    <text x="163" y="66.2" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.4" fill="#000000" text-anchor="middle">IDQ</text>
+    <text x="159" y="66.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#000000" text-anchor="middle">IDQ</text>
     <g id="arr_5" data-kind="array">
-    <rect x="48" y="84" width="132" height="24" fill="#ffffff" stroke="#000000" stroke-width="0.85"/>
-    <line x1="48" y1="92" x2="52.5" y2="92" stroke="#000000" stroke-width="0.72"/>
-    <line x1="175.5" y1="92" x2="180" y2="92" stroke="#000000" stroke-width="0.72"/>
-    <line x1="48" y1="100" x2="52.5" y2="100" stroke="#000000" stroke-width="0.72"/>
-    <line x1="175.5" y1="100" x2="180" y2="100" stroke="#000000" stroke-width="0.72"/>
+    <rect x="48" y="84" width="132" height="24" fill="#e8f6ff" stroke="#004455" stroke-width="1.05"/>
+    <line x1="48" y1="92" x2="52.5" y2="92" stroke="#004455" stroke-width="0.89"/>
+    <line x1="175.5" y1="92" x2="180" y2="92" stroke="#004455" stroke-width="0.89"/>
+    <line x1="48" y1="100" x2="52.5" y2="100" stroke="#004455" stroke-width="0.89"/>
+    <line x1="175.5" y1="100" x2="180" y2="100" stroke="#004455" stroke-width="0.89"/>
   </g>
     <text x="114" y="99.47" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.2" fill="#000000" text-anchor="middle">Inst Buf (64×)</text>
     <g id="arr_6" data-kind="array">
-    <rect x="48" y="114" width="132" height="30" fill="#ffffff" stroke="#000000" stroke-width="0.85"/>
-    <line x1="48" y1="121.5" x2="52.5" y2="121.5" stroke="#000000" stroke-width="0.72"/>
-    <line x1="175.5" y1="121.5" x2="180" y2="121.5" stroke="#000000" stroke-width="0.72"/>
-    <line x1="48" y1="129" x2="52.5" y2="129" stroke="#000000" stroke-width="0.72"/>
-    <line x1="175.5" y1="129" x2="180" y2="129" stroke="#000000" stroke-width="0.72"/>
-    <line x1="48" y1="136.5" x2="52.5" y2="136.5" stroke="#000000" stroke-width="0.72"/>
-    <line x1="175.5" y1="136.5" x2="180" y2="136.5" stroke="#000000" stroke-width="0.72"/>
+    <rect x="48" y="114" width="132" height="30" fill="#e8f6ff" stroke="#004455" stroke-width="1.05"/>
+    <line x1="48" y1="121.5" x2="52.5" y2="121.5" stroke="#004455" stroke-width="0.89"/>
+    <line x1="175.5" y1="121.5" x2="180" y2="121.5" stroke="#004455" stroke-width="0.89"/>
+    <line x1="48" y1="129" x2="52.5" y2="129" stroke="#004455" stroke-width="0.89"/>
+    <line x1="175.5" y1="129" x2="180" y2="129" stroke="#004455" stroke-width="0.89"/>
+    <line x1="48" y1="136.5" x2="52.5" y2="136.5" stroke="#004455" stroke-width="0.89"/>
+    <line x1="175.5" y1="136.5" x2="180" y2="136.5" stroke="#004455" stroke-width="0.89"/>
   </g>
     <text x="114" y="132.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#000000" text-anchor="middle">Lane RF (32×32b, 2r1w)</text>
     <g id="arr_7" data-kind="array">
-    <rect x="66" y="152" width="96" height="20" fill="#f6a79d" stroke="#800000" stroke-width="1.05"/>
-    <line x1="66" y1="158.67" x2="70.5" y2="158.67" stroke="#800000" stroke-width="0.89"/>
-    <line x1="157.5" y1="158.67" x2="162" y2="158.67" stroke="#800000" stroke-width="0.89"/>
-    <line x1="66" y1="165.33" x2="70.5" y2="165.33" stroke="#800000" stroke-width="0.89"/>
-    <line x1="157.5" y1="165.33" x2="162" y2="165.33" stroke="#800000" stroke-width="0.89"/>
+    <rect x="66" y="154" width="96" height="20" fill="#fed9d9" stroke="#800000" stroke-width="1.1"/>
+    <line x1="66" y1="160.67" x2="70.5" y2="160.67" stroke="#800000" stroke-width="0.94"/>
+    <line x1="157.5" y1="160.67" x2="162" y2="160.67" stroke="#800000" stroke-width="0.94"/>
+    <line x1="66" y1="167.33" x2="70.5" y2="167.33" stroke="#800000" stroke-width="0.94"/>
+    <line x1="157.5" y1="167.33" x2="162" y2="167.33" stroke="#800000" stroke-width="0.94"/>
   </g>
-    <text x="114" y="165.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#000000" text-anchor="middle" font-weight="bold">CIB 8× (Proposed)</text>
+    <text x="114" y="167.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#000000" text-anchor="middle" font-weight="bold">CIB 8× (Proposed)</text>
     <g id="vmux_8" data-kind="mux">
-    <polygon points="58,182 84,182 79,191 63,191" fill="#ffffff" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter"/>
+    <polygon points="58,184 84,184 79,193 63,193" fill="#ffffff" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter"/>
   </g>
     <g id="vmux_9" data-kind="mux">
-    <polygon points="144,182 170,182 165,191 149,191" fill="#ffffff" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter"/>
+    <polygon points="144,184 170,184 165,193 149,193" fill="#ffffff" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter"/>
   </g>
     <g id="valu_10" data-kind="alu">
-    <polygon points="80,205 104.48,205 114,212.68 123.52,205 148,205 134.4,229 93.6,229" fill="#ffffff" stroke="#000000" stroke-width="1" stroke-linejoin="miter"/>
+    <polygon points="80,207 104.48,207 114,214.36 123.52,207 148,207 134.4,230 93.6,230" fill="#ffffff" stroke="#000000" stroke-width="1" stroke-linejoin="miter"/>
   </g>
-    <text x="114" y="222.67" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle">ALU</text>
+    <text x="114" y="224.09" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle">ALU</text>
     <g id="arr_11" data-kind="array">
-    <rect x="48" y="238" width="132" height="15" fill="#f6a79d" stroke="#800000" stroke-width="1"/>
-    <line x1="48" y1="245.5" x2="52.5" y2="245.5" stroke="#800000" stroke-width="0.85"/>
-    <line x1="175.5" y1="245.5" x2="180" y2="245.5" stroke="#800000" stroke-width="0.85"/>
+    <rect x="48" y="239" width="132" height="15" fill="#fed9d9" stroke="#800000" stroke-width="1.05"/>
+    <line x1="48" y1="246.5" x2="52.5" y2="246.5" stroke="#800000" stroke-width="0.89"/>
+    <line x1="175.5" y1="246.5" x2="180" y2="246.5" stroke="#800000" stroke-width="0.89"/>
   </g>
-    <text x="114" y="248.7" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.4" fill="#000000" text-anchor="middle">LSQ 8×</text>
-    <g id="queue_13" data-kind="queue">
-    <rect x="320" y="52" width="34" height="22" fill="#ffffff" stroke="none"/>
-    <path d="M 320,52 L 320,74 L 354,74 L 354,52" fill="none" stroke="#000000" stroke-width="0.95"/>
-    <line x1="320" y1="59.33" x2="354" y2="59.33" stroke="#000000" stroke-width="0.81"/>
-    <line x1="320" y1="66.67" x2="354" y2="66.67" stroke="#000000" stroke-width="0.81"/>
+    <text x="114" y="249.7" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.4" fill="#000000" text-anchor="middle">LSQ 8×</text>
+    <g id="arr_13" data-kind="array">
+    <rect x="312" y="52" width="42" height="22" fill="#e8f6ff" stroke="#004455" stroke-width="1"/>
+    <line x1="312" y1="59.33" x2="315" y2="59.33" stroke="#004455" stroke-width="0.85"/>
+    <line x1="351" y1="59.33" x2="354" y2="59.33" stroke="#004455" stroke-width="0.85"/>
+    <line x1="312" y1="66.67" x2="315" y2="66.67" stroke="#004455" stroke-width="0.85"/>
+    <line x1="351" y1="66.67" x2="354" y2="66.67" stroke="#004455" stroke-width="0.85"/>
   </g>
-    <rect x="327.34" y="58.06" width="19.33" height="9.87" fill="#ffffff" stroke="none"/>
-    <text x="337" y="66.2" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.4" fill="#000000" text-anchor="middle">IDQ</text>
+    <text x="333" y="66.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#000000" text-anchor="middle">IDQ</text>
     <g id="arr_14" data-kind="array">
-    <rect x="222" y="84" width="132" height="24" fill="#ffffff" stroke="#000000" stroke-width="0.85"/>
-    <line x1="222" y1="92" x2="226.5" y2="92" stroke="#000000" stroke-width="0.72"/>
-    <line x1="349.5" y1="92" x2="354" y2="92" stroke="#000000" stroke-width="0.72"/>
-    <line x1="222" y1="100" x2="226.5" y2="100" stroke="#000000" stroke-width="0.72"/>
-    <line x1="349.5" y1="100" x2="354" y2="100" stroke="#000000" stroke-width="0.72"/>
+    <rect x="222" y="84" width="132" height="24" fill="#e8f6ff" stroke="#004455" stroke-width="1.05"/>
+    <line x1="222" y1="92" x2="226.5" y2="92" stroke="#004455" stroke-width="0.89"/>
+    <line x1="349.5" y1="92" x2="354" y2="92" stroke="#004455" stroke-width="0.89"/>
+    <line x1="222" y1="100" x2="226.5" y2="100" stroke="#004455" stroke-width="0.89"/>
+    <line x1="349.5" y1="100" x2="354" y2="100" stroke="#004455" stroke-width="0.89"/>
   </g>
     <text x="288" y="99.47" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.2" fill="#000000" text-anchor="middle">Inst Buf (64×)</text>
     <g id="arr_15" data-kind="array">
-    <rect x="222" y="114" width="132" height="30" fill="#ffffff" stroke="#000000" stroke-width="0.85"/>
-    <line x1="222" y1="121.5" x2="226.5" y2="121.5" stroke="#000000" stroke-width="0.72"/>
-    <line x1="349.5" y1="121.5" x2="354" y2="121.5" stroke="#000000" stroke-width="0.72"/>
-    <line x1="222" y1="129" x2="226.5" y2="129" stroke="#000000" stroke-width="0.72"/>
-    <line x1="349.5" y1="129" x2="354" y2="129" stroke="#000000" stroke-width="0.72"/>
-    <line x1="222" y1="136.5" x2="226.5" y2="136.5" stroke="#000000" stroke-width="0.72"/>
-    <line x1="349.5" y1="136.5" x2="354" y2="136.5" stroke="#000000" stroke-width="0.72"/>
+    <rect x="222" y="114" width="132" height="30" fill="#e8f6ff" stroke="#004455" stroke-width="1.05"/>
+    <line x1="222" y1="121.5" x2="226.5" y2="121.5" stroke="#004455" stroke-width="0.89"/>
+    <line x1="349.5" y1="121.5" x2="354" y2="121.5" stroke="#004455" stroke-width="0.89"/>
+    <line x1="222" y1="129" x2="226.5" y2="129" stroke="#004455" stroke-width="0.89"/>
+    <line x1="349.5" y1="129" x2="354" y2="129" stroke="#004455" stroke-width="0.89"/>
+    <line x1="222" y1="136.5" x2="226.5" y2="136.5" stroke="#004455" stroke-width="0.89"/>
+    <line x1="349.5" y1="136.5" x2="354" y2="136.5" stroke="#004455" stroke-width="0.89"/>
   </g>
     <text x="288" y="132.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#000000" text-anchor="middle">Lane RF (32×32b, 2r1w)</text>
     <g id="arr_16" data-kind="array">
-    <rect x="240" y="152" width="96" height="20" fill="#f6a79d" stroke="#800000" stroke-width="1.05"/>
-    <line x1="240" y1="158.67" x2="244.5" y2="158.67" stroke="#800000" stroke-width="0.89"/>
-    <line x1="331.5" y1="158.67" x2="336" y2="158.67" stroke="#800000" stroke-width="0.89"/>
-    <line x1="240" y1="165.33" x2="244.5" y2="165.33" stroke="#800000" stroke-width="0.89"/>
-    <line x1="331.5" y1="165.33" x2="336" y2="165.33" stroke="#800000" stroke-width="0.89"/>
+    <rect x="240" y="154" width="96" height="20" fill="#fed9d9" stroke="#800000" stroke-width="1.1"/>
+    <line x1="240" y1="160.67" x2="244.5" y2="160.67" stroke="#800000" stroke-width="0.94"/>
+    <line x1="331.5" y1="160.67" x2="336" y2="160.67" stroke="#800000" stroke-width="0.94"/>
+    <line x1="240" y1="167.33" x2="244.5" y2="167.33" stroke="#800000" stroke-width="0.94"/>
+    <line x1="331.5" y1="167.33" x2="336" y2="167.33" stroke="#800000" stroke-width="0.94"/>
   </g>
-    <text x="288" y="165.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#000000" text-anchor="middle" font-weight="bold">CIB 8× (Proposed)</text>
+    <text x="288" y="167.33" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.8" fill="#000000" text-anchor="middle" font-weight="bold">CIB 8× (Proposed)</text>
     <g id="vmux_17" data-kind="mux">
-    <polygon points="232,182 258,182 253,191 237,191" fill="#ffffff" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter"/>
+    <polygon points="232,184 258,184 253,193 237,193" fill="#ffffff" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter"/>
   </g>
     <g id="vmux_18" data-kind="mux">
-    <polygon points="318,182 344,182 339,191 323,191" fill="#ffffff" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter"/>
+    <polygon points="318,184 344,184 339,193 323,193" fill="#ffffff" stroke="#000000" stroke-width="0.95" stroke-linejoin="miter"/>
   </g>
     <g id="valu_19" data-kind="alu">
-    <polygon points="254,205 278.48,205 288,212.68 297.52,205 322,205 308.4,229 267.6,229" fill="#ffffff" stroke="#000000" stroke-width="1" stroke-linejoin="miter"/>
+    <polygon points="254,207 278.48,207 288,214.36 297.52,207 322,207 308.4,230 267.6,230" fill="#ffffff" stroke="#000000" stroke-width="1" stroke-linejoin="miter"/>
   </g>
-    <text x="288" y="222.67" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle">ALU</text>
+    <text x="288" y="224.09" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.4" fill="#000000" text-anchor="middle">ALU</text>
     <g id="arr_20" data-kind="array">
-    <rect x="222" y="238" width="132" height="15" fill="#f6a79d" stroke="#800000" stroke-width="1"/>
-    <line x1="222" y1="245.5" x2="226.5" y2="245.5" stroke="#800000" stroke-width="0.85"/>
-    <line x1="349.5" y1="245.5" x2="354" y2="245.5" stroke="#800000" stroke-width="0.85"/>
+    <rect x="222" y="239" width="132" height="15" fill="#fed9d9" stroke="#800000" stroke-width="1.05"/>
+    <line x1="222" y1="246.5" x2="226.5" y2="246.5" stroke="#800000" stroke-width="0.89"/>
+    <line x1="349.5" y1="246.5" x2="354" y2="246.5" stroke="#800000" stroke-width="0.89"/>
   </g>
-    <text x="288" y="248.7" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.4" fill="#000000" text-anchor="middle">LSQ 8×</text>
+    <text x="288" y="249.7" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.4" fill="#000000" text-anchor="middle">LSQ 8×</text>
     <g id="box_21" data-kind="node">
-    <rect x="34" y="272" width="334" height="22" fill="#9be3f5" stroke="#004455" stroke-width="0.95"/>
+    <rect x="34" y="272" width="334" height="22" fill="#e8f6ff" stroke="#004455" stroke-width="1.1"/>
   </g>
     <text x="201" y="286.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">D$ Request / Response Crossbar</text>
     <g id="box_23" data-kind="node">
-    <rect x="16" y="327" width="172" height="22" fill="#ccf59f" stroke="#2b5400" stroke-width="0.95"/>
+    <rect x="16" y="327" width="172" height="22" fill="#ecffd7" stroke="#2b5400" stroke-width="1.1"/>
   </g>
     <text x="102" y="341.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">L1 I$ 16 KB</text>
     <g id="box_24" data-kind="node">
-    <rect x="196" y="327" width="172" height="22" fill="#ccf59f" stroke="#2b5400" stroke-width="0.95"/>
+    <rect x="196" y="327" width="172" height="22" fill="#ecffd7" stroke="#2b5400" stroke-width="1.1"/>
   </g>
     <text x="282" y="341.6" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="10.6" fill="#000000" text-anchor="middle">L1 D$ 16 KB</text>
   </g>
@@ -190,5 +192,7 @@
     <text x="33" y="314.23" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="middle">inst</text>
     <line x1="264.5" y1="315.5" x2="271.5" y2="306.5" stroke="#000000" stroke-width="0.95"/>
     <text x="260.5" y="314.23" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end">32b</text>
+    <line x1="292.5" y1="315.5" x2="299.5" y2="306.5" stroke="#000000" stroke-width="0.95"/>
+    <text x="288.5" y="314.23" font-family="'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif" font-size="9.5" fill="#000000" text-anchor="end">32b</text>
   </g>
 </svg>

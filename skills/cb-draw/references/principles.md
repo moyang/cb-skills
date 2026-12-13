@@ -1,33 +1,34 @@
-# Prof. Christopher Batten's 10 Diagram Principles & Anti-Patterns (V3 — Sleek Academic Paper Edition)
+# Prof. Christopher Batten's 10 Diagram Principles & Anti-Patterns (V4 — Authentic Empirical Color & Paper Edition)
 
-Empirically distilled from **125 authentic Inkscape SVGs** (Cornell ECE 4750/5745/6745, PyMTL, BRG), **12 published academic papers** (MICRO'14 XLOOPS & PyMTL, IEEE Micro'18 Celerity & '20 PyMTL3, HPCA'21 UE-CGRA & CAPE, MICRO'22 big.VLITTLE, ASPLOS'23 HammerBlade, HPCA'23 EVE, ISCA'24 HammerBlade, MICRO'25 GSI APU & SMX), and [cbatten.gpl](../resources/cbatten.gpl).
+Empirically distilled from **93 clean technical Inkscape SVGs** (Cornell ECE 4750/5745/6745, PyMTL, BRG), **110+ pages of ECE 4750/6745 lecture PDFs**, **12 published academic papers** (MICRO'14 XLOOPS & PyMTL, IEEE Micro'18 Celerity & '20 PyMTL3, HPCA'21 UE-CGRA & CAPE, MICRO'22 big.VLITTLE, ASPLOS'23 HammerBlade, HPCA'23 EVE, ISCA'24 HammerBlade, MICRO'25 GSI APU & SMX), and [cbatten.gpl](../resources/cbatten.gpl).
 
 ## The 10 Core Principles
 
-1. **Semantic Color Grouping with Strict Verbatim `cbatten.gpl` Two-Tier Hierarchy (`Tier A` Backgrounds → `Tier B` Normal Blocks)**
-   Never invent off-palette intermediate fills, and never paint large enclosing background boxes in bright/saturated shades! Follow the exact two-tier fill discipline of `cbatten.gpl`:
-   - **Canvas**: Pure `#ffffff` white.
-   - **Background Boxes & Containers = Lightest Color (`#ffffff` or exact `cbatten.gpl` `Tier A`)**: Any enclosing container, stage band, lane, rule card, exploded chip, or parent box that holds sub-blocks, mini-graphs, micro-tokens, or nested results MUST use pure `#ffffff` white, `#f5f5f5`, OR the **exact `cbatten.gpl` lightest tier (`Tier A`)**: `green_a` (`#ecffd7`), `blue_a` (`#e8f6ff`), `yellow_a` (`#fffbd7`), `orange_a` (`#ffedd7`), `red_a` (`#fed9d9`). Putting `Tier B` (or brighter fills) on enclosing background boxes looks visually offending and destroys parent-vs-child contrast!
-   - **Normal Foreground / Leaf Blocks = Second-Lightest Color (exact `cbatten.gpl` `Tier B`)**: Normal leaf modules, chips, registers, tokens, nodes, routers, crossbars, caches, stages, and nested result/highlight blocks use the **exact `cbatten.gpl` second-lightest tier (`Tier B`)**: `green` (`#ccf59f`), `blue` (`#9be3f5`), `yellow` (`#fce94f`), `orange` (`#f5cd9e`), `red` (`#f6a79d`), paired with authentic **`Tier D` dark borders** (`#2b5400`, `#004455`, `#544300`, `#9e5500`, `#800000`) on standalone blocks (matching Prof. Batten's `XLOOPS`, `PolyHS`, `ECE 4750`, and `toolflow.svg`) OR crisp `#000000` hairlines (`paper_green`, `paper_blue`, `paper_yellow`, `paper_orange`, `paper_red`) on table and matrix grids!
+1. **Authentic Prof. Batten Color Architecture (White Containers + `Tier A + Tier D` Normal Blocks + Muted Step-2 Nesting)**
+   Empirical audit of Prof. Batten's real SVG and lecture corpus shows that **four of the five `cbatten.gpl` Tier-B fills (`Blue B #9be3f5`, `Yellow B #fce94f`, `Orange B #f5cd9e`, `Red B #f6a79d`) appear in `0 / 93` (0%) authentic technical SVGs**—they belong to bar charts/plots (`cb-plot`), not diagram blocks! Follow his true diagram coloring habits:
+   - **Canvas & Structural Containers = Pure `#ffffff` White**: Keep the canvas and all outer module/stage/lane containers pure `#ffffff` white with crisp `#000000` or same-hue `Tier D` borders (`frame_blue`, `frame_yellow`, `frame_green`). **Never** tint a loose container darker than large white child cards inside it!
+   - **Normal Semantically Grouped Blocks = `Tier A` Fill + Sturdy `1.05–1.30 px` Same-Hue `Tier D` Dark Border (`89.8%` of chromatic shapes!)**:
+     - `green` (`#ecffd7` + `#2b5400`), `blue` (`#e8f6ff` + `#004455`), `yellow_warm` / `yellow` (`#f7f3cc` / `#fffbd7` + `#544300`), `orange` (`#ffedd7` + `#9e5500`), `red` (`#fed9d9` + `#800000` — delta/spotlight ONLY).
+     - Pairing pale `Tier A` fills with sturdy dark same-hue `Tier D` borders on pure `#ffffff` white is the exact reason authentic Batten diagrams look crisp and rich without looking pale or garish!
+   - **Sole Tier-B Workhorse = `Green B` (`#ccf59f`) / Sage (`#bee3a9`)**: Strictly for narrow clocked registers, pipeline flip-flops, FIFOs (`reg`), and small optimal highlight cells (`paper_green_b`).
+   - **Yellow Means Warm Cream (`#f7f3cc` / `#fffbd7`) or Earthy Olive-Gold (`#decd87` / `#d5cd7c`) — NEVER Bright Canary `#fce94f`!**
+   - **2-Level Same-Hue Nesting (Parent Lighter → Child Muted Darker)**: ONLY when a colored `Tier A` parent contains colored children of the same hue (like `background-phs.svg` or `batten-c2s2-2026`), step down to Prof. Batten's authentic **desaturated muted siblings** (`green_nest` `#bee3a9`, `blue_nest` `#b7cee9`, `yellow_nest` `#decd87`, `gray_tint` `#cccccc`), NEVER neon Tier B!
    - **Strict Batten Color Priority Ladder (Calm → Warm → Alert)**:
-     Never pick hues randomly or jump to Red for ordinary peer categories! Assign semantic groups strictly in this priority order (matching empirical frequencies in Prof. Batten's 125-SVG corpus):
-     1. **Priority 0 (Canvas, Neutral Logic & Idle)**: Pure `#ffffff` White (canvas, outer frames, simple combinational primitives) and calm neutral grays (`paper_gray` `#f5f5f5`, `paper_gray_dark` `#e6e6e6`) for supporting/baseline/idle blocks.
-     2. **Priority 1 — Green** (background `green_a` `#ecffd7`, normal block `green` `#ccf59f`, border `green_d` `#2b5400`): First chromatic group — primary active path/token, stateful hardware, registers/SRAM/memory, optimal results.
-     3. **Priority 2 — Blue** (background `blue_a` `#e8f6ff`, normal block `blue` `#9be3f5`, border `blue_d` `#004455`, RTL ctrl wire `#4588d6`): Second chromatic group — peer active path/token, control plane, shared library rail, compute tiles.
-     4. **Priority 3 — Yellow** (background `yellow_a` `#fffbd7`, normal block `yellow` `#fce94f`, border `yellow_d` `#544300`): Third semantic group — compute experts/FFNs, toolflow stages, compilers, building blocks, rule cards (`yellow_a` for enclosing cards!).
-     5. **Priority 4 — Orange** (background `orange_a` `#ffedd7`, normal block `orange` `#f5cd9e`, border `orange_d` `#9e5500`): Fourth semantic group — routers, interconnects, All-to-All crossbars, bitstruct pack/unpack rails, external I/O.
-     6. **Priority 5 — Red (Reserved Escalation Only!)** (background `red_a` `#fed9d9`, normal block `red` / `highlight` `#f6a79d`, border `red_d` `#800000`, wire `red_c` `#c51717`): **NEVER use as a casual categorical color!** Reserve Red strictly for errors, hazards, exceptions, bottlenecks, critical-path alerts, or explicit proposed hardware deltas vs. a neutral baseline (`XLOOPS` CIB/LSQ).
-   - **Purposeful 2–4 Coherent Groups (Never Random Rainbow!)**: Every chromatic fill must map to a clear semantic role shared across related blocks (2–4 families max, zero unmotivated Red).
+     1. **Priority 0 (Canvas, Containers, Combinational Logic & Neutral/Idle)**: Pure `#ffffff` White (`paper`) and calm light gray (`gray_cache` `#f2f2f2` + `#5c5c5c`, `paper_gray_dark` `#cccccc` for monochrome paper deltas).
+     2. **Priority 1 — Green** (`green` `#ecffd7` + `#2b5400`; narrow regs `reg` `#ccf59f`; nested `green_nest` `#bee3a9`): Clocked state, SRAM/caches/regfiles, primary active path/token, optimal results.
+     3. **Priority 2 — Blue** (`blue` `#e8f6ff` + `#004455`; nested `blue_nest` `#b7cee9`; RTL ctrl wire `#4588d6`): Control plane, compute tiles/PEs, peer active path/token, standard-cell/software flow.
+     4. **Priority 3 — Yellow** (`yellow_warm` `#f7f3cc` or `yellow` `#fffbd7` + `#544300`; nested/stateful `yellow_nest` `#decd87`): Toolflow stages, compute experts/FFNs, SRAM/CP/LLFU/BB blocks, Input IO cells.
+     5. **Priority 4 — Orange** (`orange` `#ffedd7` + `#9e5500`; nested `orange_nest` `#f0cca4`): Routers, All-to-All crossbars, bitstruct pack/unpack rails, off-chip/host/HLS boundaries.
+     6. **Priority 5 — Red (Reserved Escalation Only!)** (`red` / `highlight` `#fed9d9` + `#800000`; wire `red_c` `#c51717`): **NEVER use as a casual categorical color!** Reserve Red strictly for proposed paper deltas (`XLOOPS` CIB/LSQ), exceptions (`ECE 4750`), critical routers/controllers (`UE-CGRA`, `HammerBlade`), or bottleneck/rollback callouts.
 
-   | Priority | Role | Background / Container (`Tier A`) | Normal Leaf Block (`Tier B`) | Border (`Tier D` / `#000`) | Authentic Paper & Course Usage |
+   | Priority | Role | Outer Container / Frame | Normal Leaf Block (`Tier A + Tier D`) | Step-2 Nested Child / Reg | Authentic Paper & Course Usage |
    | :---: | :--- | :--- | :--- | :--- | :--- |
-   | **0** | **Canvas / Neutral** | `paper` `#ffffff` | `paper` `#ffffff` | `#000000` | Canvas, outer frames, zoomed interiors, combinational logic |
-   | **0** | **Supporting / Idle** | `band_gray` `#f5f5f5` | `paper_gray` `#f5f5f5` / `#e6e6e6` | `#000000` | Supporting dense ops (`RMSNorm`/`Attn`), lane bands, idle blocks |
-   | **1** | **Primary Group / State** | `green_a` `#ecffd7` | `green` / `reg` `#ccf59f` | `#2b5400` / `#000000` | **1st semantic group**: primary flow/token, memory arrays, registers, solution box |
-   | **2** | **Peer Group / Control** | `blue_a` `#e8f6ff` | `blue` / `control` `#9be3f5` | `#004455` / `#000000` | **2nd semantic group**: peer flow/token, control plane, library rail, compute tiles |
-   | **3** | **Compute / Tool Group** | `yellow_a` `#fffbd7` | `yellow` / `tool` `#fce94f` | `#544300` / `#000000` | **3rd semantic group**: rule/expert containers (`yellow_a`), BBs/tools/stacks (`yellow`) |
-   | **4** | **Routing / Interface** | `orange_a` `#ffedd7` | `orange` / `interface` `#f5cd9e` | `#9e5500` / `#000000` | **4th semantic group**: routers, All-to-All crossbars, bitstruct/IO boundaries |
-   | **5** | **Delta / Hazard / Alert** | `red_a` `#fed9d9` | `red` / `highlight` `#f6a79d` | `#800000` / `#000000` | **Escalation ONLY**: proposed deltas (`XLOOPS`), bottlenecks, exceptions, hazards |
+   | **0** | **Canvas / Combinational** | `#ffffff` + `#000000` | `paper` `#ffffff` + `#000000` | `gray_cache` `#f2f2f2` → `#cccccc` | Canvas, outer frames, ALUs/muxes, baseline unmodified hardware |
+   | **1** | **State / Mem / Primary** | `frame_green` (`#fff` + `#2b5400`) | `green` / `sram` `#ecffd7` + `#2b5400` | `reg` `#ccf59f` / `green_nest` `#bee3a9` | Regs (`Green B`), SRAM/caches (`Green A`), primary flow/token, optimal solution |
+   | **2** | **Control / Compute / Peer** | `frame_blue` (`#fff` + `#004455`) | `blue` / `control` `#e8f6ff` + `#004455` | `blue_nest` `#b7cee9` + `#143255` | Control plane, PE/compute tiles, peer flow/token, Groups/OCS (`#4588d6` ctrl wires) |
+   | **3** | **Tool / Expert / BB** | `frame_yellow` (`#fff` + `#544300`) | `yellow_warm` `#f7f3cc` / `#fffbd7` + `#544300` | `yellow_nest` `#decd87` + `#544300` | Toolflow steps, experts/FFNs, SRAM/CP/LLFU/BB blocks (`imul` = `#decd87`; **NO `#fce94f`!**) |
+   | **4** | **Router / Interface** | `frame_orange` (`#fff` + `#9e5500`) | `orange` / `interface` `#ffedd7` + `#9e5500` | `orange_nest` `#f0cca4` + `#9e5500` | On-chip routers, All-to-All crossbars, bitstruct message rails, off-chip IO |
+   | **5** | **Delta / Hazard / Alert** | `frame_red` (`#fff` + `#800000`) | `red` / `highlight` `#fed9d9` + `#800000` | `red_nest` `#eeb5b5` + `#800000` | **Escalation ONLY**: proposed deltas (`XLOOPS`), exceptions, rollback hazards, callouts (`#c51717`) |
 
 2. **Typographic Lightness: Regular-Weight Black `Times New Roman` or `Helvetica`**
    - **`font_mode="times"` (`Times New Roman`)**: Default for academic papers, microarchitecture, algorithms, ML mechanisms, and formal toolflows.
@@ -37,11 +38,12 @@ Empirically distilled from **125 authentic Inkscape SVGs** (Cornell ECE 4750/574
    - **Print-scale font ratio**: Single-col (`W ≤ 520 px`): `med_fs / W ≥ 2.1%` (`10.5–12.5 px`); double-col (`W > 520 px`): `med_fs / W ≥ 1.40%` (`10.5–12.5 px`). Never shrink below `8.0 px` (error `< 7.5 px`).
    - **Publication Math**: Use `d.math_text(...)` for italicized single-letter variables (`x`, `y`, `g`, `E`), upright operators/digits (`min`, `softmax`, `Top-2`, `Σ`), and properly positioned `_{sub}` / `^{sup}`.
 
-3. **Hairline Stroke Hierarchy & Sharp Architectural Geometry**
-   - **`1.3–1.6 px`**: Outer chip/system enclosures, focal zoomed tiles (`PE(1,2)`), or bold highlight/delta paths (`Red C` / organic callout arrows).
-   - **`0.8–0.95 px` (DEFAULT)**: Internal module rectangles, ALUs, muxes, and standard data wires — razor-crisp hairline look matching `UE-CGRA` and `big.VLITTLE`!
+3. **Crisp Border Hierarchy (`Tier D` on Chromatic Blocks) & Sharp Architectural Geometry**
+   - **`1.25–1.55 px`**: Outer chip/system enclosures, focal zoomed tiles (`PE(1,2)`, `Sparse MoE FFN`), or bold highlight/delta paths (`Red C` / organic callout arrows).
+   - **`1.00–1.20 px` (DEFAULT for Chromatic Blocks)**: Matching dark `Tier D` borders (`#2b5400`, `#004455`, `#544300`, `#9e5500`, `#800000`) around `Tier A` fills (`89.8%` of Prof. Batten's chromatic shapes!) — gives pale tints rich chromatic pop on a white page!
+   - **`0.80–0.95 px`**: White combinational gates (`ALU`, `mux`), standard data wires, table/matrix grids (`paper_*`), and dashed stage dividers.
    - **`0.65–0.80 px`**: Sub-module ticks, micro-glyph internals, dashed Val/Rdy lassos, subtle table inner rules.
-   - **Sharp `rx="0"` by default**: Almost all hardware, memory, matrix, and architectural boxes have sharp `90°` corners. Reserve `rx="4–5"` rounding strictly for software tools/processes (`T08` toolflow) or DSL input blocks (`PyMTL3`) — never generic rounded UI cards everywhere!
+   - **Sharp `rx="0"` by default**: Almost all hardware, memory, matrix, and architectural boxes have sharp `90°` corners. Reserve `rx="4–5"` rounding strictly for software tools/processes (`toolflow.svg`) or DSL input blocks (`PyMTL3`) — never generic rounded UI cards everywhere!
 
 4. **Arrow & Wire Color Discipline, Sleek Inkscape Arrowheads & Smooth Curves**
    Empirical audit of **1,522 arrows across 125 authentic Prof. Batten SVGs** reveals a crystal-clear habit:
@@ -84,9 +86,9 @@ Empirically distilled from **125 authentic Inkscape SVGs** (Cornell ECE 4750/574
 
 | Anti-Pattern | Why It Breaks Sleek Batten Style | V3 Fix |
 | :--- | :--- | :--- |
-| **Sterile all-white blocks OR random 5-hue rainbow clutter** | All-white blocks hide cross-panel connections; arbitrary rainbows look noisy | Keep backgrounds pure white/lightest tint, and group related blocks with 2–4 coherent Tier-A/B `cbatten.gpl` fills (`Green → Blue → Yellow → Orange`, Red alert-only) |
+| **Saturated `Tier B` blocks (`#fce94f`, `#9be3f5`, `#f5cd9e`, `#f6a79d`) OR container darker than white cards** | Appears `0/93` in authentic Batten SVGs; canary yellow looks garish and tinted containers around white cards invert figure-ground contrast | Use **pure `#ffffff` containers** + **`Tier A` fills with sturdy `1.05–1.25 px` matching `Tier D` borders**; keep `Green B` (`#ccf59f`) strictly for narrow clocked regs and muted siblings (`#bee3a9`, `#b7cee9`, `#decd87`) for 2-level nesting |
 | **Over-bolding (`> 40%` bold text) or colored text clutter** | Shouts visually and destroys refined print typography | Keep `bold=False` and `color="black"` on ~80–90% of labels (including subpanel captions & equations) |
-| **Heavy colored borders & rounded UI cards (`rx=4` everywhere)** | Looks like a SaaS diagram instead of a MICRO/HPCA figure | Use sharp `rx=0` boxes with crisp `0.8–0.9 px` `#000000` hairlines (`paper_*` styles) |
+| **Pale `Tier A` blocks with thin `0.75 px` black strokes OR rounded UI cards (`rx=4` everywhere)** | Thin black strokes make `Tier A` fills look washed out; rounded cards look like SaaS slides | Pair `Tier A` fills with **sturdy `1.05–1.25 px` matching `Tier D` dark borders** (`89.8%` of authentic Batten chromatic shapes!) and sharp `rx=0` corners |
 | **Colored primary dataflow arrows everywhere** | Authentic Batten SVGs keep 81% of all arrows pure `#000000` black (`71%` of SVGs are 100% black); rainbow arrows add visual noise | Keep standard dataflow/inter-block arrows & edge labels pure `#000000` black; restrict colored arrows to orthogonal RTL control (`#4588d6`), single focal delta (`#c51717`), or clock/metric planes (`#5ca212`) |
 | **Chunky blunt triangle arrows & awkward stairstep detours** | Feels programmatic/coarse compared to Inkscape | Use V3 default feathered `dart` arrowheads, `d.scurve()`, and `d.callout_arrow()` (`●───➤`) |
 | **Hollow oversized boxes or wide empty corridors** | Wastes column space (`structInk < 6%`, `bloated > 0`) | Size leaf boxes with `d.auto_box(pad_x=7, pad_y=4)` and compact gaps to `10–22 px` |
