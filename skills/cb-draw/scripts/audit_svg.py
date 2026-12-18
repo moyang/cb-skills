@@ -188,6 +188,7 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
 
     # 2. Vector hygiene & AST inventory
     solid_rects: List[Dict[str, Any]] = []
+    embedded_shapes: List[Tuple[float, float]] = []
     text_items: List[Dict[str, Any]] = []
     all_fss: List[float] = []
     off_palette_hexes: Dict[str, int] = {}
@@ -203,10 +204,11 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
     colored_text_count = 0
     chromatic_fill_hues: set = set()
 
-    def walk(elem: ET.Element, in_defs: bool = False, tx: float = 0.0, ty: float = 0.0, has_rotate: bool = False):
+    def walk(elem: ET.Element, in_defs: bool = False, tx: float = 0.0, ty: float = 0.0, has_rotate: bool = False, parent_kind: str = ""):
         nonlocal total_rects, rounded_rects, grid_total, grid_snapped, min_fs, rotated_texts
         nonlocal bold_text_count, colored_text_count
         tag = strip_ns(elem.tag)
+        cur_kind = elem.attrib.get("data-kind", parent_kind)
         if tag == "defs":
             in_defs = True
         if tag == "foreignObject":
@@ -294,11 +296,19 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
                         "area": w * h,
                         "rx": rx_val,
                         "sw": sw_val,
+                        "kind": cur_kind,
                         "fill_fam": fill_fam,
                         "fill_hex": fc_hex or "none",
                         "stroke_hex": parse_color(sc) or "none",
                         "stroke_fam": classify_color(parse_color(sc), hex_to_family)[0] if parse_color(sc) else "neutral",
                     })
+
+        elif not in_defs and tag == "circle":
+            cx_c = parse_num(elem.attrib.get("cx"))
+            cy_c = parse_num(elem.attrib.get("cy"))
+            r_c = parse_num(elem.attrib.get("r")) or 0.0
+            if cx_c is not None and cy_c is not None and r_c >= 4.5:
+                embedded_shapes.append((cx_c + tx, cy_c + ty))
 
         elif not in_defs and tag == "text":
             txt = "".join(elem.itertext()).strip()
@@ -365,7 +375,7 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
                     })
 
         for child in elem:
-            walk(child, in_defs=in_defs, tx=tx, ty=ty, has_rotate=has_rotate)
+            walk(child, in_defs=in_defs, tx=tx, ty=ty, has_rotate=has_rotate, parent_kind=cur_kind)
 
     walk(root)
 
@@ -516,15 +526,91 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
             f"{len(v_offcenter_issues)} tight box label(s) are noticeably off-center vertically: {'; '.join(v_offcenter_issues[:4])}.",
             "Adjust vertical baseline offset or use updated math_text optical centering for subscripted/superscripted labels.")
 
-    # Bloated hollow leaf-box check (ignores spanning slim bars h<=32 or w<=32, and multi-port SRAM arrays with >=3 inner labels)
+    # Leaf-box verbosity & prose-in-block linter (prevents 4-5 line text-card bloat!)
+    PROSE_VERB_RE = re.compile(
+        r"\b(drives|mixes|writes|reads|computes|unpacks|packs|checks|handles|"
+        r"manages|updates|sends|receives|tracks|combines|eliminates|supports)\b",
+        re.IGNORECASE,
+    )
+    CODE_SYNTAX_RE = re.compile(r"(<<=|@=|&=|\|=|\bLOC\b)")
+    verbose_severe: List[str] = []
+    verbose_dense: List[str] = []
+    prose_boxes: List[str] = []
+    max_box_lines = 0
+    for idx, r in enumerate(leaf_rects):
+        if r["dashed"] or r.get("kind") in ("listcard", "table"):
+            continue
+        # Exclude frames that embed graph nodes (<circle r>=4.5>) such as PBQP reduction panels
+        emb_cnt = sum(1 for (sx, sy) in embedded_shapes if r["x"] <= sx <= r["x"] + r["w"] and r["y"] <= sy <= r["y"] + r["h"])
+        if emb_cnt >= 1:
+            continue
+        inside = box_to_texts[idx]
+        if not inside:
+            continue
+        # Group text items on the same horizontal baseline (within 3px) as 1 logical line
+        ys_sorted = sorted(t["y"] for t in inside)
+        n_lines = 1
+        prev_y = ys_sorted[0]
+        for yv in ys_sorted[1:]:
+            if yv - prev_y > 3.0:
+                n_lines += 1
+                prev_y = yv
+        max_box_lines = max(max_box_lines, n_lines)
+        joined = " ".join(t["text"] for t in inside)
+        n_words = len(joined.split())
+        n_chars = sum(len(t["text"]) for t in inside)
+        sample = inside[0]["text"][:26]
+
+        if (n_lines >= 4 and n_chars >= 40) or n_lines >= 5 or (n_words >= 12 and n_chars >= 65):
+            verbose_severe.append(f"'{sample}' ({n_lines}L, {n_words}w, {n_chars}ch)")
+        elif (n_lines == 3 and n_chars >= 48) or (n_words >= 9 and n_chars >= 48):
+            verbose_dense.append(f"'{sample}' ({n_lines}L, {n_words}w, {n_chars}ch)")
+
+        has_semi = ";" in joined
+        has_code = bool(CODE_SYNTAX_RE.search(joined))
+        has_verb = bool(PROSE_VERB_RE.search(joined)) and (n_lines >= 3 or n_chars >= 38)
+        if has_semi or has_code or has_verb:
+            reasons = []
+            if has_semi:
+                reasons.append("semicolon")
+            if has_code:
+                reasons.append("RTL/LOC syntax")
+            if has_verb:
+                reasons.append("prose verb")
+            prose_boxes.append(f"'{sample}' ({', '.join(reasons)})")
+
+    if len(verbose_severe) >= 2:
+        add("error", "typography", "verbose-leaf-boxes",
+            f"Found {len(verbose_severe)} verbose text-card leaf boxes (authentic Batten leaf blocks use 1-2 terse lines, <=4-6 words): {'; '.join(verbose_severe[:4])}.",
+            "Trim leaf boxes to 1-2 terse lines (block name + optional compact spec like '16x32b'); move signal names onto wires, draw structure with primitives (register/mux/alu/array_box), and leave prose explanations in the caption.")
+    elif len(verbose_severe) == 1:
+        add("warning", "typography", "verbose-leaf-box",
+            f"Found 1 verbose text-card leaf box: {verbose_severe[0]}.",
+            "Trim to 1-2 terse lines; move details to wire labels, hardware primitives, or the figure caption.")
+    elif verbose_dense:
+        add("warning", "typography", "dense-leaf-box",
+            f"Found {len(verbose_dense)} wordy leaf box(es): {'; '.join(verbose_dense[:4])}.",
+            "Prefer concise 1-2 line technical tokens (<=4-6 words) inside leaf boxes.")
+
+    if prose_boxes:
+        add("warning", "typography", "prose-in-block",
+            f"Detected prose/code syntax inside {len(prose_boxes)} leaf box(es): {'; '.join(prose_boxes[:4])}.",
+            "Avoid sentences, semicolons, LOC counts, or RTL operators (<<=, @=, &=) inside diagram blocks; encode structure visually and put details in captions/prose.")
+
+    # Bloated hollow leaf-box check (ignores spanning slim bars h<=32 or w<=32, and structured listcards/tables/arrays)
     box_fill_ratios: List[float] = []
     bloated_boxes: List[str] = []
     for idx, r in enumerate(leaf_rects):
         if r["h"] <= 32 or r["w"] <= 32:
             continue  # slim spanning crossbars, pipeline stages, or bitstruct rails
+        if r.get("kind") in ("listcard", "table", "array"):
+            continue
+        emb_cnt = sum(1 for (sx, sy) in embedded_shapes if r["x"] <= sx <= r["x"] + r["w"] and r["y"] <= sy <= r["y"] + r["h"])
+        if emb_cnt >= 1:
+            continue
         inside = box_to_texts[idx]
-        if not inside or len(inside) >= 4:
-            continue  # unlabeled register/queue cell, or dense multi-port SRAM / list card
+        if not inside:
+            continue  # unlabeled register/queue cell
         tx0 = min(t["bbox"][0] for t in inside)
         tx1 = max(t["bbox"][2] for t in inside)
         ty0 = min(t["bbox"][1] for t in inside)
@@ -788,6 +874,8 @@ def audit_svg(svg_path: str, png_path: Optional[str] = None, scale: float = 2.0,
             "fs_over_w_pct": round(fs_over_w * 100, 2) if fs_over_w else None,
             "med_box_fill_pct": round(med_box_fill * 100, 1) if med_box_fill is not None else None,
             "bloated_boxes": len(bloated_boxes),
+            "max_box_lines": max_box_lines,
+            "verbose_boxes": len(verbose_severe),
             "grid_snap_ratio": round(grid_ratio, 3),
         },
         "pixel_metrics": pixel_metrics,
@@ -825,7 +913,7 @@ def main():
         print(f"Style: bold={ast.get('bold_text_pct')}% | colorTxt={ast.get('colored_text_pct')}% | "
               f"hues={len(ast.get('chromatic_fill_hues') or [])} ({hues_str}) | "
               f"neutralLeaves={ast.get('neutral_leaf_pct')}% | tierDBorder={ast.get('tier_d_border_pct')}% | medSw={ast.get('med_leaf_sw')}px | "
-              f"alignDrifts={ast.get('align_drifts')}")
+              f"alignDrifts={ast.get('align_drifts')} | maxBoxLines={ast.get('max_box_lines')} | verboseBoxes={ast.get('verbose_boxes')}")
         for f in res["findings"]:
             print(f"  [{f['severity'].upper()}] {f['check']}/{f['code']}: {f['message']}")
             if f.get("repair"):

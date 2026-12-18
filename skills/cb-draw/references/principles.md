@@ -58,8 +58,12 @@ Empirically distilled from **93 clean technical Inkscape SVGs** (Cornell ECE 475
      - `d.scurve(...)`: Smooth cubic Bézier S-curves for tight parallel bundle fan-outs (as in `XLOOPS` `GPP → LLFU` and `T08` designer fan-out).
      - `d.callout_arrow(...)`: Organic `●───➤` curved callout arrows anchored with a filled dot inside a zoomed sub-block or pointing to section callouts (as in `UE-CGRA` Fig. 6!).
 
-5. **Visual Encoding & Micro-Glyphs Over Text Walls (Isomorphism Test)**
+5. **Visual Encoding & Terse Leaf Labels Over Text Walls (Isomorphism Test)**
    Shape should reveal structure even if text were blurred:
+   - **Hard Leaf-Box Text Budget**: Keep every standard leaf block to **1–2 terse lines (`≤ 4–6 words`, `≤ ~38 chars`)**: Line 1 = short architectural name (`mul`, `Lane RF`, `FSM Outputs`), optional Line 2 = compact capacity/role (`16×16`, `32×32b`, `Pure Moore`).
+   - **Never turn blocks into code-summary cards**: Do **not** pack 3–5 lines of prose, semicolons (`;`), verb clauses (`drives ...`, `mixes ...`, `unpack ... & pack ...`), `LOC` counts, or RTL operators (`<<=`, `@=`, `&=`) inside a rectangle. Put **signal names on wires**, **mechanism into hardware primitives**, and **code-level notes into the caption or surrounding text** (or a 2–3 word callout badge like `4 latches` or `val ← rdy`).
+     - *Bad (verbose text card)*: `"up_datapath (forward)\ninputs_valid, next_idx,\nout[k].val = ~outk_acc\n(no .rdy dependency)"`
+     - *Good (Batten block)*: `"Loop Datapath"` (or white `+` / `<` primitives + `"Forward\nControl"`, with `next_idx` and `out[k].val` labeled on the outgoing wires).
    - Embed crisp vector micro-glyphs inside blocks instead of prose paragraphs: `d.micro_alu` + `d.micro_regfile` inside compute cores (`HammerBlade` Fig. 2), `d.micro_grid` for PE arrays/weight matrices (`UE-CGRA`), `d.micro_tokens` for ML token/slot strips, plus `d.mux`/`d.vertical_mux`, `d.alu`/`d.vertical_alu`, `d.register`, `d.array_box`, `d.mini_queue`, `d.stacked_box`, `d.val_rdy`, `d.compact_list_box`, and `d.metric_table`.
 
 6. **Academic-Paper Density WITH Calm Breathing Rhythm (No Bloated Boxes, No Over-Stuffing)**
@@ -92,4 +96,5 @@ Empirically distilled from **93 clean technical Inkscape SVGs** (Cornell ECE 475
 | **Colored primary dataflow arrows everywhere** | Authentic Batten SVGs keep 81% of all arrows pure `#000000` black (`71%` of SVGs are 100% black); rainbow arrows add visual noise | Keep standard dataflow/inter-block arrows & edge labels pure `#000000` black; restrict colored arrows to orthogonal RTL control (`#4588d6`), single focal delta (`#c51717`), or clock/metric planes (`#5ca212`) |
 | **Chunky blunt triangle arrows & awkward stairstep detours** | Feels programmatic/coarse compared to Inkscape | Use V3 default feathered `dart` arrowheads, `d.scurve()`, and `d.callout_arrow()` (`●───➤`) |
 | **Hollow oversized boxes or wide empty corridors** | Wastes column space (`structInk < 6%`, `bloated > 0`) | Size leaf boxes with `d.auto_box(pad_x=7, pad_y=4)` and compact gaps to `10–22 px` |
+| **Verbose 3–5 line text-card / code-summary blocks** | Turns a schematic into a crowded PowerPoint slide; forces small text and hides hardware structure behind prose (`verbose-leaf-boxes`, `prose-in-block`) | Cap leaf boxes at **1–2 terse lines (`≤ 4–6` words)**; put signal names on wires, draw primitives (`register`, `mux`, `alu`, `array_box`), and move `LOC`/code notes to captions |
 | **Unsolicited title banners, prose boxes, or near-miss alignment** | Clutters the figure and reads as unpolished | Omit banners unless poster requested; snap sibling edges via `Node` handles (`alignDrifts == 0`) |

@@ -11,6 +11,7 @@ from __future__ import annotations
 import math
 import os
 import re
+import sys
 from dataclasses import dataclass, field
 from typing import List, Optional, Sequence, Tuple, Dict, Any
 
@@ -777,7 +778,19 @@ class BattenDiagram:
         layer: str = "blocks",
         fill: Optional[str] = None,
         stroke: Optional[str] = None,
+        allow_multiline: bool = False,
     ) -> Node:
+        if label and not allow_multiline and not dashed:
+            lbl_lines = [ln.strip() for ln in str(label).split("\n") if ln.strip()]
+            total_lines = len(lbl_lines) + (len([ln for ln in str(sublabel).split("\n") if ln.strip()]) if sublabel else 0)
+            total_chars = sum(len(ln) for ln in lbl_lines) + (len(str(sublabel).strip()) if sublabel else 0)
+            if (total_lines >= 3 and total_chars >= 42) or (total_lines >= 4 and total_chars >= 36):
+                print(
+                    f"[cb-draw] Verbose leaf box '{lbl_lines[0][:28]}' ({total_lines} lines, {total_chars} chars): "
+                    f"prefer 1-2 terse lines (<=4-6 words); move signals to wires, structure to primitives, "
+                    f"or pass allow_multiline=True for intentional lists.",
+                    file=sys.stderr,
+                )
         st = STYLES.get(style, STYLES["neutral"])
         fc = resolve_color(fill) if fill is not None else st["fill"]
         sc = resolve_color(stroke) if stroke is not None else st["stroke"]
@@ -825,6 +838,7 @@ class BattenDiagram:
         line_height: float = 1.16,
         id: str = "",
         layer: str = "blocks",
+        allow_multiline: bool = False,
     ) -> Node:
         """Auto-sized leaf box that tightly hugs its text (authentic Batten paper padding: 5-10px!)."""
         lines = str(label).split("\n")
@@ -838,7 +852,8 @@ class BattenDiagram:
         bx = x - w / 2.0 if center_x else x
         by = y - h / 2.0 if center_y else y
         return self.box(bx, by, w, h, label=label, style=style, rx=rx, dashed=dashed,
-                        sw=sw, fs=fs, bold=bold, mono=mono, line_height=line_height, id=id, layer=layer)
+                        sw=sw, fs=fs, bold=bold, mono=mono, line_height=line_height,
+                        id=id, layer=layer, allow_multiline=allow_multiline)
 
     def tool_box(
         self,
